@@ -78,6 +78,68 @@ class TranscriptSegment(Base):
     duration_s: Mapped[float]
 
 
+class ChunkSet(Base):
+    """One way of splitting a transcript. Settings changes add a set instead of replacing one."""
+
+    __tablename__ = "chunk_sets"
+    __table_args__ = (UniqueConstraint("transcript_id", "config_hash"),)
+    transcript_id: Mapped[int] = fk("transcripts.id", index=False)
+    strategy: Mapped[str]
+    params: Mapped[dict]
+    config_hash: Mapped[str]
+
+
+class Chunk(Base):
+    __tablename__ = "chunks"
+    __table_args__ = (
+        UniqueConstraint("chunk_set_id", "idx"),
+        CheckConstraint("end_s >= start_s AND char_end > char_start", name="ranges"),
+    )
+    chunk_set_id: Mapped[int] = fk("chunk_sets.id", index=False)
+    idx: Mapped[int]
+    text: Mapped[str] = mapped_column(Text)
+    token_count: Mapped[int]
+    char_start: Mapped[int]
+    char_end: Mapped[int]
+    first_segment_idx: Mapped[int]
+    last_segment_idx: Mapped[int]
+    start_s: Mapped[float]
+    end_s: Mapped[float]
+    topic: Mapped[str]
+
+
+class EmbeddingSet(Base):
+    """Vectors of one chunk set from one model, stored in one FAISS file."""
+
+    __tablename__ = "embedding_sets"
+    __table_args__ = (
+        UniqueConstraint("chunk_set_id", "config_hash"),
+        Index(
+            "uq_embedding_sets_active", "video_id", unique=True, postgresql_where=text("is_active")
+        ),
+    )
+    chunk_set_id: Mapped[int] = fk("chunk_sets.id", index=False)
+    video_id: Mapped[int] = fk("videos.id")
+    model: Mapped[str]
+    model_revision: Mapped[str]
+    dimension: Mapped[int]
+    params: Mapped[dict]
+    config_hash: Mapped[str]
+    index_path: Mapped[str | None]
+    checksum: Mapped[str | None]
+    is_active: Mapped[bool] = mapped_column(default=False)
+
+
+class ChunkVector(Base):
+    """`id` is the FAISS ID. Long chunks have one vector per window."""
+
+    __tablename__ = "chunk_vectors"
+    __table_args__ = (UniqueConstraint("embedding_set_id", "chunk_id", "window_idx"),)
+    embedding_set_id: Mapped[int] = fk("embedding_sets.id", index=False)
+    chunk_id: Mapped[int] = fk("chunks.id")
+    window_idx: Mapped[int]
+
+
 class Job(Base):
     __tablename__ = "jobs"
     __table_args__ = (

@@ -1,5 +1,6 @@
 """Library use cases: add, list, and remove videos."""
 
+import shutil
 from collections.abc import Sequence
 
 from sqlalchemy import delete, exists, select
@@ -97,3 +98,6 @@ def remove_video(session: Session, user_id: int, video_id: int) -> None:
     )
     if not session.scalar(select(exists().where(LibraryItem.video_id == video.id))):
         session.delete(video)
+        session.flush()
+        # The rows are gone, so nothing can open these files any more.
+        shutil.rmtree(get_settings().data_dir / "indexes" / str(video_id), ignore_errors=True)

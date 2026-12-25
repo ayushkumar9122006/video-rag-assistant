@@ -51,8 +51,11 @@ def db(database, tmp_path, monkeypatch):
     from app.config import get_settings
     from app.database.base import Base
     from app.database.session import get_engine, session_scope
+    from app.services import indexing
+    from tests.fakes import FakeEmbedder
 
     monkeypatch.setattr(get_settings(), "data_dir", tmp_path / "data")
+    monkeypatch.setattr(indexing, "embedder", FakeEmbedder)
     yield session_scope
     tables = ", ".join(t.name for t in Base.metadata.sorted_tables if t.name != "users")
     with get_engine().begin() as conn:

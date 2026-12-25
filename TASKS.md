@@ -23,9 +23,9 @@
 - [x] Library, Add Video, and transcript pages with working player seek
 
 ## Stage 3: Chunking and embeddings
-- [ ] Sentence builder; three chunkers; property-based timing tests
-- [ ] Windowed embedding; dimension and length checks
-- [ ] FAISS save, load, update, rebuild; model versioning
+- [x] Sentence builder; three chunkers; property-based timing tests
+- [x] Windowed embedding; dimension and length checks
+- [x] FAISS save, load, update, rebuild; model versioning
 
 ## Stage 4: Baseline RAG
 - [ ] LLM interface, Gemini adapter, fake provider

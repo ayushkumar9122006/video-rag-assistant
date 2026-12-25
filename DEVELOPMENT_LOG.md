@@ -35,3 +35,11 @@
 **Done.** URL parsing with a host allowlist, oEmbed metadata, SRT/VTT/JSON upload, optional automatic fetching (off by default), typed errors, duplicate handling. Library, Add Video, and workspace pages; clicking a transcript time seeks the player.
 
 **Verified.** 83 backend and 13 frontend tests. oEmbed was checked live. **Not verified:** automatic transcript fetching against YouTube; its error handling is tested with the library's own exceptions.
+
+## 2026-12-25: Stage 3
+
+**Done.** Sentence building that works with and without punctuation; fixed, sentence, and semantic chunkers; windowed embedding that refuses to truncate; one exact FAISS index per video with atomic writes, checksums, and automatic repair. Re-indexing keeps earlier configurations.
+
+**Fixed.** Property-based testing found that overlap could produce a chunk lying entirely inside the previous one when the next sentence did not fit. A regression test covers it.
+
+**Verified.** 112 backend tests, including one with the real MiniLM model. Downloading models in the development environment needs `HF_HUB_DISABLE_XET=1`, because Hugging Face's Xet host is blocked there.
