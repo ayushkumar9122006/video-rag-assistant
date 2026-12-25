@@ -23,3 +23,9 @@
 - MiniLM truncates at 256 word pieces, so the planned 400-token chunks need windowed embedding (TD-05).
 - Chunk-ID labels cannot compare chunking strategies; time spans can (TD-12).
 - Official APIs cannot supply captions for other people's videos (TD-03).
+
+## 2026-12-25: Stage 1
+
+**Done.** FastAPI app with one error format, JSON logs, and health checks. Migrations. A PostgreSQL job queue with leases, retries, and protection against stale workers. React shell with a live system status. Docker files, CI, and a secret scan on commit and push.
+
+**Fixed.** The secret scanner matched a blank placeholder across a line break; its own test caught it.

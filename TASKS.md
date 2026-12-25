@@ -6,16 +6,16 @@
 - [x] Read PLAN.md; inspect repository and environment
 - [x] Analyse three reference repositories and their licenses
 - [x] Write architecture, schema, decisions, plan, and experiment protocol
-- [ ] **Owner approval, including the open questions below**
+- [x] Owner approval
 
 ## Stage 1: Foundation
-- [ ] Backend project, configuration, structured logging, error format
-- [ ] SQLAlchemy models and first migration for users, videos, and jobs
-- [ ] Worker loop with leases and retries
-- [ ] Health endpoints
-- [ ] Frontend project, routing, layout, dashboard on live health data
-- [ ] Docker files and Compose; `.env.example`; CI
-- [ ] Tests: configuration, migrations up and down, health, job recovery
+- [x] Backend project, configuration, structured logging, error format
+- [x] SQLAlchemy models and first migration for users, videos, and jobs
+- [x] Worker loop with leases and retries
+- [x] Health endpoints
+- [x] Frontend project, routing, layout, dashboard on live health data
+- [x] Docker files and Compose; `.env.example`; CI; secret scan
+- [x] Tests: configuration, migrations up and down, health, job recovery
 
 ## Stage 2: Ingestion
 - [ ] URL parsing; metadata; upload parsing; optional automatic fetch
@@ -52,7 +52,5 @@
 - [ ] End-to-end tests, accessibility and responsive checks, performance
 - [ ] Docker verified; README, API documentation, screenshots
 
-## Open questions for the owner
-1. Automatic transcript fetching: off by default, as proposed in TD-03?
-2. Who will review the benchmark questions, and when?
-3. When will a Gemini API key be available? It is needed from Stage 4.
+## Needed from the owner
+- Review of the benchmark questions (Stage 8). Drafts count only as preliminary until then.

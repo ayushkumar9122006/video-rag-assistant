@@ -1,6 +1,6 @@
 # Technical decisions
 
-Each entry gives the decision, the reason, and the alternatives. Status is **proposed** until Stage 1 is approved.
+Each entry gives the decision, the reason, and the alternatives. The owner approved them on 2026-12-25.
 
 ## TD-01: Two processes and a PostgreSQL job queue
 Ingestion is slow and CPU-heavy, and it must survive a restart. A worker process claims rows from a `jobs` table with leases.
@@ -11,12 +11,10 @@ Embedding, FAISS, and reranking are blocking work. Synchronous routes run in Fas
 **Rejected:** fully async, which adds complexity with little benefit at this scale.
 
 ## TD-03: Transcript sources
-**This needs the owner's decision.**
-
 - The official API's [`captions.download`](https://developers.google.com/youtube/v3/docs/captions/download) requires OAuth from someone with permission to edit the video. It cannot fetch captions for other people's lectures.
 - `youtube-transcript-api` can, but through automated, unofficial access. [YouTube's terms](https://www.youtube.com/static?template=terms) restrict automated access and downloading, and its [developer policies](https://developers.google.com/youtube/terms/developer-policies) prohibit scraping. The library's own documentation also says YouTube blocks most cloud provider IPs.
 
-**Proposal:** a provider interface with two implementations. Transcript upload (SRT, VTT, JSON) is always available. Automatic fetching is built but off by default behind `TRANSCRIPT_AUTOFETCH_ENABLED`, with the terms issue documented. We will not add rotating proxies, cookies, or other ways around blocks.
+**Decision:** a provider interface with two implementations. Transcript upload (SRT, VTT, JSON) is always available. Automatic fetching is built but off by default behind `TRANSCRIPT_AUTOFETCH_ENABLED`, with the terms issue documented. We will not add rotating proxies, cookies, or other ways around blocks.
 **Later:** official captions through OAuth for videos the user owns; speech-to-text for audio the user supplies.
 
 ## TD-04: Metadata from oEmbed
@@ -45,9 +43,12 @@ See [Answering](ARCHITECTURE.md#answering). The server supplies all timestamps f
 ## TD-10: Deciding when evidence is insufficient
 RRF scores depend only on rank, so they cannot show that nothing relevant was found. We use three signals: a score threshold on the cross-encoder or cosine, the model's own `answerable` flag, and citation checks. Thresholds are set per strategy on the development split only.
 
-## TD-11: Gemini behind an interface
-The model ID is configuration, not code; the proposed default is `gemini-3.8-flash`. Google [currently reroutes](https://ai.google.dev/gemini-api/docs/pricing) some retired model names to newer models, so each call records the model version reported in the response. Free-tier prompts may be used to improve Google's products, which the README will state.
-Without a key, ingestion and search work, and generation returns a clear `llm_not_configured` error. There is no fake fallback.
+## TD-11: Gemini through the OpenAI-compatible API
+The adapter speaks the [OpenAI-compatible protocol](https://ai.google.dev/gemini-api/docs/openai) that Gemini offers, using plain HTTP. Changing provider means changing a URL and a model name, with no new SDK. A small `LLM` interface sits above it.
+
+The default is `gemini-3.5-flash-lite`. On 2026-12-25 it answered a structured request in about 1 second, while `gemini-3.8-flash` timed out twice at 50–55 seconds from the development environment. Each call records the model name returned by the API, because Google [reroutes](https://ai.google.dev/gemini-api/docs/pricing) some retired names.
+
+Free-tier prompts may be used to improve Google's products. Without a key, ingestion and search work, and generation returns a clear `llm_not_configured` error. There is no fake fallback.
 
 ## TD-12: Evaluation labels are time spans
 See [Evaluation](DATABASE_SCHEMA.md#evaluation). This is a deliberate change from the plan, which labels chunk IDs.

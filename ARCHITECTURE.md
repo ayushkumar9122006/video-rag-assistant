@@ -1,6 +1,6 @@
 # Architecture
 
-Status: **proposed, Stage 0**. Nothing here is implemented yet.
+Status: design. [TASKS.md](TASKS.md) shows what is built.
 
 ## System
 

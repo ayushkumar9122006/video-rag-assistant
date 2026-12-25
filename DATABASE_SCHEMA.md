@@ -1,6 +1,6 @@
 # Database schema
 
-Status: **proposed, Stage 0**. PostgreSQL 16, SQLAlchemy 2, Alembic migrations.
+PostgreSQL 16, SQLAlchemy 2, Alembic migrations.
 
 Conventions: `bigint` identity keys, `timestamptz` times, seconds as `double precision`, and `created_at` on every table. Fixed value sets are text columns with check constraints.
 

@@ -2,10 +2,20 @@
 
 RAG assistant for educational YouTube videos. `PLAN.md` holds the requirements; `TECHNICAL_DECISIONS.md` records agreed changes to it.
 
-**Status: Stage 0. No application code exists yet.** Add run and test commands here when Stage 1 creates them.
+## Commands
+Backend, from `backend/` (needs PostgreSQL with role and database `yti`):
+```bash
+uv sync && uv run alembic upgrade head
+uv run uvicorn app.main:app --reload    # API on :8000
+uv run python -m app.worker             # job worker
+uv run ruff check . && uv run mypy app && uv run pytest -n 3
+```
+Frontend, from `frontend/`: `npm run dev`, `npm test`, `npm run build`.
+After changing the API: `backend/.venv/bin/python scripts/export_openapi.py`, then `npm run gen:api`.
+Enable the secret scan once per clone: `git config core.hooksPath .githooks`.
 
 ## Workflow
-- Work on one approved stage at a time. Stop for approval before the next.
+- Complete the stages in order. The owner approved all of them on 2026-12-25; no approval is needed between stages.
 - Read `TASKS.md` and the latest `DEVELOPMENT_LOG.md` entry first.
 - End a stage by running the tests, updating both files, and committing.
 - Ask before deploying, spending money, deleting data, or exposing private information.
@@ -26,4 +36,11 @@ RAG assistant for educational YouTube videos. `PLAN.md` holds the requirements; 
 - `preprocessing`, `chunking`, `retrieval`, and `rag` do not import FastAPI or SQLAlchemy.
 - No proxies, cookies, or other ways around YouTube restrictions.
 - Do not copy code from the repositories in `REFERENCE_ANALYSIS.md`.
-- Secrets live in `.env` on the server. Never commit them or send them to the frontend.
+
+## API keys and secrets
+The owner's credentials are confidential.
+- Never print, log, screenshot, or document a key. Never log request headers.
+- Keep keys in environment variables or the platform's secret store. `.env` is ignored by Git; `.env.example` has empty values only.
+- Send a key only to its own provider, and never to the frontend.
+- The Git hooks scan every commit and push. Never bypass them with `--no-verify`.
+- If a key is ever exposed, tell the owner at once and recommend rotating it.

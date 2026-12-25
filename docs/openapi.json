@@ -1,0 +1,106 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "YouTube Intelligence",
+  "version": "0.1.0"
+ },
+ "paths": {
+  "/api/v1/health/live": {
+   "get": {
+    "tags": [
+     "health"
+    ],
+    "summary": "Live",
+    "operationId": "live",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Live"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/health/ready": {
+   "get": {
+    "tags": [
+     "health"
+    ],
+    "summary": "Ready",
+    "description": "503 when requests cannot be served. A missing worker only blocks new videos.",
+    "operationId": "ready",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Ready"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "Live": {
+    "properties": {
+     "status": {
+      "type": "string",
+      "const": "ok",
+      "title": "Status",
+      "default": "ok"
+     }
+    },
+    "type": "object",
+    "title": "Live"
+   },
+   "Ready": {
+    "properties": {
+     "status": {
+      "type": "string",
+      "enum": [
+       "ok",
+       "degraded",
+       "unavailable"
+      ],
+      "title": "Status"
+     },
+     "database": {
+      "type": "boolean",
+      "title": "Database"
+     },
+     "index_storage": {
+      "type": "boolean",
+      "title": "Index Storage"
+     },
+     "worker": {
+      "type": "boolean",
+      "title": "Worker"
+     },
+     "llm_configured": {
+      "type": "boolean",
+      "title": "Llm Configured"
+     }
+    },
+    "type": "object",
+    "required": [
+     "status",
+     "database",
+     "index_storage",
+     "worker",
+     "llm_configured"
+    ],
+    "title": "Ready"
+   }
+  }
+ }
+}

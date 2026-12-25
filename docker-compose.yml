@@ -1,0 +1,52 @@
+# docker compose up --build   then open http://localhost:8080
+# Everything is published on localhost only: the app has no login (TD-14).
+name: youtube-intelligence
+
+x-backend: &backend
+  build: { context: ., dockerfile: backend/Dockerfile }
+  image: youtube-intelligence-backend
+  env_file: [{ path: .env, required: false }]
+  environment: &backend-env
+    DATABASE_URL: postgresql+psycopg://yti:yti@db:5432/yti
+  volumes: [data:/data, models:/models]
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment: { POSTGRES_USER: yti, POSTGRES_PASSWORD: yti, POSTGRES_DB: yti }
+    volumes: [db:/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U yti]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    <<: *backend
+    command: alembic upgrade head
+    depends_on: { db: { condition: service_healthy } }
+
+  api:
+    <<: *backend
+    restart: unless-stopped
+    depends_on: { migrate: { condition: service_completed_successfully } }
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request as u; u.urlopen('http://localhost:8000/api/v1/health/live')"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+
+  worker:
+    <<: *backend
+    command: python -m app.worker
+    restart: unless-stopped
+    depends_on: { migrate: { condition: service_completed_successfully } }
+
+  web:
+    build: { context: ., dockerfile: frontend/Dockerfile }
+    image: youtube-intelligence-web
+    restart: unless-stopped
+    ports: ["127.0.0.1:8080:80"]
+    depends_on: { api: { condition: service_healthy } }
+
+volumes: { db: {}, data: {}, models: {} }
