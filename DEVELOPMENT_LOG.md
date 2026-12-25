@@ -1,0 +1,22 @@
+# Development log
+
+## 2026-12-25: Stage 0
+
+**Done.** Read the plan and three reference repositories. Wrote the design documents. No application code.
+
+**Environment.** Python 3.13, Node 22, PostgreSQL 16 binaries, 4 CPUs, 15 GB RAM, no GPU. PyPI, npm, and the Gemini API host respond.
+
+**Limits found.**
+- `www.youtube.com`, `huggingface.co`, and `download.pytorch.org` are blocked by the network policy.
+- The Docker daemon is not running by default. Starting `dockerd` by hand works; image pulls and builds are not yet tested.
+- No Gemini key is set.
+
+**Checks run.**
+- Reproduced four reference defects by calling the original functions: unvalidated citations, destructive cleaning, loose URL parsing, and dropped short sentences.
+- Reproduced a fifth with `react-markdown` 9.0.1: custom `seek:` links are stripped.
+- Did not run the reference applications or their test suites.
+
+**Main findings.**
+- MiniLM truncates at 256 word pieces, so the planned 400-token chunks need windowed embedding (TD-05).
+- Chunk-ID labels cannot compare chunking strategies; time spans can (TD-12).
+- Official APIs cannot supply captions for other people's videos (TD-03).

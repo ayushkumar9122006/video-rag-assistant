@@ -1,0 +1,27 @@
+# secrets
+.env
+.env.*
+!.env.example
+# python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+# node
+node_modules/
+dist/
+coverage/
+# generated data: reproducible, never versioned
+data/raw/*
+data/processed/*
+!data/**/.gitkeep
+*.faiss
+models/
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
