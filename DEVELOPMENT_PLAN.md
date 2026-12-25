@@ -26,7 +26,7 @@ A stage ends when its criteria pass, results are logged in [DEVELOPMENT_LOG.md](
 | Risk | Impact | Response |
 |---|---|---|
 | Automatic transcript fetch conflicts with YouTube's terms or is blocked | High | Off by default; upload always works (TD-03) |
-| The development environment cannot reach YouTube or Hugging Face | High | Allow the hosts, or verify those parts on the owner's machine |
+| YouTube blocks caption requests from this cloud environment | Medium | Verify automatic fetching on the owner's machine |
 | No Gemini key | High from Stage 4 | Fake provider for tests; live checks marked as not verified |
 | Benchmark review takes human time: about 200 questions | High | Drafts are prepared for review; unreviewed questions are excluded from reported results |
 | Benchmark transcripts are copyrighted | Medium | Prefer Creative Commons lectures; commit questions, IDs, and time spans, not transcripts |

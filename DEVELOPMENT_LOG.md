@@ -7,13 +7,16 @@
 **Environment.** Python 3.13, Node 22, PostgreSQL 16 binaries, 4 CPUs, 15 GB RAM, no GPU. PyPI, npm, and the Gemini API host respond.
 
 **Limits found.**
-- `www.youtube.com`, `huggingface.co`, and `download.pytorch.org` are blocked by the network policy.
+- YouTube, Hugging Face, and the PyTorch index were blocked by the network policy at first. The owner allowed them during Stage 0. Hugging Face also needs its download host, `us.aws.cdn.hf.co`.
 - The Docker daemon is not running by default. Starting `dockerd` by hand works; image pulls and builds are not yet tested.
 - No Gemini key is set.
 
 **Checks run.**
 - Reproduced four reference defects by calling the original functions: unvalidated citations, destructive cleaning, loose URL parsing, and dropped short sentences.
 - Reproduced a fifth with `react-markdown` 9.0.1: custom `seek:` links are stripped.
+- Confirmed from the published model files: MiniLM `max_seq_length` is 256, and the cross-encoder limit is 512. Its default output is a raw score, not a probability.
+- Confirmed that oEmbed returns a title and channel, and that the MiniLM weights download.
+- Did not test automatic transcript fetching; it awaits the TD-03 decision.
 - Did not run the reference applications or their test suites.
 
 **Main findings.**
