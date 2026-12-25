@@ -10,7 +10,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy.exc import OperationalError
 from starlette.exceptions import HTTPException
 
-from app.api import health
+from app.api import health, videos
 from app.config import get_settings
 from app.errors import AppError
 from app.logging import configure_logging, request_id
@@ -93,7 +93,7 @@ def create_app() -> FastAPI:
         return error_response(503, "database_unavailable", "The database is not available.")
 
     api = APIRouter(prefix="/api/v1")
-    for module in (health,):
+    for module in (health, videos):
         api.include_router(module.router)
     app.include_router(api)
     return app

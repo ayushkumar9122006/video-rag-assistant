@@ -13,6 +13,7 @@ from app.database.session import session_scope
 from app.errors import AppError
 from app.jobs import queue
 from app.logging import configure_logging
+from app.services import ingest
 
 log = logging.getLogger(__name__)
 
@@ -22,7 +23,7 @@ FailureHook = Callable[[dict[str, Any], str, str], None]
 
 
 def handlers() -> dict[str, tuple[Handler, FailureHook]]:
-    return {}
+    return {"ingest": (ingest.run, ingest.on_failure)}
 
 
 def _finish_failed(job: Job, code: str, message: str, *, retry: bool) -> None:

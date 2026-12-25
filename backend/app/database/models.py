@@ -2,12 +2,13 @@
 
 from datetime import datetime
 
-from sqlalchemy import BigInteger, ForeignKey, Index, Text, UniqueConstraint, text
+from sqlalchemy import BigInteger, CheckConstraint, ForeignKey, Index, Text, UniqueConstraint, text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database.base import Base, one_of
 
 VIDEO_STATUSES = ("needs_transcript", "queued", "processing", "ready", "failed")
+TRANSCRIPT_SOURCES = ("upload", "autofetch")
 JOB_STATUSES = ("queued", "running", "succeeded", "failed")
 
 
@@ -40,6 +41,41 @@ class LibraryItem(Base):
     user_id: Mapped[int] = fk("users.id", index=False)
     video_id: Mapped[int] = fk("videos.id")
     video: Mapped[Video] = relationship()
+
+
+class Transcript(Base):
+    __tablename__ = "transcripts"
+    __table_args__ = (
+        one_of("source", TRANSCRIPT_SOURCES),
+        UniqueConstraint("video_id", "content_hash"),
+        Index(
+            "uq_transcripts_active",
+            "video_id",
+            unique=True,
+            postgresql_where=text("is_active"),
+        ),
+    )
+    video_id: Mapped[int] = fk("videos.id")
+    source: Mapped[str]
+    language: Mapped[str]
+    is_generated: Mapped[bool | None]
+    content_hash: Mapped[str]
+    is_active: Mapped[bool]
+
+
+class TranscriptSegment(Base):
+    """Original caption text. Never modified."""
+
+    __tablename__ = "transcript_segments"
+    __table_args__ = (
+        UniqueConstraint("transcript_id", "idx"),
+        CheckConstraint("start_s >= 0 AND duration_s >= 0", name="times"),
+    )
+    transcript_id: Mapped[int] = fk("transcripts.id", index=False)
+    idx: Mapped[int]
+    text: Mapped[str] = mapped_column(Text)
+    start_s: Mapped[float]
+    duration_s: Mapped[float]
 
 
 class Job(Base):

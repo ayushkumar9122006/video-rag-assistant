@@ -18,9 +18,9 @@
 - [x] Tests: configuration, migrations up and down, health, job recovery
 
 ## Stage 2: Ingestion
-- [ ] URL parsing; metadata; upload parsing; optional automatic fetch
-- [ ] Segment storage, duplicates, typed failures
-- [ ] Library, Add Video, and transcript pages with working player seek
+- [x] URL parsing; metadata; upload parsing; optional automatic fetch
+- [x] Segment storage, duplicates, typed failures
+- [x] Library, Add Video, and transcript pages with working player seek
 
 ## Stage 3: Chunking and embeddings
 - [ ] Sentence builder; three chunkers; property-based timing tests

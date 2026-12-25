@@ -29,3 +29,9 @@
 **Done.** FastAPI app with one error format, JSON logs, and health checks. Migrations. A PostgreSQL job queue with leases, retries, and protection against stale workers. React shell with a live system status. Docker files, CI, and a secret scan on commit and push.
 
 **Fixed.** The secret scanner matched a blank placeholder across a line break; its own test caught it.
+
+## 2026-12-25: Stage 2
+
+**Done.** URL parsing with a host allowlist, oEmbed metadata, SRT/VTT/JSON upload, optional automatic fetching (off by default), typed errors, duplicate handling. Library, Add Video, and workspace pages; clicking a transcript time seeks the player.
+
+**Verified.** 83 backend and 13 frontend tests. oEmbed was checked live. **Not verified:** automatic transcript fetching against YouTube; its error handling is tested with the library's own exceptions.
