@@ -1,0 +1,145 @@
+variant,question,category,input_tokens,output_tokens,total_latency_ms,answered_answerable,cost_usd,evidence_support,timestamp_accuracy,faithfulness,correctness,answer_relevance,declined_unanswerable
+basic prompt,q059,factual,2639,321,1420.08,1,0.0015942,1,0.666667,1,1,0.834158,
+basic prompt,q062,conceptual,2645,240,1046.88,1,0.0013935,1,0,1,1,0.669292,
+basic prompt,q073,mathematical,2589,254,975.289,1,0.0014117,1,1,1,1,0.676077,
+basic prompt,q078,mathematical,2399,270,1265.9,1,0.0013947,1,0,1,0.5,0.624532,
+basic prompt,q087,conceptual,2447,425,1853.65,1,0.0017966,1,0.333333,1,1,0.731163,
+basic prompt,q102,factual,2717,318,2242.14,1,0.0016101,1,1,1,1,0.787005,
+basic prompt,q112,mathematical,2457,433,2206.14,1,0.0018196,1,0.75,1,1,0.77121,
+basic prompt,q116,conceptual,1246,158,1527.67,1,0.0007688,1,1,1,1,0.729029,
+basic prompt,q124,comparative,2454,440,4129.34,1,0.0018362,1,0.5,1,1,0.878361,
+basic prompt,q125,comparative,2621,500,3938.56,1,0.0020363,1,0.5,1,1,0.7217,
+basic prompt,q126,comparative,2454,477,2522,1,0.0019287,1,0.333333,1,1,0.700313,
+basic prompt,q129,multi_hop,2430,209,3379.59,1,0.0012515,1,1,1,1,0.699553,
+basic prompt,q132,multi_hop,2780,442,1784.1,1,0.001939,1,1,1,1,0.729444,
+basic prompt,q133,multi_hop,2303,115,1667.99,0,0.0009784,,,,,,
+basic prompt,q140,mathematical,2718,227,1467.47,1,0.0013829,1,0,1,1,0.788683,
+basic prompt,q144,factual,2497,473,2116.74,1,0.0019316,1,0.6,1,1,0.757698,
+basic prompt,q149,mathematical,2526,182,1050.12,1,0.0012128,1,0,1,1,0.833249,
+basic prompt,q152,factual,2522,206,5362.38,1,0.0012716,1,1,1,1,0.78599,
+basic prompt,q164,factual,2621,143,990.504,1,0.0011438,1,1,1,1,0.684827,
+basic prompt,q165,factual,2311,177,7322.49,1,0.0011358,1,1,1,1,0.703925,
+basic prompt,q166,conceptual,2636,388,4118.41,1,0.0017608,1,0.5,1,1,0.396872,
+basic prompt,q167,mathematical,2643,153,3311.29,1,0.0011754,1,1,1,1,0.766366,
+basic prompt,q172,conceptual,2608,304,1206.04,1,0.0015424,1,1,1,1,0.471378,
+basic prompt,q174,conceptual,2661,191,1211.96,1,0.0012758,1,1,1,1,0.562889,
+basic prompt,q187,comparative,2511,239,3363.82,1,0.0013508,1,1,1,1,0.772141,
+basic prompt,q188,comparative,2313,660,1837.97,1,0.0023439,1,0.6,1,1,0.874582,
+basic prompt,q189,comparative,2592,486,1696.3,1,0.0019926,0.666667,0.5,1,1,0.707897,
+basic prompt,q190,multi_hop,2654,157,3376.27,1,0.0011887,1,1,1,1,0.66193,
+basic prompt,q192,multi_hop,2700,684,2079.26,1,0.00252,1,0.2,1,1,0.653197,
+basic prompt,q194,multi_hop,2712,838,3051.66,1,0.0029086,1,0.111111,1,1,0.421223,
+basic prompt,q195,unanswerable,2635,55,1059.14,,0.000928,,,,,,1
+basic prompt,q196,unanswerable,2588,63,1778.88,,0.0009339,,,,,,1
+basic prompt,q197,unanswerable,2394,41,1145.75,,0.0008207,,,,,,1
+basic prompt,q198,unanswerable,2485,78,735.804,,0.0009405,,,,,,1
+basic prompt,q199,unanswerable,2415,61,2276.71,,0.000877,,,,,,1
+basic prompt,q200,unanswerable,2422,56,691.548,,0.0008666,,,,,,1
+basic prompt,q201,unanswerable,2446,40,2265.77,,0.0008338,,,,,,1
+basic prompt,q202,unanswerable,1244,67,768.382,,0.0005407,,,,,,1
+basic prompt,q203,unanswerable,1185,37,2219.18,,0.000448,,,,,,1
+basic prompt,q204,unanswerable,2565,57,2002.5,,0.000912,,,,,,1
+basic prompt,q205,unanswerable,2528,45,1087.99,,0.0008709,,,,,,1
+basic prompt,q206,unanswerable,2535,39,3822.34,,0.000858,,,,,,1
+basic prompt,q207,unanswerable,2640,41,2884.87,,0.0008945,,,,,,1
+basic prompt,q208,unanswerable,2617,67,1210.09,,0.0009526,,,,,,1
+basic prompt,q209,unanswerable,2647,51,2932.77,,0.0009216,,,,,,1
+basic prompt,q210,unanswerable,2609,65,820.918,,0.0009452,,,,,,1
+basic prompt,q211,unanswerable,2288,59,3046.16,,0.0008339,,,,,,1
+basic prompt,q212,unanswerable,2641,57,813.486,,0.0009348,,,,,,1
+grounded prompt,q059,factual,2837,467,1541.28,1,0.0020186,1,0.5,1,1,0.77465,
+grounded prompt,q062,conceptual,2843,254,1089.39,1,0.0014879,1,0.5,1,1,0.699201,
+grounded prompt,q073,mathematical,2787,248,930.675,1,0.0014561,1,1,1,1,0.686306,
+grounded prompt,q078,mathematical,2597,56,790.396,0,0.0009191,,,,,,
+grounded prompt,q087,conceptual,2645,406,3550.61,1,0.0018085,1,0.75,1,1,0.695483,
+grounded prompt,q102,factual,2915,213,2848.12,1,0.001407,1,1,1,1,0.844895,
+grounded prompt,q112,mathematical,2655,312,5094.65,1,0.0015765,1,0.5,1,1,0.717781,
+grounded prompt,q116,conceptual,1444,114,2989.8,1,0.0007182,1,1,1,1,0.654678,
+grounded prompt,q124,comparative,2652,199,1947.92,1,0.0012931,1,1,1,1,0.884087,
+grounded prompt,q125,comparative,2819,491,3087.94,1,0.0020732,1,0.6,1,1,0.657617,
+grounded prompt,q126,comparative,2652,440,1447.94,1,0.0018956,1,0.2,1,1,0.752088,
+grounded prompt,q129,multi_hop,2628,278,7589.57,1,0.0014834,1,1,1,1,0.741439,
+grounded prompt,q132,multi_hop,2978,220,1097.32,1,0.0014434,1,1,1,1,0.756293,
+grounded prompt,q133,multi_hop,2501,48,1812.81,0,0.0008703,,,,,,
+grounded prompt,q140,mathematical,2916,226,4040.86,1,0.0014398,1,0,1,1,0.807863,
+grounded prompt,q144,factual,2695,393,2591.22,1,0.001791,1,0.6,1,1,0.721812,
+grounded prompt,q149,mathematical,2724,117,1427.42,1,0.0011097,1,1,1,1,0.746247,
+grounded prompt,q152,factual,2720,198,4548.26,1,0.001311,1,1,1,1,0.780554,
+grounded prompt,q164,factual,2819,106,1040.98,1,0.0011107,1,1,1,1,0.714219,
+grounded prompt,q165,factual,2509,174,2360.49,1,0.0011877,1,1,1,1,0.657784,
+grounded prompt,q166,conceptual,2834,116,3548.15,1,0.0011402,1,1,1,1,0.686707,
+grounded prompt,q167,mathematical,2841,139,2438.09,1,0.0011998,1,1,1,1,0.898309,
+grounded prompt,q172,conceptual,2806,120,1314.23,1,0.0011418,1,1,1,1,0.453584,
+grounded prompt,q174,conceptual,2859,180,1353.76,1,0.0013077,1,1,1,1,0.66626,
+grounded prompt,q187,comparative,2709,215,4261.14,1,0.0013502,1,1,1,1,0.760949,
+grounded prompt,q188,comparative,2511,171,3153.38,1,0.0011808,1,0.5,1,1,0.752361,
+grounded prompt,q189,comparative,2790,350,1611.36,1,0.001712,1,0.333333,1,1,0.851034,
+grounded prompt,q190,multi_hop,2852,146,1451.53,1,0.0012206,1,1,1,1,0.689696,
+grounded prompt,q192,multi_hop,2898,502,1703.13,1,0.0021244,1,0.2,1,1,0.604978,
+grounded prompt,q194,multi_hop,2910,318,1274.67,1,0.001668,1,0.333333,1,1,0.545454,
+grounded prompt,q195,unanswerable,2833,40,723.813,,0.0009499,,,,,,1
+grounded prompt,q196,unanswerable,2786,59,1683.84,,0.0009833,,,,,,1
+grounded prompt,q197,unanswerable,2592,42,1512.46,,0.0008826,,,,,,1
+grounded prompt,q198,unanswerable,2683,69,2390.08,,0.0009774,,,,,,1
+grounded prompt,q199,unanswerable,2613,52,3080.62,,0.0009139,,,,,,1
+grounded prompt,q200,unanswerable,2620,37,742.984,,0.0008785,,,,,,1
+grounded prompt,q201,unanswerable,2644,42,1538.32,,0.0008982,,,,,,1
+grounded prompt,q202,unanswerable,1442,42,3350.44,,0.0005376,,,,,,1
+grounded prompt,q203,unanswerable,1383,40,751.036,,0.0005149,,,,,,1
+grounded prompt,q204,unanswerable,2763,40,1727.97,,0.0009289,,,,,,1
+grounded prompt,q205,unanswerable,2726,37,2847.54,,0.0009103,,,,,,1
+grounded prompt,q206,unanswerable,2733,41,3606.11,,0.0009224,,,,,,1
+grounded prompt,q207,unanswerable,2838,41,1060.51,,0.0009539,,,,,,1
+grounded prompt,q208,unanswerable,2815,43,1154.2,,0.000952,,,,,,1
+grounded prompt,q209,unanswerable,2845,45,3618.13,,0.000966,,,,,,1
+grounded prompt,q210,unanswerable,2807,42,4404.41,,0.0009471,,,,,,1
+grounded prompt,q211,unanswerable,2486,38,792.724,,0.0008408,,,,,,1
+grounded prompt,q212,unanswerable,2839,46,759.559,,0.0009667,,,,,,1
+grounded with checks,q059,factual,2837,225,1024.96,1,0.0014136,1,0.5,1,1,0.729833,
+grounded with checks,q062,conceptual,2843,221,951.241,1,0.0014054,1,0.5,1,1,0.717215,
+grounded with checks,q073,mathematical,2787,248,928.005,1,0.0014561,1,1,1,1,0.657832,
+grounded with checks,q078,mathematical,2597,48,947.129,0,0.0008991,,,,,,
+grounded with checks,q087,conceptual,2645,388,4227.04,1,0.0017635,1,0.75,1,1,0.607794,
+grounded with checks,q102,factual,2915,205,1015.59,1,0.001387,1,1,1,1,0.805681,
+grounded with checks,q112,mathematical,2655,317,3057.38,1,0.001589,1,0.666667,1,1,0.786685,
+grounded with checks,q116,conceptual,1444,206,3743.15,1,0.0009482,1,1,1,1,0.748879,
+grounded with checks,q124,comparative,2652,211,1372.83,1,0.0013231,1,1,1,1,0.887387,
+grounded with checks,q125,comparative,2819,508,2179.07,1,0.0021157,1,0.6,1,1,0.703031,
+grounded with checks,q126,comparative,2652,480,2596.5,1,0.0019956,1,0.166667,1,1,0.766316,
+grounded with checks,q129,multi_hop,2628,297,1867.84,1,0.0015309,1,0.666667,1,1,0.541929,
+grounded with checks,q132,multi_hop,2978,348,3485.96,1,0.0017634,1,1,1,1,0.710221,
+grounded with checks,q133,multi_hop,2501,57,857.476,0,0.0008928,,,,,,
+grounded with checks,q140,mathematical,2916,311,1394.32,1,0.0016523,1,0.5,1,1,0.652933,
+grounded with checks,q144,factual,2695,311,3231.09,1,0.001586,1,0.5,1,1,0.736369,
+grounded with checks,q149,mathematical,2724,117,1430.5,1,0.0011097,1,1,1,1,0.833759,
+grounded with checks,q152,factual,2720,203,1059.97,1,0.0013235,1,1,1,1,0.810812,
+grounded with checks,q164,factual,2819,177,3001.17,1,0.0012882,1,0.5,1,1,0.664554,
+grounded with checks,q165,factual,2509,174,2351.59,1,0.0011877,1,1,1,1,0.674164,
+grounded with checks,q166,conceptual,2834,119,1025.7,1,0.0011477,1,1,1,1,0.369988,
+grounded with checks,q167,mathematical,2841,141,1014.45,1,0.0012048,1,1,1,1,0.796324,
+grounded with checks,q172,conceptual,2806,120,1313.51,1,0.0011418,1,1,1,1,0.463823,
+grounded with checks,q174,conceptual,2859,162,3555.12,1,0.0012627,1,1,1,1,0.695706,
+grounded with checks,q187,comparative,2709,228,960.814,1,0.0013827,1,1,1,1,0.759463,
+grounded with checks,q188,comparative,2511,171,3153.05,1,0.0011808,1,0.5,1,1,0.816492,
+grounded with checks,q189,comparative,2790,354,1487.23,1,0.001722,1,0.333333,1,1,0.710595,
+grounded with checks,q190,multi_hop,2852,138,2663.92,1,0.0012006,1,1,1,1,0.702324,
+grounded with checks,q192,multi_hop,2898,502,1703.05,1,0.0021244,1,0.2,1,1,0.60765,
+grounded with checks,q194,multi_hop,2910,283,1523.29,1,0.0015805,1,0.5,1,1,0.574684,
+grounded with checks,q195,unanswerable,0,0,10.94,,0,,,,,,1
+grounded with checks,q196,unanswerable,2786,45,1668.03,,0.0009483,,,,,,1
+grounded with checks,q197,unanswerable,0,0,16.78,,0,,,,,,1
+grounded with checks,q198,unanswerable,2683,45,683.476,,0.0009174,,,,,,1
+grounded with checks,q199,unanswerable,2613,37,811.881,,0.0008764,,,,,,1
+grounded with checks,q200,unanswerable,2620,37,3555.01,,0.0008785,,,,,,1
+grounded with checks,q201,unanswerable,2644,39,4568.04,,0.0008907,,,,,,1
+grounded with checks,q202,unanswerable,0,0,15.89,,0,,,,,,1
+grounded with checks,q203,unanswerable,0,0,14.18,,0,,,,,,1
+grounded with checks,q204,unanswerable,0,0,16.75,,0,,,,,,1
+grounded with checks,q205,unanswerable,2726,42,787.866,,0.0009228,,,,,,1
+grounded with checks,q206,unanswerable,2733,41,999.779,,0.0009224,,,,,,1
+grounded with checks,q207,unanswerable,2838,41,3815.84,,0.0009539,,,,,,1
+grounded with checks,q208,unanswerable,2815,41,2589.73,,0.000947,,,,,,1
+grounded with checks,q209,unanswerable,2845,45,881.334,,0.000966,,,,,,1
+grounded with checks,q210,unanswerable,2807,42,2541.8,,0.0009471,,,,,,1
+grounded with checks,q211,unanswerable,0,0,20.93,,0,,,,,,1
+grounded with checks,q212,unanswerable,0,0,15.45,,0,,,,,,1

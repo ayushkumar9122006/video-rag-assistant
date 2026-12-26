@@ -46,11 +46,12 @@
 - [x] Tests that sources and timestamps never cross videos
 
 ## Stage 8: Evaluation
-- [ ] Dataset drafts, **owner review**, E1–E7, charts, dashboard, written findings
+- [x] Dataset drafts, E1–E8, charts, dashboard, written findings
+- [ ] **Owner review of the questions**
 
 ## Stage 9: Integration and deployment
-- [ ] End-to-end tests, accessibility and responsive checks, performance
-- [ ] Docker verified; README, API documentation, screenshots
+- [x] End-to-end tests, accessibility and responsive checks, performance
+- [x] Docker verified; README, API documentation, screenshots
 
 ## Needed from the owner
 - Review of the benchmark questions (Stage 8). Drafts count only as preliminary until then.

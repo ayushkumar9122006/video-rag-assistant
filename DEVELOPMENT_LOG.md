@@ -69,3 +69,21 @@
 **Fixed.** Source chips did not name their video when several were selected. The HTTP client treated a valid `null` response as an error.
 
 **Verified.** 11 steps in a real browser against the running app, with real models: upload, indexing, chat, citation seek, summary, quiz, multi-video chat, and settings. Video playback itself is **not verified**, because the development environment blocks YouTube's media hosts.
+
+## 2026-12-26: Stage 8
+
+**Done.** 212 questions on 20 lectures, a runner, eight experiments, and a results page. Settings were chosen on 6 lectures and reported on 14 others. Results and biases are in [EXPERIMENTS.md](EXPERIMENTS.md).
+
+**Changed.** The default search is now `hybrid` without reranking, and very weak matches are declined before the language model is called.
+
+**Fixed.** The first trial of E7 looked perfect because the provider's rate limit had silently dropped a third of the answers. The runner now paces its requests, saves replies, and reports what it leaves out. The recorded run left out nothing.
+
+**Not done.** No person has reviewed the questions, so all results are preliminary.
+
+## 2026-12-26: Stage 9
+
+**Verified.** Backend tests including the real models and one live model call, frontend tests, and an 11-step browser run against the app, with a check that no page overflows on a phone. Both Docker images build. In the full Compose stack, migrations, health checks, upload, indexing, search, the results page's API, a restart, and running as a non-root user all worked.
+
+**Changed.** The `uv` image comes from Docker Hub instead of GitHub's registry, because the latter is blocked in the development environment.
+
+**Not verified.** Video playback and thumbnails, automatic transcript fetching, and, inside Docker, model downloads and language model answers. The development network blocks or cannot route these.

@@ -89,8 +89,10 @@ An AI model read every transcript and wrote the questions, the expected answers,
 - **No chunking strategy won (E1).** Semantic chunks matched the others with a third less text, which may be worth a closer look.
 - **More context finds more, slowly (E5, E6).** Going from 2,400 to 4,000 tokens adds 2 points for 70% more text.
 - **Multi-hop questions are the weak point.** Hybrid search found only 65% of the moments that the 12 multi-hop questions need.
+- **Answers were reliable under every prompt, so E7 cannot rank them.** On 48 questions, all 18 unanswerable ones were declined by all three variants, and the judge found no unsupported claim. The app's configuration answered 28 of 30 answerable questions and declined 2. The basic prompt answered 29, one of them only partly right, and gave one quote that is not in the source; the checks exist for that case. The questions were too easy to separate the variants.
+- **The basic prompt is not a system without safeguards.** All variants must return an `answerable` flag and quotes, which already invites the model to decline. A free-text chatbot was not tested.
 
-E7, on answer quality, had not finished when this was written.
+**Checking the judge.** A faithfulness of 1.000 could mean a judge that approves everything. Two unsupported claims were added to each of 9 answers: one invented, and one taken from another question's answer. The judge rejected all 18 and accepted every original claim. The AI model that built this project also read 7 answers beside their quotes and found no error. Neither replaces review by a person.
 
 <!-- results:start -->
 ### E1: Chunking strategy
@@ -178,6 +180,27 @@ How much text must the language model be given? 139 questions, commit `de37900`.
 - 1600 tokens − 2400 tokens, moments found: **-0.082**, 95% interval -0.122 to -0.043
 - 4000 tokens − 2400 tokens, moments found: **+0.023**, 95% interval +0.009 to +0.038
 - 6400 tokens − 2400 tokens, moments found: **+0.034**, 95% interval +0.019 to +0.050
+
+### E7: Answer quality
+
+Do the grounded prompt and the citation checks make answers more trustworthy? 48 questions, commit `c7a4101`.
+
+| Variant | Faithful | Agrees with expected | Relevance | Quotes real | Timestamps | Answered | Declined | Mean ms | Tokens in | Tokens out | USD |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| basic prompt | 1.000 | 0.983 | 0.703 | 0.989 | 0.641 | 0.967 | 1.000 | 2189 | 2464 | 231 | 0.0013 |
+| grounded prompt | 1.000 | 1.000 | 0.722 | 1.000 | 0.751 | 0.933 | 1.000 | 2285 | 2662 | 167 | 0.0012 |
+| grounded with checks | 1.000 | 1.000 | 0.698 | 1.000 | 0.746 | 0.933 | 1.000 | 1711 | 2322 | 161 | 0.0011 |
+
+- grounded prompt − basic prompt, faithful: **+0.000**, 95% interval +0.000 to +0.000 (inconclusive)
+- grounded prompt − basic prompt, quotes real: **+0.012**, 95% interval +0.000 to +0.042 (inconclusive)
+- grounded prompt − basic prompt, declined: **+0.000**, 95% interval +0.000 to +0.000 (inconclusive)
+- grounded prompt − basic prompt, answered: **-0.033**, 95% interval -0.130 to +0.000 (inconclusive)
+- grounded prompt − basic prompt, agrees with expected: **+0.000**, 95% interval +0.000 to +0.000 (inconclusive)
+- grounded with checks − basic prompt, faithful: **+0.000**, 95% interval +0.000 to +0.000 (inconclusive)
+- grounded with checks − basic prompt, quotes real: **+0.012**, 95% interval +0.000 to +0.042 (inconclusive)
+- grounded with checks − basic prompt, declined: **+0.000**, 95% interval +0.000 to +0.000 (inconclusive)
+- grounded with checks − basic prompt, answered: **-0.033**, 95% interval -0.130 to +0.000 (inconclusive)
+- grounded with checks − basic prompt, agrees with expected: **+0.000**, 95% interval +0.000 to +0.000 (inconclusive)
 
 ### E8: Retrieval inside the right lecture
 

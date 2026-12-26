@@ -4,6 +4,8 @@ Ask a lecture a question and get an answer that shows you the exact moments it c
 
 Long lectures are hard to search. You remember that something was explained, but not where. General chatbots answer from memory, sometimes wrongly, and cannot point to the lecture. This app answers only from the transcripts you give it. Every claim links to the second it was said, and when the lecture does not cover a question, the app says so.
 
+![A lecture beside its chat. The answer cites moments in the video.](docs/screenshots/workspace.png)
+
 **What it does**
 
 - Chat with one video or several, at beginner, intermediate, or advanced level
@@ -105,7 +107,15 @@ These checks prove that a quote is real, not that the claim follows from it. Tha
 | **Hybrid** (default) | **96%** | **0.81** | 16 ms |
 | Hybrid, reranked | 93% | 0.76 | 679 ms |
 
-The gain of hybrid over vector search is conclusive: 8 points, with a 95% interval of 4 to 12. Embedding long chunks in windows instead of cutting them off gains 6 points. The questions share wording with the lectures, which favours BM25 and hybrid search. The method, every experiment, and the known biases are in [EXPERIMENTS.md](EXPERIMENTS.md), and the app shows the results on its Evaluation page.
+The gain of hybrid over vector search is conclusive: 8 points, with a 95% interval of 4 to 12. Embedding long chunks in windows instead of cutting them off gains 6 points. The questions share wording with the lectures, which favours BM25 and hybrid search.
+
+On a sample of 48 questions, the app answered 28 of the 30 answerable ones and declined all 18 that the lectures do not cover. A language model judge found every claim supported by its passage. Simpler prompts did equally well, so this sample does not show that the checks improve answers. A question took 1.7 seconds on average and cost about $0.001 at list prices.
+
+The method, every experiment, and the known biases are in [EXPERIMENTS.md](EXPERIMENTS.md), and the app shows the results on its Evaluation page.
+
+| Compare videos | Take a quiz | See the experiments |
+|---|---|---|
+| ![Comparison of two lectures](docs/screenshots/multi-video.png) | ![A marked quiz with cited explanations](docs/screenshots/quiz.png) | ![Chart of an experiment with confidence intervals](docs/screenshots/evaluation.png) |
 
 ## API
 
@@ -150,4 +160,4 @@ cd frontend && npm test && npm run build
 | [REFERENCE_ANALYSIS.md](REFERENCE_ANALYSIS.md) | Study of three similar projects |
 | [PLAN.md](PLAN.md), [DEVELOPMENT_PLAN.md](DEVELOPMENT_PLAN.md), [TASKS.md](TASKS.md), [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md) | Requirements and progress |
 
-Transcripts used in the benchmark come from [3b1b/captions](https://github.com/3b1b/captions) and are not included, because that repository has no licence.
+Transcripts used in the benchmark come from [3b1b/captions](https://github.com/3b1b/captions) and are not included, because that repository has no licence. The lecture shown in the screenshots is by 3Blue1Brown.
