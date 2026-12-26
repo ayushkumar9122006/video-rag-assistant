@@ -43,3 +43,29 @@
 **Fixed.** Property-based testing found that overlap could produce a chunk lying entirely inside the previous one when the next sentence did not fit. A regression test covers it.
 
 **Verified.** 112 backend tests, including one with the real MiniLM model. Downloading models in the development environment needs `HF_HUB_DISABLE_XET=1`, because Hugging Face's Xet host is blocked there.
+
+## 2026-12-25: Stage 4
+
+**Done.** An LLM interface with an OpenAI-compatible adapter and a scripted fake for tests. The answer pipeline labels sources, asks for claims with quotes, finds each quote in the transcript, and takes the time from that segment. One repair attempt, then the answer is withheld with a reason. Chat sessions with clickable citations.
+
+**Verified.** Answers were checked live against Gemini, including declining questions the lecture does not cover.
+
+## 2026-12-25: Stage 5
+
+**Done.** BM25, Reciprocal Rank Fusion, cross-encoder reranking, and four strategies behind one function. Follow-up questions are rewritten before searching. Every answer keeps a trace with each passage's rank and score per stage.
+
+**Fixed.** `ON CONFLICT` with bound values fails once PostgreSQL switches to a generic query plan, so uploads would have returned 500 after a few requests. The index condition is now literal SQL, with a regression test.
+
+## 2026-12-25: Stage 6
+
+**Done.** Summaries at three lengths, generated notes, quizzes with hidden answers and shuffled options, three explanation levels, and personal notes. All study material is made from whole transcripts by background jobs.
+
+**Fixed.** A slow model call could outlive the job's lease and be run twice; a background thread now renews the lease. Uploading 144 real caption files showed that 10 contain a cue that ends before it starts. Such cues keep their start time and get zero duration. One older test expected them to be rejected and was changed to match; negative durations in JSON uploads are still rejected.
+
+## 2026-12-25: Stage 7
+
+**Done.** Collections, chat and study material over several videos, and comparisons. Each selected video keeps a place in the results. A statement about one video may cite only that video.
+
+**Fixed.** Source chips did not name their video when several were selected. The HTTP client treated a valid `null` response as an error.
+
+**Verified.** 11 steps in a real browser against the running app, with real models: upload, indexing, chat, citation seek, summary, quiz, multi-video chat, and settings. Video playback itself is **not verified**, because the development environment blocks YouTube's media hosts.

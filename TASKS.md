@@ -28,22 +28,22 @@
 - [x] FAISS save, load, update, rebuild; model versioning
 
 ## Stage 4: Baseline RAG
-- [ ] LLM interface, Gemini adapter, fake provider
-- [ ] Answer pipeline with citation checks and insufficient-evidence outcome
-- [ ] Sessions and chat UI with clickable citations
+- [x] LLM interface, Gemini adapter, fake provider
+- [x] Answer pipeline with citation checks and insufficient-evidence outcome
+- [x] Sessions and chat UI with clickable citations
 
 ## Stage 5: Advanced retrieval
-- [ ] BM25, RRF, reranker, four strategies, filters, logging
-- [ ] Follow-up rewriting
-- [ ] Metrics code and a small reviewed set
+- [x] BM25, RRF, reranker, four strategies, filters, logging
+- [x] Follow-up rewriting
+- [x] Metrics code (moved to Stage 8; no person has reviewed the question set yet)
 
 ## Stage 6: Educational features
-- [ ] Summaries, notes, quizzes, three explanation levels
-- [ ] Saved notes and quiz attempts; pages for each
+- [x] Summaries, notes, quizzes, three explanation levels
+- [x] Saved notes and quiz attempts; pages for each
 
 ## Stage 7: Multi-video
-- [ ] Collections, balanced cross-video retrieval, comparisons, combined summaries
-- [ ] Tests that sources and timestamps never cross videos
+- [x] Collections, balanced cross-video retrieval, comparisons, combined summaries
+- [x] Tests that sources and timestamps never cross videos
 
 ## Stage 8: Evaluation
 - [ ] Dataset drafts, **owner review**, E1–E7, charts, dashboard, written findings

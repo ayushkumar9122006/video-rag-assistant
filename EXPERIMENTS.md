@@ -6,7 +6,7 @@ This protocol was written before any experiment. Changes made since then are lis
 
 - Target: 20–30 lectures and about 200 questions: factual, conceptual, mathematical, comparative, multi-hop, and unanswerable.
 - Labels are time spans in a video (TD-12). Each question also has an expected answer and an answerability label.
-- Questions may be drafted with an LLM, but only those a person has reviewed count in reported results.
+- Questions may be drafted with an LLM, but only those a person has reviewed count as final. **No person has reviewed version 1.0 yet, so every result below is preliminary.**
 - The split is by video. Multi-video questions use videos from one split only. Settings are tuned on `dev`; `test` is run once per final configuration.
 
 ## Metrics
@@ -19,7 +19,7 @@ This protocol was written before any experiment. Changes made since then are lis
 | Context tokens | Reported beside span recall, because larger chunks cover more by default |
 | Timestamp accuracy | Share of citations whose start falls inside a labelled span, give or take 15 seconds |
 | Refusal quality | Precision and recall on unanswerable questions |
-| Faithfulness, relevance, evidence support | Ragas and custom checks, with a hand-checked sample |
+| Faithfulness, relevance, evidence support | A language model judge using the Ragas definitions (TD-13), and a check in code that quotes exist |
 | Cost | p50 and p95 latency, tokens, estimated price with the date of the price used |
 
 Unanswerable questions are excluded from retrieval metrics. Comparisons are paired by question with bootstrap 95% confidence intervals, resampled by video. If an interval includes zero, the result is reported as inconclusive.
@@ -53,6 +53,144 @@ Made after looking at `dev` and before any run on `test`:
 
 Each run saves its dataset version, Git commit, full configuration, model revisions, seed, hardware, and per-question results as JSON and CSV in `experiments/`. Charts are generated from those files.
 
-## Results
+## Running
 
-None yet.
+```bash
+git clone --depth 1 https://github.com/3b1b/captions ../captions   # from the repository root
+cd backend
+uv run python -m app.evaluation.experiments E1 E2 E3 E4 E5 E6 E8 --split test --captions ../../captions
+uv run python -m app.evaluation.answers --split test --captions ../../captions   # E7, uses the LLM
+python3 ../scripts/update_results.py
+```
+
+Results on `dev` are in `experiments/dev/`.
+
+## The benchmark
+
+`data/evaluation/benchmark.json`, version 1.0: 212 questions on 20 lectures by 3Blue1Brown (12 on linear algebra, 4 on calculus, 3 on neural networks, and 1 on cryptography).
+
+| | Factual | Conceptual | Mathematical | Comparative | Multi-hop | Unanswerable | Total |
+|---|---|---|---|---|---|---|---|
+| `dev`, 6 videos | 11 | 23 | 7 | 3 | 3 | 8 | 55 |
+| `test`, 14 videos | 39 | 64 | 15 | 9 | 12 | 18 | 157 |
+
+An AI model read every transcript and wrote the questions, the expected answers, and a short phrase that marks where the answer is. A script turned each phrase into the time span of its sentence. This has known biases:
+
+- The author had just read the lecture, so questions share more words with it than a student's would. This favours BM25, and hybrid search with it.
+- Only the main moments are labelled. A correct passage elsewhere counts as wrong, so the scores are lower bounds.
+- One speaker, well-edited captions, and mathematics only. Automatic captions and other subjects may behave differently.
+
+## Results on `test`
+
+- **Hybrid search is best (E4).** It found 96% of the labelled moments, against 88% for vector search and 92% for BM25. The gain over vector search is conclusive.
+- **Reranking did not earn its cost.** It took about 40 times longer than hybrid search. Across all lectures it scored lower than hybrid, and inside one lecture its MRR was higher (0.840 against 0.808); neither difference is conclusive. On `dev` it was conclusively worse than vector search inside one lecture, and that did not repeat on `test`.
+- **Silent truncation does damage (E2).** Cutting chunks at the model's limit lost 6 points. Chunks of 220 tokens lost 9, while giving the language model about half as much text.
+- **The model with the longer input was not better (E3).** BGE small found conclusively fewer moments than windowed MiniLM.
+- **No chunking strategy won (E1).** Semantic chunks matched the others with a third less text, which may be worth a closer look.
+- **More context finds more, slowly (E5, E6).** Going from 2,400 to 4,000 tokens adds 2 points for 70% more text.
+- **Multi-hop questions are the weak point.** Hybrid search found only 65% of the moments that the 12 multi-hop questions need.
+
+E7, on answer quality, had not finished when this was written.
+
+<!-- results:start -->
+### E1: Chunking strategy
+
+Which way of splitting transcripts finds the labelled moments best? 139 questions, commit `de37900`.
+
+| Variant | Moments found | MRR | NDCG | Precision | Recall | Context tokens |
+|---|---|---|---|---|---|---|
+| fixed | 0.879 | 0.695 | 0.693 | 0.213 | 0.847 | 2302 |
+| sentence | 0.861 | 0.712 | 0.706 | 0.198 | 0.834 | 2212 |
+| semantic | 0.860 | 0.684 | 0.707 | 0.175 | 0.854 | 1531 |
+
+- sentence − fixed, moments found: **-0.018**, 95% interval -0.068 to +0.029 (inconclusive)
+- semantic − fixed, moments found: **-0.019**, 95% interval -0.079 to +0.027 (inconclusive)
+
+### E2: Embedding long chunks
+
+What is lost if text beyond the model's 254-token limit is silently cut off? 139 questions, commit `de37900`.
+
+| Variant | Moments found | MRR | NDCG | Precision | Recall | Context tokens |
+|---|---|---|---|---|---|---|
+| 400 tokens, windowed | 0.879 | 0.695 | 0.693 | 0.213 | 0.847 | 2302 |
+| 400 tokens, truncated | 0.820 | 0.644 | 0.613 | 0.188 | 0.739 | 2271 |
+| 220 tokens | 0.788 | 0.606 | 0.603 | 0.194 | 0.729 | 1283 |
+
+- 400 tokens, truncated − 400 tokens, windowed, moments found: **-0.059**, 95% interval -0.103 to -0.015
+- 220 tokens − 400 tokens, windowed, moments found: **-0.091**, 95% interval -0.141 to -0.038
+
+### E3: Embedding model
+
+Does a model with a longer input limit search better? 139 questions, commit `de37900`.
+
+| Variant | Moments found | MRR | NDCG | Precision | Recall | Context tokens |
+|---|---|---|---|---|---|---|
+| MiniLM (254 tokens) | 0.879 | 0.695 | 0.693 | 0.213 | 0.847 | 2302 |
+| BGE small (510 tokens) | 0.823 | 0.695 | 0.662 | 0.194 | 0.757 | 2297 |
+
+- BGE small (510 tokens) − MiniLM (254 tokens), moments found: **-0.056**, 95% interval -0.095 to -0.012
+
+### E4: Retrieval strategy
+
+Do keyword search, fusion, and reranking improve on vector search? 139 questions, commit `de37900`.
+
+| Variant | Moments found | MRR | NDCG | Precision | Recall | Context tokens | Mean ms | p95 ms |
+|---|---|---|---|---|---|---|---|---|
+| vector | 0.879 | 0.695 | 0.693 | 0.213 | 0.847 | 2302 | 15 | 25 |
+| bm25 | 0.920 | 0.797 | 0.789 | 0.225 | 0.884 | 2323 | 0.3 | 0.3 |
+| hybrid | 0.959 | 0.805 | 0.796 | 0.233 | 0.917 | 2323 | 16 | 26 |
+| hybrid_reranked | 0.932 | 0.757 | 0.758 | 0.233 | 0.897 | 2313 | 679 | 947 |
+
+- bm25 − vector, moments found: **+0.041**, 95% interval -0.005 to +0.091 (inconclusive)
+- hybrid − vector, moments found: **+0.080**, 95% interval +0.044 to +0.120
+- hybrid_reranked − vector, moments found: **+0.053**, 95% interval +0.003 to +0.103
+
+### E5: Number of passages
+
+How many passages should be returned, and how many considered? 139 questions, commit `de37900`.
+
+| Variant | Moments found | MRR | NDCG | Precision | Recall | Context tokens |
+|---|---|---|---|---|---|---|
+| top 3 of 30 | 0.843 | 0.791 | 0.747 | 0.393 | 0.803 | 1167 |
+| top 6 of 10 | 0.941 | 0.804 | 0.794 | 0.231 | 0.902 | 2314 |
+| top 6 of 30 | 0.959 | 0.805 | 0.796 | 0.233 | 0.917 | 2323 |
+| top 6 of 60 | 0.959 | 0.805 | 0.796 | 0.233 | 0.917 | 2323 |
+| top 10 of 30 | 0.982 | 0.806 | 0.815 | 0.151 | 0.962 | 3870 |
+
+- top 3 of 30 − top 6 of 30, moments found: **-0.116**, 95% interval -0.155 to -0.075
+- top 6 of 10 − top 6 of 30, moments found: **-0.018**, 95% interval -0.038 to +0.000 (inconclusive)
+- top 6 of 60 − top 6 of 30, moments found: **+0.000**, 95% interval +0.000 to +0.000 (inconclusive)
+- top 10 of 30 − top 6 of 30, moments found: **+0.023**, 95% interval +0.009 to +0.038
+
+### E6: Context size
+
+How much text must the language model be given? 139 questions, commit `de37900`.
+
+| Variant | Moments found | MRR | NDCG | Precision | Recall | Context tokens |
+|---|---|---|---|---|---|---|
+| 800 tokens | 0.785 | 0.770 | 0.712 | 0.511 | 0.722 | 787 |
+| 1600 tokens | 0.878 | 0.795 | 0.763 | 0.308 | 0.838 | 1566 |
+| 2400 tokens | 0.959 | 0.805 | 0.796 | 0.229 | 0.917 | 2351 |
+| 4000 tokens | 0.982 | 0.806 | 0.815 | 0.148 | 0.962 | 3923 |
+| 6400 tokens | 0.993 | 0.806 | 0.822 | 0.096 | 0.981 | 6267 |
+
+- 800 tokens − 2400 tokens, moments found: **-0.174**, 95% interval -0.221 to -0.125
+- 1600 tokens − 2400 tokens, moments found: **-0.082**, 95% interval -0.122 to -0.043
+- 4000 tokens − 2400 tokens, moments found: **+0.023**, 95% interval +0.009 to +0.038
+- 6400 tokens − 2400 tokens, moments found: **+0.034**, 95% interval +0.019 to +0.050
+
+### E8: Retrieval inside the right lecture
+
+How do the strategies compare when the student has already chosen the lecture? 139 questions, commit `de37900`.
+
+| Variant | Moments found | MRR | NDCG | Precision | Recall | Context tokens | Mean ms | p95 ms |
+|---|---|---|---|---|---|---|---|---|
+| vector | 0.969 | 0.775 | 0.800 | 0.231 | 0.956 | 2251 | 16 | 28 |
+| bm25 | 0.978 | 0.827 | 0.838 | 0.234 | 0.957 | 2167 | 1.5 | 2.2 |
+| hybrid | 0.977 | 0.808 | 0.829 | 0.234 | 0.962 | 2246 | 13 | 18 |
+| hybrid_reranked | 0.978 | 0.840 | 0.849 | 0.235 | 0.965 | 2256 | 273 | 439 |
+
+- bm25 − vector, mrr: **+0.052**, 95% interval -0.021 to +0.126 (inconclusive)
+- hybrid − vector, mrr: **+0.032**, 95% interval -0.002 to +0.068 (inconclusive)
+- hybrid_reranked − vector, mrr: **+0.065**, 95% interval -0.001 to +0.126 (inconclusive)
+<!-- results:end -->

@@ -2,8 +2,8 @@
  "id": "E3",
  "title": "Embedding model",
  "question": "Does a model with a longer input limit search better?",
- "created_at": "2026-12-26T01:18:55+00:00",
- "git_commit": "416a2954c49c087a76b46034513875a9b92bed3f-dirty",
+ "created_at": "2026-12-26T01:28:21+00:00",
+ "git_commit": "de37900e8facfd09a5dd9366ac2710b168c739e5",
  "dataset": {
   "name": "yti-math-lectures",
   "version": "1.0",
@@ -48,8 +48,8 @@
      "rrf_k0": 60,
      "context_tokens": 2400,
      "min_per_video": 0,
-     "min_cosine": null,
-     "min_rerank_score": null
+     "min_cosine": 0.3,
+     "min_rerank_score": -9.0
     },
     "scope": "all lectures of the split",
     "chunks": 41
@@ -113,8 +113,8 @@
      "rrf_k0": 60,
      "context_tokens": 2400,
      "min_per_video": 0,
-     "min_cosine": null,
-     "min_rerank_score": null
+     "min_cosine": 0.3,
+     "min_rerank_score": -9.0
     },
     "scope": "all lectures of the split",
     "chunks": 41

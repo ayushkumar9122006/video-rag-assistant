@@ -1,5 +1,5 @@
 FROM python:3.13-slim
-COPY --from=ghcr.io/astral-sh/uv:0.9 /uv /bin/uv
+COPY --from=astral/uv:0.9 /uv /bin/uv
 WORKDIR /app/backend
 ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy PATH=/app/backend/.venv/bin:$PATH PYTHONUNBUFFERED=1 \
     HF_HOME=/models DATA_DIR=/data EXPERIMENTS_DIR=/app/experiments

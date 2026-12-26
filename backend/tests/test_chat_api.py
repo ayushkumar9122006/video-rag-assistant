@@ -96,7 +96,9 @@ def test_unrelated_question_is_declined_without_asking_the_model(client, session
 
 def test_insufficient_evidence_is_explicit(client, session_id, llm):
     llm({"answerable": False, "claims": [], "not_covered": None})
-    answer = send(client, session_id, "Who invented the learning rate for gradient descent?").json()["answer"]
+    answer = send(
+        client, session_id, "Who invented the learning rate for gradient descent?"
+    ).json()["answer"]
     assert answer["outcome"] == "insufficient_evidence"
     assert answer["citations"] == []
     assert answer["trace"]["reason"] == "model_declined"

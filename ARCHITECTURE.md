@@ -1,6 +1,6 @@
 # Architecture
 
-Status: design. [TASKS.md](TASKS.md) shows what is built.
+This describes the system as built. [TASKS.md](TASKS.md) lists the work, and [TECHNICAL_DECISIONS.md](TECHNICAL_DECISIONS.md) the reasons.
 
 ## System
 
@@ -67,7 +67,7 @@ flowchart TD
 |---|---|
 | `vector` | Dense search |
 | `bm25` | Keyword search |
-| `hybrid` | Dense + BM25 → RRF |
+| `hybrid` (default) | Dense + BM25 → RRF |
 | `hybrid_reranked` | Dense + BM25 → RRF → cross-encoder |
 
 All strategies implement one interface and return the same result type, with the chunk, its video, and each stage's rank, score, and latency.
@@ -113,13 +113,15 @@ The server then checks that:
 2. every claim has evidence;
 3. each quote matches that source's text, allowing for small differences.
 
-The matched quote also locates the exact transcript segment, so a citation can point to the sentence rather than the start of a chunk. These checks prove a citation is real. They do **not** prove the claim follows from it; faithfulness is measured separately in Stage 8.
+The matched quote also locates the exact transcript segment, so a citation can point to the sentence rather than the start of a chunk. These checks prove a citation is real. They do **not** prove the claim follows from it; faithfulness is measured separately in [EXPERIMENTS.md](EXPERIMENTS.md).
 
 For comparisons across videos, retrieval reserves a minimum number of context slots per selected video, so one long lecture cannot crowd out the others. If a video has no relevant evidence, the answer says so.
 
 ## Educational features
 
-Each feature has a Pydantic output schema with source IDs, checked as above. Invalid output gets one repair attempt and then a clear error. Long lectures are summarised section by section and then combined. Quiz answers are withheld by the API until the attempt is submitted.
+Summaries, notes, video comparisons, and quizzes run as background jobs over whole transcripts, not over search results, so nothing important is missed. The transcript is split into labelled sources of about 700 characters. Material too long for one request is condensed part by part and then combined.
+
+Each kind has a Pydantic output schema with source IDs, which the server checks and turns into times. In a comparison, a statement about one video may cite only that video. Invalid output gets one repair attempt and then a clear error. The API withholds quiz answers until the attempt is submitted. Explanations at three levels are part of chat.
 
 ## API
 
@@ -130,16 +132,19 @@ All paths are under `/api/v1`. Errors share one shape: `{"error": {"code", "mess
 | `GET /health/live`, `GET /health/ready` | Process up; database, index directory, and worker status |
 | `POST /videos`, `GET /videos`, `GET /videos/{id}`, `DELETE /videos/{id}` | Library |
 | `PUT /videos/{id}/transcript`, `GET /videos/{id}/transcript` | Upload; read segments |
-| `POST /videos/{id}/reindex` | Rebuild with new settings |
-| `GET /jobs/{id}`, `POST /jobs/{id}/retry` | Progress |
+| `POST /videos/{id}/reindex`, `GET /videos/{id}/job` | Rebuild with new settings; progress |
 | `POST /search` | Retrieval only; works without an LLM key |
-| `/collections`, `/collections/{id}/videos` | Collections |
-| `/sessions`, `POST /sessions/{id}/messages` | Chat |
-| `POST /videos/{id}/summaries`, `POST /collections/{id}/summaries`, `POST /explanations` | Learning content |
-| `/notes`, `POST /notes/generate` | Notes |
-| `POST /quizzes`, `GET /quizzes/{id}`, `POST /quizzes/{id}/attempts` | Quizzes |
-| `GET /evaluation/runs`, `GET /evaluation/runs/{id}` | Results |
+| `POST /sessions`, `GET /sessions`, `DELETE /sessions/{id}` | Conversations about one or more videos |
+| `GET /sessions/{id}/messages`, `POST /sessions/{id}/messages` | Read; ask a question |
+| `POST /materials`, `GET /materials`, `GET /materials/{id}`, `DELETE /materials/{id}` | Summaries, generated notes, comparisons, quizzes |
+| `POST /materials/{id}/retry` | Run a failed one again |
+| `POST /materials/{id}/attempts`, `GET /materials/{id}/attempts` | Submit a quiz; past scores |
+| `/collections`, `/collections/{id}` | Collections of videos |
+| `/notes`, `/notes/{id}` | The student's own notes |
+| `GET /evaluation/experiments` | Recorded results |
 | `GET /settings`, `PATCH /settings` | Preferences; reports whether a key is set, never its value |
+
+The full contract is in [docs/openapi.json](docs/openapi.json), and at `/api/v1/docs` while the API runs.
 
 ## Frontend
 
@@ -164,6 +169,6 @@ The player exposes one `seekTo(videoId, seconds)` function used by the transcrip
 | Integration | Real PostgreSQL and FAISS with deterministic embedder and fake LLM |
 | Model tests (opt-in) | Real MiniLM and cross-encoder |
 | Live tests (opt-in) | Gemini and YouTube; never in the default run |
-| Frontend | Vitest components; Playwright for main journeys |
+| Frontend | Vitest components; `scripts/e2e.mjs` drives the main journey in a real browser against the live app |
 
 A skipped opt-in test is reported as skipped, not passed.

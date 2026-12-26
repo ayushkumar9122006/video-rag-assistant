@@ -37,6 +37,8 @@ The plan specifies 400-token chunks and `all-MiniLM-L6-v2`. The [model card](htt
 ## TD-08: Cross-encoder reranking
 `cross-encoder/ms-marco-MiniLM-L-6-v2` by default, ranking by its score alone. Query plus chunk must fit its input limit; this will be checked in code. It is trained on web search, so its benefit on lecture speech is a question for the benchmark, not an assumption.
 
+**Update, 2026-12-26:** on the development split it added 0.2 to 0.5 seconds per question without a measured gain. The default is now `hybrid`; reranking remains a setting. See [EXPERIMENTS.md](EXPERIMENTS.md).
+
 ## TD-09: The model cites source IDs, not times
 See [Answering](ARCHITECTURE.md#answering). The server supplies all timestamps from stored segments. This makes invented timestamps impossible by construction.
 
@@ -53,14 +55,22 @@ Free-tier prompts may be used to improve Google's products. Without a key, inges
 ## TD-12: Evaluation labels are time spans
 See [Evaluation](DATABASE_SCHEMA.md#evaluation). This is a deliberate change from the plan, which labels chunk IDs.
 
-## TD-13: Ragas is optional
-Ragas pulls in LangChain and other large packages. It goes in an `eval` dependency group, outside the app image. Its scores come from an LLM judge, so a sample is checked by hand.
+## TD-13: Ragas is not used
+Ragas pulls in LangChain and other large packages, and it makes several model calls per answer, which the provider's free tier does not allow for a useful sample. Our judge uses the same definitions in one call: faithfulness is the share of claims supported by the context, and answer relevance is the similarity between the question and questions generated from the answer. As with Ragas, the scores come from a language model and need human checking.
 
 ## TD-14: Single local user
 `users` exists and rows have owners, but there is no login. This keeps scope on retrieval. Authentication blocks public deployment.
 
 ## TD-15: Tooling
 Python 3.13, `uv` with a lockfile, Ruff, mypy, Pytest. Node 22, npm lockfile. Docker uses CPU-only PyTorch, because the default Linux build brings large GPU libraries. Exact versions are pinned when Stage 1 installs and tests them.
+
+## TD-16: Benchmark and results are files
+The benchmark and every result are JSON and CSV files in Git, and the dashboard reads them through the API. A result therefore always sits beside the code version that produced it, can be reviewed in a diff, and needs no import step. The first design had five database tables for this.
+
+Transcripts are not in the repository, because their source has no licence that allows it. The benchmark stores a checksum of each caption file, and the runner stops if a file differs.
+
+## TD-17: One table for generated study material
+Summaries, notes, comparisons, and quizzes are created by the same job, polled the same way, and deleted the same way. They are rows of `study_materials` whose `content` is validated by a Pydantic schema for each kind. Separate tables for quiz questions and answers would add joins without adding a query the app needs.
 
 ## Changes from PLAN.md
 
@@ -70,4 +80,8 @@ Python 3.13, `uv` with a lockfile, Ruff, mypy, Pytest. Node 22, npm lockfile. Do
 | 400-token chunks with MiniLM | Kept, with windowed embedding | TD-05 |
 | Root `requirements.txt` and `Dockerfile` | `backend/pyproject.toml` with lockfile; one Dockerfile per app | Reproducible, separate builds |
 | New `youtube-intelligence/` folder | This repository's root | It already exists |
+| Reranked hybrid retrieval as the final pipeline | Built, but `hybrid` is the default | TD-08 |
+| Evaluation tables | Files | TD-16 |
+| Ragas | Own judge with the same definitions | TD-13 |
+| Tables for each kind of study material | `study_materials` | TD-17 |
 | – | `jobs`, `llm`, `services` modules | TD-01, TD-11, thin routes |

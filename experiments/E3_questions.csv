@@ -1,0 +1,279 @@
+variant,question,category,span_recall@6,precision@6,recall@6,mrr,ndcg@6,hit@6,context_tokens
+MiniLM (254 tokens),q056,factual,1,0.166667,1,0.25,0.430677,1,2400
+MiniLM (254 tokens),q057,factual,1,0.333333,1,1,1,1,2378
+MiniLM (254 tokens),q058,conceptual,1,0.333333,1,0.5,0.650921,1,2399
+MiniLM (254 tokens),q059,factual,1,0.166667,1,0.5,0.63093,1,2378
+MiniLM (254 tokens),q060,conceptual,1,0.166667,1,0.5,0.63093,1,2377
+MiniLM (254 tokens),q061,conceptual,1,0.166667,1,1,1,1,2298
+MiniLM (254 tokens),q062,conceptual,0,0,0,0,0,0,2374
+MiniLM (254 tokens),q063,conceptual,1,0.166667,1,1,1,1,2378
+MiniLM (254 tokens),q064,factual,1,0.166667,1,1,1,1,2378
+MiniLM (254 tokens),q065,factual,1,0.166667,1,1,1,1,2375
+MiniLM (254 tokens),q066,conceptual,1,0.166667,1,1,1,1,2170
+MiniLM (254 tokens),q067,factual,1,0.166667,1,1,1,1,2088
+MiniLM (254 tokens),q068,conceptual,1,0.166667,1,1,1,1,2225
+MiniLM (254 tokens),q069,conceptual,1,0.166667,1,0.333333,0.5,1,2396
+MiniLM (254 tokens),q070,mathematical,1,0.333333,1,1,1,1,2400
+MiniLM (254 tokens),q071,factual,0,0,0,0,0,0,2228
+MiniLM (254 tokens),q072,conceptual,1,0.166667,0.5,0.25,0.264068,1,2118
+MiniLM (254 tokens),q073,mathematical,0,0.166667,0.333333,1,0.469279,1,2210
+MiniLM (254 tokens),q074,factual,1,0.166667,1,0.5,0.63093,1,2400
+MiniLM (254 tokens),q075,factual,1,0.166667,1,0.333333,0.5,1,2087
+MiniLM (254 tokens),q076,conceptual,1,0.166667,1,0.25,0.430677,1,2058
+MiniLM (254 tokens),q077,conceptual,1,0.166667,1,0.2,0.386853,1,1874
+MiniLM (254 tokens),q078,mathematical,1,0.166667,1,1,1,1,2400
+MiniLM (254 tokens),q079,mathematical,1,0.333333,1,1,0.850345,1,2007
+MiniLM (254 tokens),q080,conceptual,1,0.333333,1,1,1,1,1960
+MiniLM (254 tokens),q081,conceptual,1,0.333333,1,1,1,1,2057
+MiniLM (254 tokens),q082,factual,1,0.166667,1,0.5,0.63093,1,2397
+MiniLM (254 tokens),q083,mathematical,1,0.166667,1,1,1,1,2397
+MiniLM (254 tokens),q084,conceptual,1,0.166667,1,1,1,1,2400
+MiniLM (254 tokens),q085,conceptual,1,0.333333,1,1,1,1,2397
+MiniLM (254 tokens),q086,conceptual,1,0.333333,1,1,0.919721,1,2397
+MiniLM (254 tokens),q087,conceptual,1,0.333333,1,1,0.919721,1,2397
+MiniLM (254 tokens),q088,conceptual,1,0.166667,1,0.5,0.63093,1,2397
+MiniLM (254 tokens),q089,factual,1,0.333333,1,1,1,1,2397
+MiniLM (254 tokens),q090,conceptual,1,0.166667,0.5,0.5,0.386853,1,2397
+MiniLM (254 tokens),q091,mathematical,1,0.333333,1,1,1,1,2260
+MiniLM (254 tokens),q092,factual,1,0.166667,1,1,1,1,2053
+MiniLM (254 tokens),q093,conceptual,1,0.166667,1,1,1,1,2399
+MiniLM (254 tokens),q094,conceptual,1,0.333333,1,1,1,1,2400
+MiniLM (254 tokens),q095,factual,0,0,0,0,0,0,2006
+MiniLM (254 tokens),q096,conceptual,1,0.166667,1,0.5,0.63093,1,2400
+MiniLM (254 tokens),q097,conceptual,1,0.166667,1,1,1,1,2399
+MiniLM (254 tokens),q098,factual,1,0.166667,1,1,1,1,2397
+MiniLM (254 tokens),q099,factual,1,0.166667,1,0.333333,0.5,1,2101
+MiniLM (254 tokens),q100,factual,0,0,0,0,0,0,2398
+MiniLM (254 tokens),q101,conceptual,1,0.166667,1,0.5,0.63093,1,2400
+MiniLM (254 tokens),q102,factual,1,0.166667,0.5,1,0.613147,1,2400
+MiniLM (254 tokens),q103,conceptual,1,0.166667,1,0.25,0.430677,1,2129
+MiniLM (254 tokens),q104,mathematical,1,0.333333,1,1,0.850345,1,2400
+MiniLM (254 tokens),q105,conceptual,0.5,0.166667,0.25,0.25,0.168128,1,2306
+MiniLM (254 tokens),q106,conceptual,1,0.333333,1,1,0.850345,1,2400
+MiniLM (254 tokens),q107,conceptual,1,0.333333,1,0.333333,0.570642,1,2396
+MiniLM (254 tokens),q108,conceptual,1,0.333333,1,1,1,1,2129
+MiniLM (254 tokens),q109,factual,1,0.166667,1,0.2,0.386853,1,2397
+MiniLM (254 tokens),q110,conceptual,1,0.166667,1,0.25,0.430677,1,2397
+MiniLM (254 tokens),q111,conceptual,1,0.333333,1,0.25,0.501266,1,2295
+MiniLM (254 tokens),q112,mathematical,1,0.166667,1,0.333333,0.5,1,2209
+MiniLM (254 tokens),q113,conceptual,1,0.166667,1,0.5,0.63093,1,2397
+MiniLM (254 tokens),q114,factual,1,0.166667,1,0.5,0.63093,1,2295
+MiniLM (254 tokens),q115,conceptual,1,0.166667,1,1,1,1,2397
+MiniLM (254 tokens),q116,conceptual,1,0.166667,1,1,1,1,2121
+MiniLM (254 tokens),q117,conceptual,1,0.166667,1,1,1,1,2122
+MiniLM (254 tokens),q118,conceptual,1,0.333333,1,0.5,0.693426,1,2228
+MiniLM (254 tokens),q119,factual,0,0,0,0,0,0,2228
+MiniLM (254 tokens),q120,mathematical,1,0.166667,1,0.5,0.63093,1,2396
+MiniLM (254 tokens),q121,factual,1,0.333333,1,1,0.877215,1,1819
+MiniLM (254 tokens),q122,comparative,1,0.333333,1,0.5,0.693426,1,2378
+MiniLM (254 tokens),q123,comparative,1,0.166667,1,0.2,0.386853,1,2400
+MiniLM (254 tokens),q124,comparative,0.5,0.166667,0.5,0.25,0.264068,1,2072
+MiniLM (254 tokens),q125,comparative,0.5,0.166667,0.5,0.5,0.386853,1,2194
+MiniLM (254 tokens),q126,comparative,1,0.166667,1,0.5,0.63093,1,2295
+MiniLM (254 tokens),q127,comparative,1,0.166667,1,0.5,0.63093,1,2122
+MiniLM (254 tokens),q128,multi_hop,0.333333,0.166667,0.333333,1,0.469279,1,2105
+MiniLM (254 tokens),q129,multi_hop,0.333333,0.166667,0.25,0.5,0.246302,1,2191
+MiniLM (254 tokens),q130,multi_hop,0.5,0.166667,0.5,0.5,0.386853,1,2212
+MiniLM (254 tokens),q131,multi_hop,1,0.5,1,1,1,1,2212
+MiniLM (254 tokens),q132,multi_hop,1,0.5,1,1,1,1,2212
+MiniLM (254 tokens),q133,multi_hop,0.5,0.166667,0.5,1,0.613147,1,2015
+MiniLM (254 tokens),q134,multi_hop,0.5,0.166667,0.5,0.2,0.237198,1,2288
+MiniLM (254 tokens),q135,mathematical,1,0.166667,1,1,1,1,2294
+MiniLM (254 tokens),q136,conceptual,1,0.166667,1,1,1,1,2295
+MiniLM (254 tokens),q137,factual,1,0.166667,0.5,1,0.613147,1,2294
+MiniLM (254 tokens),q138,conceptual,1,0.166667,0.5,1,0.613147,1,2297
+MiniLM (254 tokens),q139,conceptual,1,0.333333,1,1,1,1,2295
+MiniLM (254 tokens),q140,mathematical,0,0,0,0,0,0,2396
+MiniLM (254 tokens),q141,conceptual,1,0.166667,1,0.5,0.63093,1,2396
+MiniLM (254 tokens),q142,factual,1,0.333333,1,1,1,1,2208
+MiniLM (254 tokens),q143,factual,1,0.333333,1,1,1,1,2143
+MiniLM (254 tokens),q144,factual,0.5,0.166667,0.333333,1,0.469279,1,2398
+MiniLM (254 tokens),q145,factual,0,0,0,0,0,0,2398
+MiniLM (254 tokens),q146,conceptual,1,0.166667,1,1,1,1,2209
+MiniLM (254 tokens),q147,conceptual,1,0.166667,1,1,1,1,2397
+MiniLM (254 tokens),q148,conceptual,1,0.166667,1,0.5,0.63093,1,2398
+MiniLM (254 tokens),q149,mathematical,1,0.333333,1,1,1,1,2208
+MiniLM (254 tokens),q150,conceptual,1,0.333333,1,0.5,0.693426,1,2126
+MiniLM (254 tokens),q151,conceptual,1,0.166667,1,0.166667,0.356207,1,2396
+MiniLM (254 tokens),q152,factual,1,0.333333,1,1,0.850345,1,2309
+MiniLM (254 tokens),q153,conceptual,1,0.166667,1,1,1,1,2399
+MiniLM (254 tokens),q154,factual,1,0.166667,1,0.25,0.430677,1,2128
+MiniLM (254 tokens),q155,factual,1,0.333333,1,1,1,1,2400
+MiniLM (254 tokens),q156,mathematical,1,0.166667,0.5,0.5,0.386853,1,2400
+MiniLM (254 tokens),q157,factual,1,0.166667,1,1,1,1,2400
+MiniLM (254 tokens),q158,factual,1,0.333333,0.666667,1,0.765361,1,2400
+MiniLM (254 tokens),q159,conceptual,1,0.333333,1,1,0.919721,1,2400
+MiniLM (254 tokens),q160,conceptual,1,0.5,0.5,1,0.527454,1,2400
+MiniLM (254 tokens),q161,conceptual,1,0.166667,1,0.5,0.63093,1,2400
+MiniLM (254 tokens),q162,conceptual,1,0.333333,1,0.5,0.60526,1,2102
+MiniLM (254 tokens),q163,conceptual,1,0.166667,1,0.2,0.386853,1,2399
+MiniLM (254 tokens),q164,factual,0,0.166667,0.333333,1,0.469279,1,2400
+MiniLM (254 tokens),q165,factual,1,0.166667,1,1,1,1,2399
+MiniLM (254 tokens),q166,conceptual,1,0.333333,1,0.333333,0.524981,1,2400
+MiniLM (254 tokens),q167,mathematical,1,0.333333,1,1,1,1,2399
+MiniLM (254 tokens),q168,conceptual,1,0.166667,1,0.166667,0.356207,1,2400
+MiniLM (254 tokens),q169,factual,1,0.5,1,1,1,1,2090
+MiniLM (254 tokens),q170,conceptual,1,0.166667,1,0.5,0.63093,1,2399
+MiniLM (254 tokens),q171,conceptual,1,0.166667,1,1,1,1,2399
+MiniLM (254 tokens),q172,conceptual,0,0,0,0,0,0,2398
+MiniLM (254 tokens),q173,factual,1,0.166667,1,1,1,1,2399
+MiniLM (254 tokens),q174,conceptual,0,0,0,0,0,0,2102
+MiniLM (254 tokens),q175,conceptual,1,0.333333,1,1,0.877215,1,2399
+MiniLM (254 tokens),q176,factual,1,0.166667,1,1,1,1,2400
+MiniLM (254 tokens),q177,conceptual,1,0.166667,1,1,1,1,2386
+MiniLM (254 tokens),q178,conceptual,1,0.333333,1,1,0.919721,1,2400
+MiniLM (254 tokens),q179,factual,1,0.5,0.75,1,0.787702,1,2400
+MiniLM (254 tokens),q180,mathematical,1,0.166667,1,1,1,1,2399
+MiniLM (254 tokens),q181,conceptual,1,0.166667,1,0.5,0.63093,1,2399
+MiniLM (254 tokens),q182,conceptual,1,0.166667,1,0.5,0.63093,1,2399
+MiniLM (254 tokens),q183,factual,1,0.333333,1,1,1,1,2399
+MiniLM (254 tokens),q184,conceptual,1,0.166667,1,0.5,0.63093,1,2399
+MiniLM (254 tokens),q185,conceptual,1,0.166667,1,0.5,0.63093,1,2398
+MiniLM (254 tokens),q186,factual,1,0.166667,1,1,1,1,2399
+MiniLM (254 tokens),q187,comparative,1,0.166667,1,0.333333,0.5,1,2400
+MiniLM (254 tokens),q188,comparative,1,0.166667,1,1,1,1,2102
+MiniLM (254 tokens),q189,comparative,1,0.166667,1,1,1,1,2400
+MiniLM (254 tokens),q190,multi_hop,0.5,0.166667,0.333333,1,0.469279,1,2399
+MiniLM (254 tokens),q191,multi_hop,1,0.333333,1,0.5,0.650921,1,2227
+MiniLM (254 tokens),q192,multi_hop,1,0.333333,0.666667,1,0.650821,1,2400
+MiniLM (254 tokens),q193,multi_hop,1,0.333333,1,1,0.831555,1,2399
+MiniLM (254 tokens),q194,multi_hop,0.5,0.166667,0.5,0.25,0.264068,1,2398
+BGE small (510 tokens),q056,factual,0,0,0,0,0,0,2396
+BGE small (510 tokens),q057,factual,1,0.333333,1,1,1,1,2297
+BGE small (510 tokens),q058,conceptual,1,0.333333,1,1,0.831555,1,2244
+BGE small (510 tokens),q059,factual,1,0.166667,1,0.333333,0.5,1,2399
+BGE small (510 tokens),q060,conceptual,1,0.166667,1,1,1,1,2399
+BGE small (510 tokens),q061,conceptual,1,0.166667,1,0.5,0.63093,1,2298
+BGE small (510 tokens),q062,conceptual,1,0.166667,1,1,1,1,2207
+BGE small (510 tokens),q063,conceptual,1,0.166667,1,0.5,0.63093,1,2377
+BGE small (510 tokens),q064,factual,1,0.166667,1,1,1,1,2276
+BGE small (510 tokens),q065,factual,0,0,0,0,0,0,2400
+BGE small (510 tokens),q066,conceptual,1,0.166667,1,1,1,1,2400
+BGE small (510 tokens),q067,factual,1,0.166667,1,0.5,0.63093,1,2400
+BGE small (510 tokens),q068,conceptual,1,0.166667,1,1,1,1,2228
+BGE small (510 tokens),q069,conceptual,1,0.166667,1,0.5,0.63093,1,2395
+BGE small (510 tokens),q070,mathematical,1,0.166667,0.5,1,0.613147,1,2396
+BGE small (510 tokens),q071,factual,0,0,0,0,0,0,2400
+BGE small (510 tokens),q072,conceptual,1,0.166667,0.5,0.25,0.264068,1,2396
+BGE small (510 tokens),q073,mathematical,1,0.166667,0.333333,1,0.469279,1,2398
+BGE small (510 tokens),q074,factual,1,0.166667,1,1,1,1,2400
+BGE small (510 tokens),q075,factual,1,0.166667,1,1,1,1,2138
+BGE small (510 tokens),q076,conceptual,1,0.166667,1,0.5,0.63093,1,2007
+BGE small (510 tokens),q077,conceptual,1,0.166667,1,0.333333,0.5,1,2129
+BGE small (510 tokens),q078,mathematical,1,0.166667,1,0.333333,0.5,1,1939
+BGE small (510 tokens),q079,mathematical,1,0.166667,0.5,0.25,0.264068,1,2192
+BGE small (510 tokens),q080,conceptual,1,0.333333,1,1,0.877215,1,1960
+BGE small (510 tokens),q081,conceptual,1,0.333333,1,1,1,1,1819
+BGE small (510 tokens),q082,factual,0,0,0,0,0,0,2397
+BGE small (510 tokens),q083,mathematical,0,0,0,0,0,0,2209
+BGE small (510 tokens),q084,conceptual,1,0.166667,1,1,1,1,2400
+BGE small (510 tokens),q085,conceptual,1,0.333333,1,1,1,1,2225
+BGE small (510 tokens),q086,conceptual,1,0.166667,0.5,1,0.613147,1,2397
+BGE small (510 tokens),q087,conceptual,1,0.333333,1,0.5,0.693426,1,2397
+BGE small (510 tokens),q088,conceptual,1,0.166667,1,0.5,0.63093,1,2397
+BGE small (510 tokens),q089,factual,1,0.166667,0.5,1,0.613147,1,2399
+BGE small (510 tokens),q090,conceptual,1,0.333333,1,1,1,1,2397
+BGE small (510 tokens),q091,mathematical,1,0.166667,0.5,1,0.613147,1,2256
+BGE small (510 tokens),q092,factual,1,0.166667,1,0.333333,0.5,1,2308
+BGE small (510 tokens),q093,conceptual,1,0.166667,1,1,1,1,2244
+BGE small (510 tokens),q094,conceptual,1,0.333333,1,1,1,1,2400
+BGE small (510 tokens),q095,factual,0,0,0,0,0,0,2228
+BGE small (510 tokens),q096,conceptual,1,0.166667,1,1,1,1,2225
+BGE small (510 tokens),q097,conceptual,1,0.166667,1,1,1,1,2053
+BGE small (510 tokens),q098,factual,1,0.166667,1,1,1,1,2129
+BGE small (510 tokens),q099,factual,1,0.166667,1,0.2,0.386853,1,2023
+BGE small (510 tokens),q100,factual,0,0,0,0,0,0,2223
+BGE small (510 tokens),q101,conceptual,1,0.166667,1,1,1,1,2228
+BGE small (510 tokens),q102,factual,1,0.166667,0.5,1,0.613147,1,2400
+BGE small (510 tokens),q103,conceptual,1,0.166667,1,0.5,0.63093,1,2129
+BGE small (510 tokens),q104,mathematical,1,0.333333,1,0.5,0.60526,1,2400
+BGE small (510 tokens),q105,conceptual,0.5,0.166667,0.25,0.5,0.246302,1,2400
+BGE small (510 tokens),q106,conceptual,0.5,0.166667,0.5,1,0.613147,1,2400
+BGE small (510 tokens),q107,conceptual,1,0.166667,0.5,0.5,0.386853,1,2212
+BGE small (510 tokens),q108,conceptual,1,0.333333,1,0.5,0.650921,1,2128
+BGE small (510 tokens),q109,factual,1,0.166667,1,1,1,1,2397
+BGE small (510 tokens),q110,conceptual,1,0.166667,1,0.5,0.63093,1,2397
+BGE small (510 tokens),q111,conceptual,1,0.333333,1,1,1,1,2295
+BGE small (510 tokens),q112,mathematical,0,0,0,0,0,0,2396
+BGE small (510 tokens),q113,conceptual,0,0,0,0,0,0,2140
+BGE small (510 tokens),q114,factual,1,0.166667,1,1,1,1,2295
+BGE small (510 tokens),q115,conceptual,1,0.166667,1,0.333333,0.5,1,2242
+BGE small (510 tokens),q116,conceptual,1,0.166667,1,0.5,0.63093,1,2212
+BGE small (510 tokens),q117,conceptual,1,0.166667,1,0.5,0.63093,1,2071
+BGE small (510 tokens),q118,conceptual,1,0.333333,1,0.5,0.60526,1,2228
+BGE small (510 tokens),q119,factual,0,0,0,0,0,0,2227
+BGE small (510 tokens),q120,mathematical,1,0.166667,1,1,1,1,2396
+BGE small (510 tokens),q121,factual,1,0.333333,1,1,0.831555,1,2071
+BGE small (510 tokens),q122,comparative,1,0.333333,1,1,0.919721,1,2375
+BGE small (510 tokens),q123,comparative,1,0.166667,1,0.5,0.63093,1,2398
+BGE small (510 tokens),q124,comparative,0.5,0.166667,0.5,0.5,0.386853,1,2260
+BGE small (510 tokens),q125,comparative,0.5,0.166667,0.5,1,0.613147,1,2050
+BGE small (510 tokens),q126,comparative,1,0.166667,1,0.5,0.63093,1,2295
+BGE small (510 tokens),q127,comparative,1,0.166667,1,0.5,0.63093,1,2071
+BGE small (510 tokens),q128,multi_hop,0.666667,0.333333,0.666667,1,0.765361,1,2102
+BGE small (510 tokens),q129,multi_hop,0.666667,0.5,0.75,0.333333,0.514337,1,2105
+BGE small (510 tokens),q130,multi_hop,0.5,0.166667,0.5,1,0.613147,1,2400
+BGE small (510 tokens),q131,multi_hop,1,0.5,1,1,0.967468,1,2212
+BGE small (510 tokens),q132,multi_hop,1,0.5,1,1,1,1,1941
+BGE small (510 tokens),q133,multi_hop,0.5,0.166667,0.5,1,0.613147,1,2256
+BGE small (510 tokens),q134,multi_hop,0,0,0,0,0,0,2289
+BGE small (510 tokens),q135,mathematical,1,0.166667,1,1,1,1,2294
+BGE small (510 tokens),q136,conceptual,1,0.166667,1,1,1,1,2295
+BGE small (510 tokens),q137,factual,1,0.333333,1,1,0.850345,1,2294
+BGE small (510 tokens),q138,conceptual,1,0.333333,1,1,0.919721,1,2295
+BGE small (510 tokens),q139,conceptual,1,0.333333,1,1,0.919721,1,2298
+BGE small (510 tokens),q140,mathematical,0,0,0,0,0,0,2396
+BGE small (510 tokens),q141,conceptual,1,0.166667,1,0.5,0.63093,1,2395
+BGE small (510 tokens),q142,factual,1,0.333333,1,1,0.919721,1,1872
+BGE small (510 tokens),q143,factual,1,0.166667,0.5,1,0.613147,1,2141
+BGE small (510 tokens),q144,factual,1,0.333333,0.666667,1,0.765361,1,2397
+BGE small (510 tokens),q145,factual,1,0.166667,0.5,0.25,0.264068,1,2397
+BGE small (510 tokens),q146,conceptual,1,0.166667,1,1,1,1,2397
+BGE small (510 tokens),q147,conceptual,1,0.166667,1,1,1,1,2397
+BGE small (510 tokens),q148,conceptual,1,0.166667,1,1,1,1,2398
+BGE small (510 tokens),q149,mathematical,1,0.166667,0.5,0.5,0.386853,1,2396
+BGE small (510 tokens),q150,conceptual,1,0.333333,1,0.5,0.650921,1,2397
+BGE small (510 tokens),q151,conceptual,0,0,0,0,0,0,2225
+BGE small (510 tokens),q152,factual,0,0,0,0,0,0,2397
+BGE small (510 tokens),q153,conceptual,1,0.166667,1,0.5,0.63093,1,2399
+BGE small (510 tokens),q154,factual,1,0.166667,1,0.5,0.63093,1,2397
+BGE small (510 tokens),q155,factual,1,0.333333,1,1,0.919721,1,2399
+BGE small (510 tokens),q156,mathematical,1,0.166667,0.5,1,0.613147,1,2400
+BGE small (510 tokens),q157,factual,1,0.166667,1,1,1,1,2400
+BGE small (510 tokens),q158,factual,1,0.333333,0.666667,1,0.765361,1,2400
+BGE small (510 tokens),q159,conceptual,1,0.166667,0.5,0.25,0.264068,1,2400
+BGE small (510 tokens),q160,conceptual,0.5,0.666667,0.666667,1,0.731636,1,2400
+BGE small (510 tokens),q161,conceptual,1,0.166667,1,1,1,1,2400
+BGE small (510 tokens),q162,conceptual,0.5,0.166667,0.5,0.166667,0.218407,1,2101
+BGE small (510 tokens),q163,conceptual,1,0.166667,1,1,1,1,2398
+BGE small (510 tokens),q164,factual,0,0,0,0,0,0,2400
+BGE small (510 tokens),q165,factual,1,0.166667,1,1,1,1,2102
+BGE small (510 tokens),q166,conceptual,1,0.333333,1,1,1,1,2400
+BGE small (510 tokens),q167,mathematical,1,0.166667,0.5,0.2,0.237198,1,2399
+BGE small (510 tokens),q168,conceptual,1,0.166667,1,1,1,1,2400
+BGE small (510 tokens),q169,factual,1,0.333333,0.666667,1,0.765361,1,2090
+BGE small (510 tokens),q170,conceptual,0,0,0,0,0,0,2399
+BGE small (510 tokens),q171,conceptual,1,0.166667,1,1,1,1,2399
+BGE small (510 tokens),q172,conceptual,0,0,0,0,0,0,2385
+BGE small (510 tokens),q173,factual,1,0.166667,1,1,1,1,2399
+BGE small (510 tokens),q174,conceptual,0,0,0,0,0,0,2103
+BGE small (510 tokens),q175,conceptual,1,0.333333,1,1,0.850345,1,2399
+BGE small (510 tokens),q176,factual,1,0.166667,1,0.5,0.63093,1,2386
+BGE small (510 tokens),q177,conceptual,1,0.166667,1,1,1,1,2400
+BGE small (510 tokens),q178,conceptual,1,0.333333,1,1,1,1,2385
+BGE small (510 tokens),q179,factual,1,0.5,0.75,1,0.709527,1,2399
+BGE small (510 tokens),q180,mathematical,1,0.166667,1,1,1,1,2399
+BGE small (510 tokens),q181,conceptual,1,0.166667,1,0.5,0.63093,1,2399
+BGE small (510 tokens),q182,conceptual,1,0.166667,1,0.5,0.63093,1,2398
+BGE small (510 tokens),q183,factual,1,0.333333,1,1,1,1,2399
+BGE small (510 tokens),q184,conceptual,1,0.166667,1,1,1,1,2244
+BGE small (510 tokens),q185,conceptual,1,0.166667,1,1,1,1,2384
+BGE small (510 tokens),q186,factual,1,0.166667,1,1,1,1,2399
+BGE small (510 tokens),q187,comparative,1,0.166667,1,1,1,1,2398
+BGE small (510 tokens),q188,comparative,1,0.166667,1,1,1,1,2101
+BGE small (510 tokens),q189,comparative,1,0.166667,1,1,1,1,2385
+BGE small (510 tokens),q190,multi_hop,0.5,0.166667,0.333333,1,0.469279,1,2395
+BGE small (510 tokens),q191,multi_hop,0.5,0.166667,0.5,1,0.613147,1,2297
+BGE small (510 tokens),q192,multi_hop,1,0.5,1,1,0.838547,1,2400
+BGE small (510 tokens),q193,multi_hop,1,0.333333,1,1,1,1,2399
+BGE small (510 tokens),q194,multi_hop,0,0,0,0,0,0,2400

@@ -23,7 +23,6 @@ dependencies = [
 
 [dependency-groups]
 dev = ["pytest", "pytest-xdist", "pytest-cov", "hypothesis", "ruff", "mypy"]
-eval = ["ragas", "matplotlib"]
 
 [tool.uv]
 package = false
