@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+  --c-page: light-dark(#f6f5f1, #14181a);
+  --c-card: light-dark(#ffffff, #1c2224);
+  --c-sunk: light-dark(#ecebe5, #252d30);
+  --c-ink: light-dark(#1b2426, #e9ecea);
+  --c-muted: light-dark(#5b676a, #9fabad);
+  --c-line: light-dark(#dcdad2, #323c3f);
+  --c-accent: light-dark(#0f5c5c, #6cc5bd);
+  --c-on-accent: light-dark(#ffffff, #0d1f1f);
+  --c-mark: light-dark(#fbe9c3, #4a3a16);
+  --c-bad: light-dark(#a3302a, #f29a92);
+  --c-good: light-dark(#26693b, #86cf9b);
+}
+
+@theme inline {
+  --color-page: var(--c-page);
+  --color-card: var(--c-card);
+  --color-sunk: var(--c-sunk);
+  --color-ink: var(--c-ink);
+  --color-muted: var(--c-muted);
+  --color-line: var(--c-line);
+  --color-accent: var(--c-accent);
+  --color-on-accent: var(--c-on-accent);
+  --color-mark: var(--c-mark);
+  --color-bad: var(--c-bad);
+  --color-good: var(--c-good);
+}
+
+@layer base {
+  body {
+    @apply bg-page text-ink antialiased;
+  }
+  h1 {
+    @apply text-2xl font-semibold tracking-tight text-balance;
+  }
+  h2 {
+    @apply text-lg font-semibold;
+  }
+  input {
+    accent-color: var(--c-accent);
+  }
+  button:not(:disabled),
+  select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--c-accent);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+@layer components {
+  .prose-md {
+    @apply space-y-3 leading-relaxed;
+  }
+  .prose-md h1,
+  .prose-md h2,
+  .prose-md h3 {
+    @apply mt-4 text-base font-semibold;
+  }
+  .prose-md ul {
+    @apply list-disc space-y-1 pl-5;
+  }
+  .prose-md ol {
+    @apply list-decimal space-y-1 pl-5;
+  }
+  .prose-md code {
+    @apply rounded bg-sunk px-1 font-mono text-[0.9em];
+  }
+}

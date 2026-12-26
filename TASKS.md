@@ -1,0 +1,58 @@
+# Tasks
+
+`[x]` done and verified · `[ ]` not done · `[!]` blocked
+
+## Stage 0: Requirements and architecture
+- [x] Read PLAN.md; inspect repository and environment
+- [x] Analyse three reference repositories and their licenses
+- [x] Write architecture, schema, decisions, plan, and experiment protocol
+- [x] Owner approval
+
+## Stage 1: Foundation
+- [x] Backend project, configuration, structured logging, error format
+- [x] SQLAlchemy models and first migration for users, videos, and jobs
+- [x] Worker loop with leases and retries
+- [x] Health endpoints
+- [x] Frontend project, routing, layout, dashboard on live health data
+- [x] Docker files and Compose; `.env.example`; CI; secret scan
+- [x] Tests: configuration, migrations up and down, health, job recovery
+
+## Stage 2: Ingestion
+- [x] URL parsing; metadata; upload parsing; optional automatic fetch
+- [x] Segment storage, duplicates, typed failures
+- [x] Library, Add Video, and transcript pages with working player seek
+
+## Stage 3: Chunking and embeddings
+- [x] Sentence builder; three chunkers; property-based timing tests
+- [x] Windowed embedding; dimension and length checks
+- [x] FAISS save, load, update, rebuild; model versioning
+
+## Stage 4: Baseline RAG
+- [x] LLM interface, Gemini adapter, fake provider
+- [x] Answer pipeline with citation checks and insufficient-evidence outcome
+- [x] Sessions and chat UI with clickable citations
+
+## Stage 5: Advanced retrieval
+- [x] BM25, RRF, reranker, four strategies, filters, logging
+- [x] Follow-up rewriting
+- [x] Metrics code (moved to Stage 8; no person has reviewed the question set yet)
+
+## Stage 6: Educational features
+- [x] Summaries, notes, quizzes, three explanation levels
+- [x] Saved notes and quiz attempts; pages for each
+
+## Stage 7: Multi-video
+- [x] Collections, balanced cross-video retrieval, comparisons, combined summaries
+- [x] Tests that sources and timestamps never cross videos
+
+## Stage 8: Evaluation
+- [x] Dataset drafts, E1–E8, charts, dashboard, written findings
+- [ ] **Owner review of the questions**
+
+## Stage 9: Integration and deployment
+- [x] End-to-end browser run, phone layout check, search timings
+- [ ] Full accessibility audit (labels and keyboard use were built in, but not audited)
+- [x] Docker verified; README, API documentation, screenshots
+
+## Needed from the owner
+- Review of the benchmark questions (Stage 8). Drafts count only as preliminary until then.

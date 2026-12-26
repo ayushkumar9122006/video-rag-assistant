@@ -1,0 +1,386 @@
+{
+ "id": "E8",
+ "title": "Retrieval inside the right lecture",
+ "question": "How do the strategies compare when the student has already chosen the lecture?",
+ "created_at": "2026-12-26T01:33:39+00:00",
+ "git_commit": "de37900e8facfd09a5dd9366ac2710b168c739e5",
+ "dataset": {
+  "name": "yti-math-lectures",
+  "version": "1.0",
+  "content_hash": "5e5136be13a13137",
+  "split": "test",
+  "questions": 139,
+  "videos": 14,
+  "review_status": "Drafted, not human-reviewed"
+ },
+ "models": {
+  "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "embedding (all-MiniLM-L6-v2)": "sentence-transformers/all-MiniLM-L6-v2@1110a243"
+ },
+ "environment": {
+  "python": "3.13.18",
+  "torch": "2.16.0+cpu",
+  "sentence_transformers": "6.3.0",
+  "faiss": "1.16.1",
+  "cpu_cores": "4",
+  "machine": "x86_64"
+ },
+ "seed": 0,
+ "primary_metric": "mrr",
+ "variants": [
+  {
+   "name": "vector",
+   "config": {
+    "chunking": {
+     "strategy": "fixed",
+     "size": 400,
+     "overlap": 80,
+     "breakpoint_percentile": 85,
+     "min_size": 100
+    },
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "truncate": false,
+    "retrieval": {
+     "strategy": "vector",
+     "top_k": 6,
+     "candidate_k": 30,
+     "rerank_k": 20,
+     "rrf_k0": 60,
+     "context_tokens": 2400,
+     "min_per_video": 0,
+     "min_cosine": 0.3,
+     "min_rerank_score": -9.0
+    },
+    "scope": "the question's lectures",
+    "chunks": 110
+   },
+   "questions": 139,
+   "metrics": {
+    "span_recall@6": {
+     "mean": 0.9688249400479617,
+     "low": 0.9406231754246285,
+     "high": 0.9919354838709677
+    },
+    "precision@6": {
+     "mean": 0.23141486810551556,
+     "low": 0.21509009009009014,
+     "high": 0.2506462491607154
+    },
+    "recall@6": {
+     "mean": 0.9562350119904078,
+     "low": 0.9233000794123486,
+     "high": 0.9837276335685483
+    },
+    "mrr": {
+     "mean": 0.7752997601918467,
+     "low": 0.7233795907904549,
+     "high": 0.8239525462962962
+    },
+    "ndcg@6": {
+     "mean": 0.7996157682302404,
+     "low": 0.7554854563744311,
+     "high": 0.8433670295386683
+    },
+    "hit@6": {
+     "mean": 0.9928057553956835,
+     "low": 0.9781021897810219,
+     "high": 1.0
+    },
+    "context_tokens": {
+     "mean": 2251.201438848921,
+     "low": 2132.0615143369173,
+     "high": 2331.021454465075
+    },
+    "latency_ms": {
+     "mean": 16.11287769784173,
+     "low": 13.883942380640944,
+     "high": 18.499905157682146
+    },
+    "latency_p95_ms": {
+     "mean": 27.9
+    }
+   }
+  },
+  {
+   "name": "bm25",
+   "config": {
+    "chunking": {
+     "strategy": "fixed",
+     "size": 400,
+     "overlap": 80,
+     "breakpoint_percentile": 85,
+     "min_size": 100
+    },
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "truncate": false,
+    "retrieval": {
+     "strategy": "bm25",
+     "top_k": 6,
+     "candidate_k": 30,
+     "rerank_k": 20,
+     "rrf_k0": 60,
+     "context_tokens": 2400,
+     "min_per_video": 0,
+     "min_cosine": 0.3,
+     "min_rerank_score": -9.0
+    },
+    "scope": "the question's lectures",
+    "chunks": 110
+   },
+   "questions": 139,
+   "metrics": {
+    "span_recall@6": {
+     "mean": 0.9784172661870504,
+     "low": 0.9608656832298137,
+     "high": 0.9930567528735632
+    },
+    "precision@6": {
+     "mean": 0.23381294964028776,
+     "low": 0.21553784940057147,
+     "high": 0.25278117715617715
+    },
+    "recall@6": {
+     "mean": 0.9568345323741008,
+     "low": 0.9144736842105263,
+     "high": 0.9918128842213114
+    },
+    "mrr": {
+     "mean": 0.8274580335731414,
+     "low": 0.7621459194926937,
+     "high": 0.8881217345872516
+    },
+    "ndcg@6": {
+     "mean": 0.8375908433305805,
+     "low": 0.7785940832241768,
+     "high": 0.8919879489008046
+    },
+    "hit@6": {
+     "mean": 0.9928057553956835,
+     "low": 0.9784133562715046,
+     "high": 1.0
+    },
+    "context_tokens": {
+     "mean": 2166.7841726618703,
+     "low": 2053.67356124031,
+     "high": 2244.306907894737
+    },
+    "latency_ms": {
+     "mean": 1.4776258992805755,
+     "low": 1.247622075569358,
+     "high": 1.6918308258642762
+    },
+    "latency_p95_ms": {
+     "mean": 2.2329999999999997
+    }
+   }
+  },
+  {
+   "name": "hybrid",
+   "config": {
+    "chunking": {
+     "strategy": "fixed",
+     "size": 400,
+     "overlap": 80,
+     "breakpoint_percentile": 85,
+     "min_size": 100
+    },
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "truncate": false,
+    "retrieval": {
+     "strategy": "hybrid",
+     "top_k": 6,
+     "candidate_k": 30,
+     "rerank_k": 20,
+     "rrf_k0": 60,
+     "context_tokens": 2400,
+     "min_per_video": 0,
+     "min_cosine": 0.3,
+     "min_rerank_score": -9.0
+    },
+    "scope": "the question's lectures",
+    "chunks": 110
+   },
+   "questions": 139,
+   "metrics": {
+    "span_recall@6": {
+     "mean": 0.9772182254196641,
+     "low": 0.9632545931758529,
+     "high": 0.9900676559561769
+    },
+    "precision@6": {
+     "mean": 0.23381294964028776,
+     "low": 0.21774056396752248,
+     "high": 0.2543106108982545
+    },
+    "recall@6": {
+     "mean": 0.961630695443645,
+     "low": 0.9367762480699948,
+     "high": 0.9857558139534884
+    },
+    "mrr": {
+     "mean": 0.8077937649880096,
+     "low": 0.7641812581726055,
+     "high": 0.8536505493670336
+    },
+    "ndcg@6": {
+     "mean": 0.8290592208137041,
+     "low": 0.7866362401838874,
+     "high": 0.8729132173048245
+    },
+    "hit@6": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    },
+    "context_tokens": {
+     "mean": 2245.8057553956833,
+     "low": 2122.310130092434,
+     "high": 2327.276611479029
+    },
+    "latency_ms": {
+     "mean": 13.301366906474819,
+     "low": 12.758580357142858,
+     "high": 13.936820059186825
+    },
+    "latency_p95_ms": {
+     "mean": 17.98699999999999
+    }
+   }
+  },
+  {
+   "name": "hybrid_reranked",
+   "config": {
+    "chunking": {
+     "strategy": "fixed",
+     "size": 400,
+     "overlap": 80,
+     "breakpoint_percentile": 85,
+     "min_size": 100
+    },
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "truncate": false,
+    "retrieval": {
+     "strategy": "hybrid_reranked",
+     "top_k": 6,
+     "candidate_k": 30,
+     "rerank_k": 20,
+     "rrf_k0": 60,
+     "context_tokens": 2400,
+     "min_per_video": 0,
+     "min_cosine": 0.3,
+     "min_rerank_score": -9.0
+    },
+    "scope": "the question's lectures",
+    "chunks": 110
+   },
+   "questions": 139,
+   "metrics": {
+    "span_recall@6": {
+     "mean": 0.9784172661870504,
+     "low": 0.9662305688040983,
+     "high": 0.9910519534995206
+    },
+    "precision@6": {
+     "mean": 0.2350119904076739,
+     "low": 0.21942408098837382,
+     "high": 0.2544542156660477
+    },
+    "recall@6": {
+     "mean": 0.9646282973621102,
+     "low": 0.943862170815296,
+     "high": 0.9851701884478145
+    },
+    "mrr": {
+     "mean": 0.8402877697841725,
+     "low": 0.7939242424242424,
+     "high": 0.8959695696460401
+    },
+    "ndcg@6": {
+     "mean": 0.8486111031609973,
+     "low": 0.8132017602079976,
+     "high": 0.8951768146873099
+    },
+    "hit@6": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    },
+    "context_tokens": {
+     "mean": 2255.6690647482014,
+     "low": 2133.99118852459,
+     "high": 2335.9632138694637
+    },
+    "latency_ms": {
+     "mean": 273.2203597122303,
+     "low": 230.72268290070562,
+     "high": 311.2037589066339
+    },
+    "latency_p95_ms": {
+     "mean": 439.3799999999999
+    }
+   }
+  }
+ ],
+ "comparisons": [
+  {
+   "variant": "bm25",
+   "baseline": "vector",
+   "metric": "mrr",
+   "difference": 0.052158273381294966,
+   "low": -0.021232206492794493,
+   "high": 0.1263145838090887,
+   "conclusive": false
+  },
+  {
+   "variant": "bm25",
+   "baseline": "vector",
+   "metric": "context_tokens",
+   "difference": -84.41726618705036,
+   "low": -134.5193009118541,
+   "high": -33.17171137512098,
+   "conclusive": true
+  },
+  {
+   "variant": "hybrid",
+   "baseline": "vector",
+   "metric": "mrr",
+   "difference": 0.03249400479616307,
+   "low": -0.0024195249761807566,
+   "high": 0.06769915861081267,
+   "conclusive": false
+  },
+  {
+   "variant": "hybrid",
+   "baseline": "vector",
+   "metric": "context_tokens",
+   "difference": -5.39568345323741,
+   "low": -20.064881643072642,
+   "high": 7.938861640608263,
+   "conclusive": false
+  },
+  {
+   "variant": "hybrid_reranked",
+   "baseline": "vector",
+   "metric": "mrr",
+   "difference": 0.06498800959232613,
+   "low": -0.0006513650582993701,
+   "high": 0.1262794444444444,
+   "conclusive": false
+  },
+  {
+   "variant": "hybrid_reranked",
+   "baseline": "vector",
+   "metric": "context_tokens",
+   "difference": 4.467625899280575,
+   "low": -4.638734582542694,
+   "high": 14.208712510511067,
+   "conclusive": false
+  }
+ ],
+ "notes": [
+  "bm25 vs vector, mrr: +0.052 (95% interval -0.021 to +0.126, inconclusive).",
+  "hybrid vs vector, mrr: +0.032 (95% interval -0.002 to +0.068, inconclusive).",
+  "hybrid_reranked vs vector, mrr: +0.065 (95% interval -0.001 to +0.126, inconclusive).",
+  "These lectures have few chunks, so the top 6 often cover most of a lecture and recall is high for every strategy. MRR shows the order better."
+ ]
+}

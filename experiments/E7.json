@@ -1,0 +1,377 @@
+{
+ "id": "E7",
+ "title": "Answer quality",
+ "question": "Do the grounded prompt and the citation checks make answers more trustworthy?",
+ "created_at": "2026-12-26T01:51:45+00:00",
+ "git_commit": "c7a41010438755fdcfa9d6d910aca814d1c673ea",
+ "dataset": {
+  "name": "yti-math-lectures",
+  "version": "1.0",
+  "content_hash": "5e5136be13a13137",
+  "split": "test",
+  "questions": 48,
+  "videos": 14,
+  "review_status": "Drafted, not human-reviewed"
+ },
+ "models": {
+  "answers and judge": "gemini-3.5-flash-lite",
+  "embedding": "sentence-transformers/all-MiniLM-L6-v2",
+  "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2"
+ },
+ "environment": {
+  "python": "3.13.18",
+  "torch": "2.16.0+cpu",
+  "sentence_transformers": "6.3.0",
+  "faiss": "1.16.1",
+  "cpu_cores": "4",
+  "machine": "x86_64"
+ },
+ "seed": 0,
+ "primary_metric": "faithfulness",
+ "variants": [
+  {
+   "name": "basic prompt",
+   "config": {
+    "prompt": "basic",
+    "verify": false,
+    "retrieval": {
+     "strategy": "hybrid",
+     "top_k": 6,
+     "candidate_k": 30,
+     "rerank_k": 20,
+     "rrf_k0": 60,
+     "context_tokens": 2400,
+     "min_per_video": 0,
+     "min_cosine": 0.3,
+     "min_rerank_score": -9.0
+    },
+    "answer_prompt": "answer-4",
+    "judge_prompt": "judge-1"
+   },
+   "questions": 48,
+   "metrics": {
+    "input_tokens": {
+     "mean": 2464.375,
+     "low": 2313.911129568106,
+     "high": 2555.777619485294
+    },
+    "output_tokens": {
+     "mean": 231.02083333333334,
+     "low": 183.66666666666666,
+     "high": 275.84210858585857
+    },
+    "total_latency_ms": {
+     "mean": 2189.2566646041732,
+     "low": 1734.257160695091,
+     "high": 2543.2303311353216
+    },
+    "total_latency_p95_ms": {
+     "mean": 4125.518202449988
+    },
+    "answered_answerable": {
+     "mean": 0.9666666666666667,
+     "low": 0.8927579365079366,
+     "high": 1.0
+    },
+    "cost_usd": {
+     "mean": 0.0013168645833333333,
+     "low": 0.0011868661894132652,
+     "high": 0.0014342065405674462
+    },
+    "evidence_support": {
+     "mean": 0.9885057471264368,
+     "low": 0.96,
+     "high": 1.0
+    },
+    "timestamp_accuracy": {
+     "mean": 0.6411877394636014,
+     "low": 0.4854945652173912,
+     "high": 0.7729950688236129
+    },
+    "faithfulness": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    },
+    "correctness": {
+     "mean": 0.9827586206896551,
+     "low": 0.9318181818181818,
+     "high": 1.0
+    },
+    "answer_relevance": {
+     "mean": 0.7032649866465864,
+     "low": 0.6601329509043643,
+     "high": 0.7463058230912556
+    },
+    "declined_unanswerable": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    }
+   }
+  },
+  {
+   "name": "grounded prompt",
+   "config": {
+    "prompt": "grounded",
+    "verify": false,
+    "retrieval": {
+     "strategy": "hybrid",
+     "top_k": 6,
+     "candidate_k": 30,
+     "rerank_k": 20,
+     "rrf_k0": 60,
+     "context_tokens": 2400,
+     "min_per_video": 0,
+     "min_cosine": 0.3,
+     "min_rerank_score": -9.0
+    },
+    "answer_prompt": "answer-4",
+    "judge_prompt": "judge-1"
+   },
+   "questions": 48,
+   "metrics": {
+    "input_tokens": {
+     "mean": 2662.375,
+     "low": 2511.911129568106,
+     "high": 2753.777619485294
+    },
+    "output_tokens": {
+     "mean": 166.9375,
+     "low": 133.50450317124734,
+     "high": 203.6551403985507
+    },
+    "total_latency_ms": {
+     "mean": 2285.0386761458417,
+     "low": 1826.7440022897074,
+     "high": 2740.2019687643665
+    },
+    "total_latency_p95_ms": {
+     "mean": 4497.912783749859
+    },
+    "answered_answerable": {
+     "mean": 0.9333333333333333,
+     "low": 0.8214285714285714,
+     "high": 1.0
+    },
+    "cost_usd": {
+     "mean": 0.00121605625,
+     "low": 0.0011189286264534884,
+     "high": 0.001316002113486842
+    },
+    "evidence_support": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    },
+    "timestamp_accuracy": {
+     "mean": 0.7505952380952382,
+     "low": 0.5854145833333333,
+     "high": 0.8772727272727271
+    },
+    "faithfulness": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    },
+    "correctness": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    },
+    "answer_relevance": {
+     "mean": 0.7215116896799633,
+     "low": 0.6970583884169658,
+     "high": 0.7489880040526662
+    },
+    "declined_unanswerable": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    }
+   }
+  },
+  {
+   "name": "grounded with checks",
+   "config": {
+    "prompt": "grounded",
+    "verify": true,
+    "retrieval": {
+     "strategy": "hybrid",
+     "top_k": 6,
+     "candidate_k": 30,
+     "rerank_k": 20,
+     "rrf_k0": 60,
+     "context_tokens": 2400,
+     "min_per_video": 0,
+     "min_cosine": 0.3,
+     "min_rerank_score": -9.0
+    },
+    "answer_prompt": "answer-4",
+    "judge_prompt": "judge-1"
+   },
+   "questions": 48,
+   "metrics": {
+    "input_tokens": {
+     "mean": 2322.0,
+     "low": 1903.7725,
+     "high": 2601.3468877849214
+    },
+    "output_tokens": {
+     "mean": 160.9375,
+     "low": 127.42381944444445,
+     "high": 197.79669811320753
+    },
+    "total_latency_ms": {
+     "mean": 1711.1801613333491,
+     "low": 1286.9074493710436,
+     "high": 2112.160137967936
+    },
+    "total_latency_p95_ms": {
+     "mean": 3790.4010926998108
+    },
+    "answered_answerable": {
+     "mean": 0.9333333333333333,
+     "low": 0.8214285714285714,
+     "high": 1.0
+    },
+    "cost_usd": {
+     "mean": 0.00109894375,
+     "low": 0.0009288258068181818,
+     "high": 0.0012249135714285716
+    },
+    "evidence_support": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    },
+    "timestamp_accuracy": {
+     "mean": 0.7458333333333335,
+     "low": 0.6055246913580248,
+     "high": 0.8600234374999999
+    },
+    "faithfulness": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    },
+    "correctness": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    },
+    "answer_relevance": {
+     "mean": 0.6975872633712632,
+     "low": 0.6578277958044234,
+     "high": 0.7404160185251385
+    },
+    "declined_unanswerable": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    }
+   }
+  }
+ ],
+ "comparisons": [
+  {
+   "variant": "grounded prompt",
+   "baseline": "basic prompt",
+   "metric": "faithfulness",
+   "difference": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "conclusive": false
+  },
+  {
+   "variant": "grounded prompt",
+   "baseline": "basic prompt",
+   "metric": "evidence_support",
+   "difference": 0.011904761904761906,
+   "low": 0.0,
+   "high": 0.041666666666666664,
+   "conclusive": false
+  },
+  {
+   "variant": "grounded prompt",
+   "baseline": "basic prompt",
+   "metric": "declined_unanswerable",
+   "difference": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "conclusive": false
+  },
+  {
+   "variant": "grounded prompt",
+   "baseline": "basic prompt",
+   "metric": "answered_answerable",
+   "difference": -0.03333333333333333,
+   "low": -0.13043478260869565,
+   "high": 0.0,
+   "conclusive": false
+  },
+  {
+   "variant": "grounded prompt",
+   "baseline": "basic prompt",
+   "metric": "correctness",
+   "difference": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "conclusive": false
+  },
+  {
+   "variant": "grounded with checks",
+   "baseline": "basic prompt",
+   "metric": "faithfulness",
+   "difference": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "conclusive": false
+  },
+  {
+   "variant": "grounded with checks",
+   "baseline": "basic prompt",
+   "metric": "evidence_support",
+   "difference": 0.011904761904761906,
+   "low": 0.0,
+   "high": 0.041666666666666664,
+   "conclusive": false
+  },
+  {
+   "variant": "grounded with checks",
+   "baseline": "basic prompt",
+   "metric": "declined_unanswerable",
+   "difference": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "conclusive": false
+  },
+  {
+   "variant": "grounded with checks",
+   "baseline": "basic prompt",
+   "metric": "answered_answerable",
+   "difference": -0.03333333333333333,
+   "low": -0.13043478260869565,
+   "high": 0.0,
+   "conclusive": false
+  },
+  {
+   "variant": "grounded with checks",
+   "baseline": "basic prompt",
+   "metric": "correctness",
+   "difference": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "conclusive": false
+  }
+ ],
+ "notes": [
+  "grounded prompt vs basic prompt, faithfulness: +0.000 (95% interval +0.000 to +0.000, inconclusive).",
+  "grounded with checks vs basic prompt, faithfulness: +0.000 (95% interval +0.000 to +0.000, inconclusive).",
+  "The same model wrote and judged the answers, which can make the scores too generous.",
+  "Timestamp accuracy allows 15 seconds around a labelled span. Only the main moments are labelled, so it is a lower bound.",
+  "Faithfulness and evidence support cover answered questions only.",
+  "Costs use third-party price lists read on 2026-12-26 and include repair calls, not the judge.",
+  "Failed after three tries and left out: none."
+ ]
+}

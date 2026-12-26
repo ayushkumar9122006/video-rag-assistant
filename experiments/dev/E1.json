@@ -1,0 +1,287 @@
+{
+ "id": "E1",
+ "title": "Chunking strategy",
+ "question": "Which way of splitting transcripts finds the labelled moments best?",
+ "created_at": "2026-12-26T01:28:07+00:00",
+ "git_commit": "de37900e8facfd09a5dd9366ac2710b168c739e5",
+ "dataset": {
+  "name": "yti-math-lectures",
+  "version": "1.0",
+  "content_hash": "5e5136be13a13137",
+  "split": "dev",
+  "questions": 47,
+  "videos": 6,
+  "review_status": "Drafted, not human-reviewed"
+ },
+ "models": {
+  "embedding (all-MiniLM-L6-v2)": "sentence-transformers/all-MiniLM-L6-v2@1110a243"
+ },
+ "environment": {
+  "python": "3.13.18",
+  "torch": "2.16.0+cpu",
+  "sentence_transformers": "6.3.0",
+  "faiss": "1.16.1",
+  "cpu_cores": "4",
+  "machine": "x86_64"
+ },
+ "seed": 0,
+ "primary_metric": "span_recall@6",
+ "variants": [
+  {
+   "name": "fixed",
+   "config": {
+    "chunking": {
+     "strategy": "fixed",
+     "size": 400,
+     "overlap": 80,
+     "breakpoint_percentile": 85,
+     "min_size": 100
+    },
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "truncate": false,
+    "retrieval": {
+     "strategy": "vector",
+     "top_k": 6,
+     "candidate_k": 30,
+     "rerank_k": 20,
+     "rrf_k0": 60,
+     "context_tokens": 2400,
+     "min_per_video": 0,
+     "min_cosine": 0.3,
+     "min_rerank_score": -9.0
+    },
+    "scope": "all lectures of the split",
+    "chunks": 41
+   },
+   "questions": 47,
+   "metrics": {
+    "span_recall@6": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    },
+    "precision@6": {
+     "mean": 0.24822695035460993,
+     "low": 0.21666666666666665,
+     "high": 0.2976615646258501
+    },
+    "recall@6": {
+     "mean": 0.9663120567375888,
+     "low": 0.9273373983739837,
+     "high": 0.993939393939394
+    },
+    "mrr": {
+     "mean": 0.8872340425531916,
+     "low": 0.8189393939393939,
+     "high": 0.9553030303030302
+    },
+    "ndcg@6": {
+     "mean": 0.8758059175413752,
+     "low": 0.8168340444995358,
+     "high": 0.9285637654657309
+    },
+    "hit@6": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    },
+    "context_tokens": {
+     "mean": 2307.0,
+     "low": 2220.3932354925773,
+     "high": 2365.274509803922
+    }
+   }
+  },
+  {
+   "name": "sentence",
+   "config": {
+    "chunking": {
+     "strategy": "sentence",
+     "size": 400,
+     "overlap": 80,
+     "breakpoint_percentile": 85,
+     "min_size": 100
+    },
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "truncate": false,
+    "retrieval": {
+     "strategy": "vector",
+     "top_k": 6,
+     "candidate_k": 30,
+     "rerank_k": 20,
+     "rrf_k0": 60,
+     "context_tokens": 2400,
+     "min_per_video": 0,
+     "min_cosine": 0.3,
+     "min_rerank_score": -9.0
+    },
+    "scope": "all lectures of the split",
+    "chunks": 42
+   },
+   "questions": 47,
+   "metrics": {
+    "span_recall@6": {
+     "mean": 0.9574468085106383,
+     "low": 0.9166666666666666,
+     "high": 0.9903846153846154
+    },
+    "precision@6": {
+     "mean": 0.2234042553191489,
+     "low": 0.18888888888888886,
+     "high": 0.26358243524295694
+    },
+    "recall@6": {
+     "mean": 0.9432624113475178,
+     "low": 0.9015151515151515,
+     "high": 0.980005649717514
+    },
+    "mrr": {
+     "mean": 0.8120567375886524,
+     "low": 0.7500000000000001,
+     "high": 0.869568511198946
+    },
+    "ndcg@6": {
+     "mean": 0.8329660573147596,
+     "low": 0.7643935111637223,
+     "high": 0.886968441484488
+    },
+    "hit@6": {
+     "mean": 0.9787234042553191,
+     "low": 0.9333333333333333,
+     "high": 1.0
+    },
+    "context_tokens": {
+     "mean": 2206.2127659574467,
+     "low": 2136.9024390243903,
+     "high": 2250.2272727272725
+    }
+   }
+  },
+  {
+   "name": "semantic",
+   "config": {
+    "chunking": {
+     "strategy": "semantic",
+     "size": 400,
+     "overlap": 80,
+     "breakpoint_percentile": 85,
+     "min_size": 100
+    },
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "truncate": false,
+    "retrieval": {
+     "strategy": "vector",
+     "top_k": 6,
+     "candidate_k": 30,
+     "rerank_k": 20,
+     "rrf_k0": 60,
+     "context_tokens": 2400,
+     "min_per_video": 0,
+     "min_cosine": 0.3,
+     "min_rerank_score": -9.0
+    },
+    "scope": "all lectures of the split",
+    "chunks": 56
+   },
+   "questions": 47,
+   "metrics": {
+    "span_recall@6": {
+     "mean": 0.9609929078014184,
+     "low": 0.9125,
+     "high": 0.9933333333333333
+    },
+    "precision@6": {
+     "mean": 0.18085106382978725,
+     "low": 0.16666666666666666,
+     "high": 0.2037037037037037
+    },
+    "recall@6": {
+     "mean": 0.9574468085106383,
+     "low": 0.9125,
+     "high": 0.99
+    },
+    "mrr": {
+     "mean": 0.8039007092198582,
+     "low": 0.6973484848484849,
+     "high": 0.8974999999999997
+    },
+    "ndcg@6": {
+     "mean": 0.8261629870737097,
+     "low": 0.7387635820228696,
+     "high": 0.9030331497826254
+    },
+    "hit@6": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    },
+    "context_tokens": {
+     "mean": 1581.5531914893618,
+     "low": 1486.0647916666667,
+     "high": 1650.3859740259738
+    }
+   }
+  }
+ ],
+ "comparisons": [
+  {
+   "variant": "sentence",
+   "baseline": "fixed",
+   "metric": "span_recall@6",
+   "difference": -0.0425531914893617,
+   "low": -0.08333333333333333,
+   "high": -0.009615384615384616,
+   "conclusive": true
+  },
+  {
+   "variant": "sentence",
+   "baseline": "fixed",
+   "metric": "mrr",
+   "difference": -0.075177304964539,
+   "low": -0.125,
+   "high": -0.04130434782608696,
+   "conclusive": true
+  },
+  {
+   "variant": "sentence",
+   "baseline": "fixed",
+   "metric": "context_tokens",
+   "difference": -100.7872340425532,
+   "low": -144.2798625792812,
+   "high": -52.9375,
+   "conclusive": true
+  },
+  {
+   "variant": "semantic",
+   "baseline": "fixed",
+   "metric": "span_recall@6",
+   "difference": -0.03900709219858156,
+   "low": -0.0875,
+   "high": -0.006666666666666667,
+   "conclusive": true
+  },
+  {
+   "variant": "semantic",
+   "baseline": "fixed",
+   "metric": "mrr",
+   "difference": -0.08333333333333334,
+   "low": -0.1937984496124031,
+   "high": 0.011627906976744186,
+   "conclusive": false
+  },
+  {
+   "variant": "semantic",
+   "baseline": "fixed",
+   "metric": "context_tokens",
+   "difference": -725.4468085106383,
+   "low": -815.2472826086956,
+   "high": -650.1964285714286,
+   "conclusive": true
+  }
+ ],
+ "notes": [
+  "sentence vs fixed, span recall at 6: -0.043 (95% interval -0.083 to -0.010).",
+  "semantic vs fixed, span recall at 6: -0.039 (95% interval -0.087 to -0.007).",
+  "Compare context tokens too: longer chunks cover more by default."
+ ]
+}

@@ -1,0 +1,194 @@
+{
+ "id": "E3",
+ "title": "Embedding model",
+ "question": "Does a model with a longer input limit search better?",
+ "created_at": "2026-12-26T01:28:21+00:00",
+ "git_commit": "de37900e8facfd09a5dd9366ac2710b168c739e5",
+ "dataset": {
+  "name": "yti-math-lectures",
+  "version": "1.0",
+  "content_hash": "5e5136be13a13137",
+  "split": "dev",
+  "questions": 47,
+  "videos": 6,
+  "review_status": "Drafted, not human-reviewed"
+ },
+ "models": {
+  "embedding (all-MiniLM-L6-v2)": "sentence-transformers/all-MiniLM-L6-v2@1110a243",
+  "embedding (bge-small-en-v1.5)": "BAAI/bge-small-en-v1.5@5c38ec7c"
+ },
+ "environment": {
+  "python": "3.13.18",
+  "torch": "2.16.0+cpu",
+  "sentence_transformers": "6.3.0",
+  "faiss": "1.16.1",
+  "cpu_cores": "4",
+  "machine": "x86_64"
+ },
+ "seed": 0,
+ "primary_metric": "span_recall@6",
+ "variants": [
+  {
+   "name": "MiniLM (254 tokens)",
+   "config": {
+    "chunking": {
+     "strategy": "fixed",
+     "size": 400,
+     "overlap": 80,
+     "breakpoint_percentile": 85,
+     "min_size": 100
+    },
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "truncate": false,
+    "retrieval": {
+     "strategy": "vector",
+     "top_k": 6,
+     "candidate_k": 30,
+     "rerank_k": 20,
+     "rrf_k0": 60,
+     "context_tokens": 2400,
+     "min_per_video": 0,
+     "min_cosine": 0.3,
+     "min_rerank_score": -9.0
+    },
+    "scope": "all lectures of the split",
+    "chunks": 41
+   },
+   "questions": 47,
+   "metrics": {
+    "span_recall@6": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    },
+    "precision@6": {
+     "mean": 0.24822695035460993,
+     "low": 0.21666666666666665,
+     "high": 0.2976615646258501
+    },
+    "recall@6": {
+     "mean": 0.9663120567375888,
+     "low": 0.9273373983739837,
+     "high": 0.993939393939394
+    },
+    "mrr": {
+     "mean": 0.8872340425531916,
+     "low": 0.8189393939393939,
+     "high": 0.9553030303030302
+    },
+    "ndcg@6": {
+     "mean": 0.8758059175413752,
+     "low": 0.8168340444995358,
+     "high": 0.9285637654657309
+    },
+    "hit@6": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    },
+    "context_tokens": {
+     "mean": 2307.0,
+     "low": 2220.3932354925773,
+     "high": 2365.274509803922
+    }
+   }
+  },
+  {
+   "name": "BGE small (510 tokens)",
+   "config": {
+    "chunking": {
+     "strategy": "fixed",
+     "size": 400,
+     "overlap": 80,
+     "breakpoint_percentile": 85,
+     "min_size": 100
+    },
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "truncate": false,
+    "retrieval": {
+     "strategy": "vector",
+     "top_k": 6,
+     "candidate_k": 30,
+     "rerank_k": 20,
+     "rrf_k0": 60,
+     "context_tokens": 2400,
+     "min_per_video": 0,
+     "min_cosine": 0.3,
+     "min_rerank_score": -9.0
+    },
+    "scope": "all lectures of the split",
+    "chunks": 41
+   },
+   "questions": 47,
+   "metrics": {
+    "span_recall@6": {
+     "mean": 0.9893617021276596,
+     "low": 0.9642857142857143,
+     "high": 1.0
+    },
+    "precision@6": {
+     "mean": 0.24113475177304963,
+     "low": 0.21666666666666665,
+     "high": 0.2738095238095238
+    },
+    "recall@6": {
+     "mean": 0.9556737588652483,
+     "low": 0.89375,
+     "high": 0.993939393939394
+    },
+    "mrr": {
+     "mean": 0.8209219858156029,
+     "low": 0.7823129251700681,
+     "high": 0.8819444444444444
+    },
+    "ndcg@6": {
+     "mean": 0.8214282587870181,
+     "low": 0.7795813516849173,
+     "high": 0.8793968353298722
+    },
+    "hit@6": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    },
+    "context_tokens": {
+     "mean": 2289.1702127659573,
+     "low": 2231.451875,
+     "high": 2339.590464426877
+    }
+   }
+  }
+ ],
+ "comparisons": [
+  {
+   "variant": "BGE small (510 tokens)",
+   "baseline": "MiniLM (254 tokens)",
+   "metric": "span_recall@6",
+   "difference": -0.010638297872340425,
+   "low": -0.03571428571428571,
+   "high": 0.0,
+   "conclusive": false
+  },
+  {
+   "variant": "BGE small (510 tokens)",
+   "baseline": "MiniLM (254 tokens)",
+   "metric": "mrr",
+   "difference": -0.06631205673758865,
+   "low": -0.11982897257511596,
+   "high": -0.014285714285714284,
+   "conclusive": true
+  },
+  {
+   "variant": "BGE small (510 tokens)",
+   "baseline": "MiniLM (254 tokens)",
+   "metric": "context_tokens",
+   "difference": -17.829787234042552,
+   "low": -58.131147540983605,
+   "high": 27.384615384615383,
+   "conclusive": false
+  }
+ ],
+ "notes": [
+  "BGE small (510 tokens) vs MiniLM (254 tokens), span recall at 6: -0.011 (95% interval -0.036 to +0.000, inconclusive)."
+ ]
+}

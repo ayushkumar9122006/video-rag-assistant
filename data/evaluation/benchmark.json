@@ -1,0 +1,4503 @@
+{
+ "name": "yti-math-lectures",
+ "version": "1.0",
+ "review_status": "Drafted, not human-reviewed",
+ "captions_source": "https://github.com/3b1b/captions",
+ "about": "Questions, expected answers, and time spans. Drafted by an AI model that read the full transcripts; no person has reviewed them. Transcript text is not included.",
+ "videos": [
+  {
+   "youtube_id": "rHLEWRxRGiM",
+   "title": "Three-dimensional linear transformations | Chapter 5, Essence of linear algebra",
+   "split": "test",
+   "captions": "2016/3d-transformations/english/captions.srt",
+   "captions_sha256": "da6e2867bd10b6688488cc5d19130b49dd76d0205174ef8dec2765262717541b"
+  },
+  {
+   "youtube_id": "P2LTAUO1TdA",
+   "title": "Change of basis | Chapter 13, Essence of linear algebra",
+   "split": "test",
+   "captions": "2016/change-of-basis/english/captions.srt",
+   "captions_sha256": "88684432590472b90b4d89d4d042086076c6394c0e94a5417203aa1485bae646"
+  },
+  {
+   "youtube_id": "eu6i7WJeinw",
+   "title": "Cross products | Chapter 10, Essence of linear algebra",
+   "split": "test",
+   "captions": "2016/cross-products/english/captions.srt",
+   "captions_sha256": "dd6bb2dca10a30f1e0d1979f1f8f06fc5527a2f5d9716818c3a87fa728eb89d2"
+  },
+  {
+   "youtube_id": "Ip3X9LOh2dk",
+   "title": "The determinant | Chapter 6, Essence of linear algebra",
+   "split": "test",
+   "captions": "2016/determinant/english/captions.srt",
+   "captions_sha256": "b2e4e4266088853da9fa9dde98ce7bf4799d7603b90fcf01dbaf119e92995350"
+  },
+  {
+   "youtube_id": "LyGKycYT2v0",
+   "title": "Dot products and duality | Chapter 9, Essence of linear algebra",
+   "split": "test",
+   "captions": "2016/dot-products/english/captions.srt",
+   "captions_sha256": "e22e40343fb13546d509abb5052fbc793a585e86459b1ef0f81b0a63ffe167da"
+  },
+  {
+   "youtube_id": "PFDu9oVAE-g",
+   "title": "Eigenvectors and eigenvalues | Chapter 14, Essence of linear algebra",
+   "split": "test",
+   "captions": "2016/eigenvalues/english/captions.srt",
+   "captions_sha256": "8ac14833780e8fa3010abf7463e51756872e9656f3d92d04d1529d900b45e10d"
+  },
+  {
+   "youtube_id": "uQhTuRlWMxw",
+   "title": "Inverse matrices, column space and null space | Chapter 7, Essence of linear algebra",
+   "split": "test",
+   "captions": "2016/inverse-matrices/english/captions.srt",
+   "captions_sha256": "33cd280b5e534333ea9cdde035147a6add6f9137717f3c1693b009e2f6a87774"
+  },
+  {
+   "youtube_id": "kYB8IZa5AuE",
+   "title": "Linear transformations and matrices | Chapter 3, Essence of linear algebra",
+   "split": "test",
+   "captions": "2016/linear-transformations/english/captions.srt",
+   "captions_sha256": "41fe4e77d42dbed6d2d3597e04a8842427727367b2db02f1430615b3f745278f"
+  },
+  {
+   "youtube_id": "XkY2DOUCWMU",
+   "title": "Matrix multiplication as composition | Chapter 4, Essence of linear algebra",
+   "split": "test",
+   "captions": "2016/matrix-multiplication/english/captions.srt",
+   "captions_sha256": "9d3af16d0bc2b878248404549931d076309a0e77d048e41ac73d34b7f4ce0ff3"
+  },
+  {
+   "youtube_id": "v8VSDg_WQlA",
+   "title": "Nonsquare matrices as transformations between dimensions | Chapter 8, Essence of linear algebra",
+   "split": "test",
+   "captions": "2016/nonsquare-matrices/english/captions.srt",
+   "captions_sha256": "1a60e897585bf7c638a1a8399a71a22f1bb896f09042c295a5c24c39064cc435"
+  },
+  {
+   "youtube_id": "k7RM-ot2NWY",
+   "title": "Linear combinations, span, and basis vectors | Chapter 2, Essence of linear algebra",
+   "split": "test",
+   "captions": "2016/span/english/captions.srt",
+   "captions_sha256": "e1b10383308ca2dffafa22a0fe7acdd2a0e7a05f67d2846111dba0c8f878361b"
+  },
+  {
+   "youtube_id": "fNk_zzaMoSs",
+   "title": "Vectors | Chapter 1, Essence of linear algebra",
+   "split": "dev",
+   "captions": "2016/vectors/english/captions.srt",
+   "captions_sha256": "90621a69a8a17318357de7f27ef74a6cee23940c6f0fbac6458acc52ac83e360"
+  },
+  {
+   "youtube_id": "S9JGmA5_unY",
+   "title": "How secure is 256 bit security?",
+   "split": "dev",
+   "captions": "2017/256-bit-security/english/captions.srt",
+   "captions_sha256": "429b90e57482a7e6df77af7b81e5ca2ac85a213638014b133afd762fb5912c22"
+  },
+  {
+   "youtube_id": "FnJqaIESC2s",
+   "title": "What does area have to do with slope? | Chapter 9, Essence of calculus",
+   "split": "dev",
+   "captions": "2017/area-and-slope/english/captions.srt",
+   "captions_sha256": "1a42b03b9bd243c1741b5a0304b0e76470166e67dfc9b9caccaff1af727005d6"
+  },
+  {
+   "youtube_id": "Ilg3gGewQ5U",
+   "title": "Backpropagation, intuitively | Deep Learning Chapter 3",
+   "split": "test",
+   "captions": "2017/backpropagation/english/captions.srt",
+   "captions_sha256": "14c94a6aaa0c4c4c06a5f8642cedff48720ac48e7a59decd8408aa023804ccb8"
+  },
+  {
+   "youtube_id": "9vKqVkMQHKk",
+   "title": "The paradox of the derivative | Chapter 2, Essence of calculus",
+   "split": "dev",
+   "captions": "2017/derivatives/english/captions.srt",
+   "captions_sha256": "9099bff691d3c8bcb32d7d89370182cb54b95ed2c71bf2312269243e1f6bb2b6"
+  },
+  {
+   "youtube_id": "m2MIpDrF7Es",
+   "title": "What's so special about Euler's number e? | Chapter 5, Essence of calculus",
+   "split": "dev",
+   "captions": "2017/eulers-number/english/captions.srt",
+   "captions_sha256": "20be750c14e1d5573ec2a0a3a93c3a59d1af5e54932a496bc2378a9ff6b51716"
+  },
+  {
+   "youtube_id": "IHZwWFHWa-w",
+   "title": "Gradient descent, how neural networks learn | Deep Learning Chapter 2",
+   "split": "test",
+   "captions": "2017/gradient-descent/english/captions.srt",
+   "captions_sha256": "ac74402a351af282d4370d33ae46792e87c625329673b0776461ba352f25901d"
+  },
+  {
+   "youtube_id": "BLkz5LGWihw",
+   "title": "Higher order derivatives | Chapter 10, Essence of calculus",
+   "split": "dev",
+   "captions": "2017/higher-order-derivatives/english/captions.srt",
+   "captions_sha256": "321d097f6b0e7bb9c80b52fdc498da21e08597070e33341e9345ca3614e3989b"
+  },
+  {
+   "youtube_id": "aircAruvnKk",
+   "title": "But what is a neural network? | Deep learning chapter 1",
+   "split": "test",
+   "captions": "2017/neural-networks/english/captions.srt",
+   "captions_sha256": "d51e7cf90094189267054e3c4462c16acbd693025b65bfb2a0503e98ec0a607b"
+  }
+ ],
+ "questions": [
+  {
+   "id": "q001",
+   "split": "dev",
+   "category": "factual",
+   "question": "From the point of view of a physics student, what two things define a vector?",
+   "answerable": true,
+   "expected_answer": "Its length and its direction.",
+   "videos": [
+    "fNk_zzaMoSs"
+   ],
+   "spans": [
+    {
+     "video_id": "fNk_zzaMoSs",
+     "start": 34.94,
+     "end": 43.16
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q002",
+   "split": "dev",
+   "category": "factual",
+   "question": "How does a computer scientist think of a vector?",
+   "answerable": true,
+   "expected_answer": "As an ordered list of numbers.",
+   "videos": [
+    "fNk_zzaMoSs"
+   ],
+   "spans": [
+    {
+     "video_id": "fNk_zzaMoSs",
+     "start": 51.72,
+     "end": 55.64
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q003",
+   "split": "dev",
+   "category": "conceptual",
+   "question": "Why does the order of the entries matter when a house is modelled as a pair of numbers?",
+   "answerable": true,
+   "expected_answer": "Each position has its own meaning: first square footage, then price.",
+   "videos": [
+    "fNk_zzaMoSs"
+   ],
+   "spans": [
+    {
+     "video_id": "fNk_zzaMoSs",
+     "start": 63.02,
+     "end": 68.68
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q004",
+   "split": "dev",
+   "category": "conceptual",
+   "question": "Where should the tail of a vector be placed in linear algebra, and how is that different from physics?",
+   "answerable": true,
+   "expected_answer": "At the origin; in physics vectors can sit anywhere.",
+   "videos": [
+    "fNk_zzaMoSs"
+   ],
+   "spans": [
+    {
+     "video_id": "fNk_zzaMoSs",
+     "start": 139.68,
+     "end": 144.92
+    },
+    {
+     "video_id": "fNk_zzaMoSs",
+     "start": 145.42,
+     "end": 150.32
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q005",
+   "split": "dev",
+   "category": "conceptual",
+   "question": "What do the two coordinates of a vector tell you to do?",
+   "answerable": true,
+   "expected_answer": "Walk along the x-axis by the first number, then parallel to the y-axis by the second.",
+   "videos": [
+    "fNk_zzaMoSs"
+   ],
+   "spans": [
+    {
+     "video_id": "fNk_zzaMoSs",
+     "start": 202.0,
+     "end": 210.16
+    },
+    {
+     "video_id": "fNk_zzaMoSs",
+     "start": 210.88,
+     "end": 227.58
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q006",
+   "split": "dev",
+   "category": "factual",
+   "question": "How are vectors written so that they are not confused with points?",
+   "answerable": true,
+   "expected_answer": "Vertically, with square brackets around the numbers.",
+   "videos": [
+    "fNk_zzaMoSs"
+   ],
+   "spans": [
+    {
+     "video_id": "fNk_zzaMoSs",
+     "start": 228.14,
+     "end": 234.34
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q007",
+   "split": "dev",
+   "category": "conceptual",
+   "question": "How do you add two arrows geometrically?",
+   "answerable": true,
+   "expected_answer": "Put the tail of the second at the tip of the first and draw from the first tail to the second tip.",
+   "videos": [
+    "fNk_zzaMoSs"
+   ],
+   "spans": [
+    {
+     "video_id": "fNk_zzaMoSs",
+     "start": 293.96,
+     "end": 299.68
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q008",
+   "split": "dev",
+   "category": "conceptual",
+   "question": "Why does the tip-to-tail way of adding arrows make sense?",
+   "answerable": true,
+   "expected_answer": "Each vector is a movement; doing one step and then the other equals moving along the sum.",
+   "videos": [
+    "fNk_zzaMoSs"
+   ],
+   "spans": [
+    {
+     "video_id": "fNk_zzaMoSs",
+     "start": 325.52,
+     "end": 332.68
+    },
+    {
+     "video_id": "fNk_zzaMoSs",
+     "start": 333.98,
+     "end": 344.78
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q009",
+   "split": "dev",
+   "category": "mathematical",
+   "question": "What is the sum of the vectors (1, 2) and (3, -1)?",
+   "answerable": true,
+   "expected_answer": "(4, 1): 1 plus 3 and 2 plus negative 1.",
+   "videos": [
+    "fNk_zzaMoSs"
+   ],
+   "spans": [
+    {
+     "video_id": "fNk_zzaMoSs",
+     "start": 400.08,
+     "end": 404.92
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q010",
+   "split": "dev",
+   "category": "conceptual",
+   "question": "What happens to a vector when it is multiplied by -1.8?",
+   "answerable": true,
+   "expected_answer": "It is flipped around and stretched by a factor of 1.8.",
+   "videos": [
+    "fNk_zzaMoSs"
+   ],
+   "spans": [
+    {
+     "video_id": "fNk_zzaMoSs",
+     "start": 437.64,
+     "end": 446.3
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q011",
+   "split": "dev",
+   "category": "factual",
+   "question": "Why are numbers called scalars in linear algebra?",
+   "answerable": true,
+   "expected_answer": "Because one of the main things they do is scale vectors.",
+   "videos": [
+    "fNk_zzaMoSs"
+   ],
+   "spans": [
+    {
+     "video_id": "fNk_zzaMoSs",
+     "start": 461.94,
+     "end": 471.18
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q012",
+   "split": "dev",
+   "category": "conceptual",
+   "question": "What makes linear algebra useful, according to the introduction to vectors?",
+   "answerable": true,
+   "expected_answer": "The ability to translate between the arrow view and the list-of-numbers view.",
+   "videos": [
+    "fNk_zzaMoSs"
+   ],
+   "spans": [
+    {
+     "video_id": "fNk_zzaMoSs",
+     "start": 522.52,
+     "end": 529.72
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q013",
+   "split": "dev",
+   "category": "comparative",
+   "question": "Compare how physics students, computer science students, and mathematicians see vectors.",
+   "answerable": true,
+   "expected_answer": "Arrows; lists of numbers; anything that can be added and scaled.",
+   "videos": [
+    "fNk_zzaMoSs"
+   ],
+   "spans": [
+    {
+     "video_id": "fNk_zzaMoSs",
+     "start": 30.88,
+     "end": 34.4
+    },
+    {
+     "video_id": "fNk_zzaMoSs",
+     "start": 51.72,
+     "end": 55.64
+    },
+    {
+     "video_id": "fNk_zzaMoSs",
+     "start": 85.64,
+     "end": 98.82
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q014",
+   "split": "dev",
+   "category": "mathematical",
+   "question": "On average, how many guesses are needed to find a message with a given SHA-256 hash?",
+   "answerable": true,
+   "expected_answer": "2 to the 256.",
+   "videos": [
+    "S9JGmA5_unY"
+   ],
+   "spans": [
+    {
+     "video_id": "S9JGmA5_unY",
+     "start": 33.68,
+     "end": 37.6
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q015",
+   "split": "dev",
+   "category": "mathematical",
+   "question": "How is 2 to the 256 broken into smaller pieces to picture it?",
+   "answerable": true,
+   "expected_answer": "As 2 to the 32, about 4 billion, multiplied by itself 8 times.",
+   "videos": [
+    "S9JGmA5_unY"
+   ],
+   "spans": [
+    {
+     "video_id": "S9JGmA5_unY",
+     "start": 46.78,
+     "end": 52.02
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q016",
+   "split": "dev",
+   "category": "factual",
+   "question": "What is a kilo-Google?",
+   "answerable": true,
+   "expected_answer": "The computing power of about 1,000 copies of a GPU-packed Google.",
+   "videos": [
+    "S9JGmA5_unY"
+   ],
+   "spans": [
+    {
+     "video_id": "S9JGmA5_unY",
+     "start": 130.8,
+     "end": 133.36
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q017",
+   "split": "dev",
+   "category": "factual",
+   "question": "After 37 times the age of the universe, what chance does the imagined supercomputer have of guessing right?",
+   "answerable": true,
+   "expected_answer": "1 in 4 billion.",
+   "videos": [
+    "S9JGmA5_unY"
+   ],
+   "spans": [
+    {
+     "video_id": "S9JGmA5_unY",
+     "start": 194.96,
+     "end": 209.98
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q018",
+   "split": "dev",
+   "category": "conceptual",
+   "question": "Why are bitcoin miners faster than machines full of GPUs?",
+   "answerable": true,
+   "expected_answer": "They use application-specific integrated circuits built only for hashing.",
+   "videos": [
+    "S9JGmA5_unY"
+   ],
+   "spans": [
+    {
+     "video_id": "S9JGmA5_unY",
+     "start": 226.52,
+     "end": 238.14
+    },
+    {
+     "video_id": "S9JGmA5_unY",
+     "start": 238.92,
+     "end": 246.72
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q019",
+   "split": "dev",
+   "category": "factual",
+   "question": "What does the second derivative tell you about a graph?",
+   "answerable": true,
+   "expected_answer": "How its slope is changing.",
+   "videos": [
+    "BLkz5LGWihw"
+   ],
+   "spans": [
+    {
+     "video_id": "BLkz5LGWihw",
+     "start": 53.24,
+     "end": 62.26
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q020",
+   "split": "dev",
+   "category": "conceptual",
+   "question": "What sign does the second derivative have where a graph curves downwards?",
+   "answerable": true,
+   "expected_answer": "Negative, because the slope is decreasing.",
+   "videos": [
+    "BLkz5LGWihw"
+   ],
+   "spans": [
+    {
+     "video_id": "BLkz5LGWihw",
+     "start": 77.8,
+     "end": 83.06
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q021",
+   "split": "dev",
+   "category": "factual",
+   "question": "What is the third derivative of position called?",
+   "answerable": true,
+   "expected_answer": "Jerk.",
+   "videos": [
+    "BLkz5LGWihw"
+   ],
+   "spans": [
+    {
+     "video_id": "BLkz5LGWihw",
+     "start": 294.0,
+     "end": 297.08
+    }
+   ],
+   "also_relevant": [
+    {
+     "video_id": "BLkz5LGWihw",
+     "start": 267.2,
+     "end": 278.16
+    }
+   ]
+  },
+  {
+   "id": "q022",
+   "split": "dev",
+   "category": "conceptual",
+   "question": "For a moving car, what does a negative second derivative of distance mean?",
+   "answerable": true,
+   "expected_answer": "It is slowing down.",
+   "videos": [
+    "BLkz5LGWihw"
+   ],
+   "spans": [
+    {
+     "video_id": "BLkz5LGWihw",
+     "start": 287.54,
+     "end": 292.52
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q023",
+   "split": "dev",
+   "category": "conceptual",
+   "question": "What are higher derivatives useful for?",
+   "answerable": true,
+   "expected_answer": "Approximating functions, as in Taylor series.",
+   "videos": [
+    "BLkz5LGWihw"
+   ],
+   "spans": [
+    {
+     "video_id": "BLkz5LGWihw",
+     "start": 306.28,
+     "end": 316.62
+    }
+   ],
+   "also_relevant": [
+    {
+     "video_id": "BLkz5LGWihw",
+     "start": 267.2,
+     "end": 278.16
+    }
+   ]
+  },
+  {
+   "id": "q024",
+   "split": "dev",
+   "category": "conceptual",
+   "question": "Why is it easier to think of 2 to the t as mass rather than as a number of creatures?",
+   "answerable": true,
+   "expected_answer": "Mass can change by tiny amounts in a tiny time, unlike a count.",
+   "videos": [
+    "m2MIpDrF7Es"
+   ],
+   "spans": [
+    {
+     "video_id": "m2MIpDrF7Es",
+     "start": 179.96,
+     "end": 194.96
+    },
+    {
+     "video_id": "m2MIpDrF7Es",
+     "start": 50.56,
+     "end": 61.52
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q025",
+   "split": "dev",
+   "category": "mathematical",
+   "question": "What is the proportionality constant in the derivative of 2 to the t?",
+   "answerable": true,
+   "expected_answer": "About 0.6931, the natural log of 2.",
+   "videos": [
+    "m2MIpDrF7Es"
+   ],
+   "spans": [
+    {
+     "video_id": "m2MIpDrF7Es",
+     "start": 327.76,
+     "end": 337.56
+    },
+    {
+     "video_id": "m2MIpDrF7Es",
+     "start": 620.32,
+     "end": 633.0
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q026",
+   "split": "dev",
+   "category": "factual",
+   "question": "What makes the number e special among bases?",
+   "answerable": true,
+   "expected_answer": "e to the t is its own derivative.",
+   "videos": [
+    "m2MIpDrF7Es"
+   ],
+   "spans": [
+    {
+     "video_id": "m2MIpDrF7Es",
+     "start": 502.06,
+     "end": 514.14
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q027",
+   "split": "dev",
+   "category": "conceptual",
+   "question": "What property does the tangent slope have on the graph of e to the t?",
+   "answerable": true,
+   "expected_answer": "It equals the height of the point above the horizontal axis.",
+   "videos": [
+    "m2MIpDrF7Es"
+   ],
+   "spans": [
+    {
+     "video_id": "m2MIpDrF7Es",
+     "start": 515.44,
+     "end": 527.64
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q028",
+   "split": "dev",
+   "category": "mathematical",
+   "question": "What is the derivative of e to the 3t?",
+   "answerable": true,
+   "expected_answer": "3 times e to the 3t.",
+   "videos": [
+    "m2MIpDrF7Es"
+   ],
+   "spans": [
+    {
+     "video_id": "m2MIpDrF7Es",
+     "start": 541.92,
+     "end": 545.3
+    },
+    {
+     "video_id": "m2MIpDrF7Es",
+     "start": 546.34,
+     "end": 558.42
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q029",
+   "split": "dev",
+   "category": "conceptual",
+   "question": "For any base, what is the mystery constant that appears in the derivative of an exponential?",
+   "answerable": true,
+   "expected_answer": "The natural log of the base.",
+   "videos": [
+    "m2MIpDrF7Es"
+   ],
+   "spans": [
+    {
+     "video_id": "m2MIpDrF7Es",
+     "start": 646.76,
+     "end": 653.42
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q030",
+   "split": "dev",
+   "category": "conceptual",
+   "question": "Which real phenomena change at a rate proportional to themselves?",
+   "answerable": true,
+   "expected_answer": "Population growth, cooling water, invested money.",
+   "videos": [
+    "m2MIpDrF7Es"
+   ],
+   "spans": [
+    {
+     "video_id": "m2MIpDrF7Es",
+     "start": 723.26,
+     "end": 733.48
+    },
+    {
+     "video_id": "m2MIpDrF7Es",
+     "start": 734.1,
+     "end": 750.82
+    },
+    {
+     "video_id": "m2MIpDrF7Es",
+     "start": 751.96,
+     "end": 759.08
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q031",
+   "split": "dev",
+   "category": "conceptual",
+   "question": "Why is \"instantaneous rate of change\" an oxymoron?",
+   "answerable": true,
+   "expected_answer": "Change needs two separate points in time.",
+   "videos": [
+    "9vKqVkMQHKk"
+   ],
+   "spans": [
+    {
+     "video_id": "9vKqVkMQHKk",
+     "start": 31.22,
+     "end": 39.76
+    },
+    {
+     "video_id": "9vKqVkMQHKk",
+     "start": 40.24,
+     "end": 48.6
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q032",
+   "split": "dev",
+   "category": "conceptual",
+   "question": "How does a real speedometer avoid the paradox of speed at one instant?",
+   "answerable": true,
+   "expected_answer": "It measures distance over a very small time.",
+   "videos": [
+    "9vKqVkMQHKk"
+   ],
+   "spans": [
+    {
+     "video_id": "9vKqVkMQHKk",
+     "start": 302.9,
+     "end": 308.26
+    },
+    {
+     "video_id": "9vKqVkMQHKk",
+     "start": 281.2,
+     "end": 292.42
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q033",
+   "split": "dev",
+   "category": "factual",
+   "question": "What is the derivative on a graph?",
+   "answerable": true,
+   "expected_answer": "The slope of the tangent line at a point.",
+   "videos": [
+    "9vKqVkMQHKk"
+   ],
+   "spans": [
+    {
+     "video_id": "9vKqVkMQHKk",
+     "start": 510.58,
+     "end": 521.0
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q034",
+   "split": "dev",
+   "category": "conceptual",
+   "question": "Is dt ever set to zero or taken to be infinitely small?",
+   "answerable": true,
+   "expected_answer": "No; it is a finite non-zero value that approaches zero.",
+   "videos": [
+    "9vKqVkMQHKk"
+   ],
+   "spans": [
+    {
+     "video_id": "9vKqVkMQHKk",
+     "start": 533.04,
+     "end": 538.9
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q035",
+   "split": "dev",
+   "category": "mathematical",
+   "question": "What is the derivative of t cubed?",
+   "answerable": true,
+   "expected_answer": "3 t squared.",
+   "videos": [
+    "9vKqVkMQHKk"
+   ],
+   "spans": [
+    {
+     "video_id": "9vKqVkMQHKk",
+     "start": 781.56,
+     "end": 788.08
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q036",
+   "split": "dev",
+   "category": "conceptual",
+   "question": "Why do the extra terms vanish when working out the derivative of t cubed?",
+   "answerable": true,
+   "expected_answer": "Each still contains dt, which approaches 0.",
+   "videos": [
+    "9vKqVkMQHKk"
+   ],
+   "spans": [
+    {
+     "video_id": "9vKqVkMQHKk",
+     "start": 745.58,
+     "end": 754.68
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q037",
+   "split": "dev",
+   "category": "conceptual",
+   "question": "Is a car following t cubed moving at time zero?",
+   "answerable": true,
+   "expected_answer": "The question makes no sense; the derivative of 0 is only the best constant approximation.",
+   "videos": [
+    "9vKqVkMQHKk"
+   ],
+   "spans": [
+    {
+     "video_id": "9vKqVkMQHKk",
+     "start": 924.26,
+     "end": 926.0
+    },
+    {
+     "video_id": "9vKqVkMQHKk",
+     "start": 933.48,
+     "end": 943.32
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q038",
+   "split": "dev",
+   "category": "conceptual",
+   "question": "Why can the average of sin x not be found by adding up all its values?",
+   "answerable": true,
+   "expected_answer": "There are infinitely many values.",
+   "videos": [
+    "FnJqaIESC2s"
+   ],
+   "spans": [
+    {
+     "video_id": "FnJqaIESC2s",
+     "start": 104.2,
+     "end": 113.2
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q039",
+   "split": "dev",
+   "category": "mathematical",
+   "question": "What is the average height of sin x between 0 and pi?",
+   "answerable": true,
+   "expected_answer": "2 / pi, about 0.64.",
+   "videos": [
+    "FnJqaIESC2s"
+   ],
+   "spans": [
+    {
+     "video_id": "FnJqaIESC2s",
+     "start": 408.22,
+     "end": 419.4
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q040",
+   "split": "dev",
+   "category": "factual",
+   "question": "What is an antiderivative of sin x?",
+   "answerable": true,
+   "expected_answer": "Negative cosine x.",
+   "videos": [
+    "FnJqaIESC2s"
+   ],
+   "spans": [
+    {
+     "video_id": "FnJqaIESC2s",
+     "start": 349.44,
+     "end": 355.02
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q041",
+   "split": "dev",
+   "category": "conceptual",
+   "question": "How do you find the average value of a function on an interval?",
+   "answerable": true,
+   "expected_answer": "Integrate it and divide by the width of the interval.",
+   "videos": [
+    "FnJqaIESC2s"
+   ],
+   "spans": [
+    {
+     "video_id": "FnJqaIESC2s",
+     "start": 508.32,
+     "end": 522.02
+    },
+    {
+     "video_id": "FnJqaIESC2s",
+     "start": 311.94,
+     "end": 317.14
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q042",
+   "split": "dev",
+   "category": "conceptual",
+   "question": "When should you suspect that an integral will help?",
+   "answerable": true,
+   "expected_answer": "When a finite idea that adds up values must be extended to a continuous range.",
+   "videos": [
+    "FnJqaIESC2s"
+   ],
+   "spans": [
+    {
+     "video_id": "FnJqaIESC2s",
+     "start": 702.88,
+     "end": 721.5
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q043",
+   "split": "dev",
+   "category": "comparative",
+   "question": "What is the difference between a finite average and the integral used for a continuous average?",
+   "answerable": true,
+   "expected_answer": "The integral adds areas f(x) dx and lets dx approach 0; the average adds heights and divides by the count.",
+   "videos": [
+    "FnJqaIESC2s"
+   ],
+   "spans": [
+    {
+     "video_id": "FnJqaIESC2s",
+     "start": 204.4,
+     "end": 207.2
+    },
+    {
+     "video_id": "FnJqaIESC2s",
+     "start": 567.92,
+     "end": 580.74
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q044",
+   "split": "dev",
+   "category": "comparative",
+   "question": "How does a speedometer's ds/dt differ from the pure maths derivative?",
+   "answerable": true,
+   "expected_answer": "The speedometer uses a concrete dt; the derivative is what the ratio approaches as dt goes to 0.",
+   "videos": [
+    "9vKqVkMQHKk"
+   ],
+   "spans": [
+    {
+     "video_id": "9vKqVkMQHKk",
+     "start": 458.7,
+     "end": 480.76
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q045",
+   "split": "dev",
+   "category": "multi_hop",
+   "question": "How does the idea of letting dt approach zero lead to the constant 0.6931?",
+   "answerable": true,
+   "expected_answer": "The derivative is what the ratio approaches as dt goes to 0; for 2^t the dt part approaches 0.6931.",
+   "videos": [
+    "m2MIpDrF7Es",
+    "9vKqVkMQHKk"
+   ],
+   "spans": [
+    {
+     "video_id": "m2MIpDrF7Es",
+     "start": 327.76,
+     "end": 337.56
+    },
+    {
+     "video_id": "9vKqVkMQHKk",
+     "start": 458.7,
+     "end": 480.76
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q046",
+   "split": "dev",
+   "category": "multi_hop",
+   "question": "If the derivative of distance is velocity, what do the next two derivatives represent?",
+   "answerable": true,
+   "expected_answer": "Acceleration, then jerk.",
+   "videos": [
+    "BLkz5LGWihw"
+   ],
+   "spans": [
+    {
+     "video_id": "BLkz5LGWihw",
+     "start": 245.18,
+     "end": 246.18
+    },
+    {
+     "video_id": "BLkz5LGWihw",
+     "start": 294.0,
+     "end": 297.08
+    }
+   ],
+   "also_relevant": [
+    {
+     "video_id": "BLkz5LGWihw",
+     "start": 267.2,
+     "end": 278.16
+    }
+   ]
+  },
+  {
+   "id": "q047",
+   "split": "dev",
+   "category": "multi_hop",
+   "question": "How is the derivative as a tangent slope used to explain the average value of sin x?",
+   "answerable": true,
+   "expected_answer": "sin x is the slope of -cos x, so its average is the average slope: total rise over run.",
+   "videos": [
+    "FnJqaIESC2s",
+    "9vKqVkMQHKk"
+   ],
+   "spans": [
+    {
+     "video_id": "FnJqaIESC2s",
+     "start": 488.9,
+     "end": 500.12
+    },
+    {
+     "video_id": "9vKqVkMQHKk",
+     "start": 510.58,
+     "end": 521.0
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q048",
+   "split": "dev",
+   "category": "unanswerable",
+   "question": "How do you compute the length of a vector with the Pythagorean theorem?",
+   "answerable": false,
+   "expected_answer": null,
+   "videos": [
+    "fNk_zzaMoSs"
+   ],
+   "spans": [],
+   "also_relevant": []
+  },
+  {
+   "id": "q049",
+   "split": "dev",
+   "category": "unanswerable",
+   "question": "How long would a quantum computer running Grover's algorithm take to break a 256-bit key?",
+   "answerable": false,
+   "expected_answer": null,
+   "videos": [
+    "S9JGmA5_unY"
+   ],
+   "spans": [],
+   "also_relevant": []
+  },
+  {
+   "id": "q050",
+   "split": "dev",
+   "category": "unanswerable",
+   "question": "How much electricity does Bitcoin mining use each year?",
+   "answerable": false,
+   "expected_answer": null,
+   "videos": [
+    "S9JGmA5_unY"
+   ],
+   "spans": [],
+   "also_relevant": []
+  },
+  {
+   "id": "q051",
+   "split": "dev",
+   "category": "unanswerable",
+   "question": "What is the fourth derivative of position called?",
+   "answerable": false,
+   "expected_answer": null,
+   "videos": [
+    "BLkz5LGWihw"
+   ],
+   "spans": [],
+   "also_relevant": []
+  },
+  {
+   "id": "q052",
+   "split": "dev",
+   "category": "unanswerable",
+   "question": "Who first calculated the value of e, and in which year?",
+   "answerable": false,
+   "expected_answer": null,
+   "videos": [
+    "m2MIpDrF7Es"
+   ],
+   "spans": [],
+   "also_relevant": []
+  },
+  {
+   "id": "q053",
+   "split": "dev",
+   "category": "unanswerable",
+   "question": "What is the epsilon-delta definition of a limit?",
+   "answerable": false,
+   "expected_answer": null,
+   "videos": [
+    "9vKqVkMQHKk"
+   ],
+   "spans": [],
+   "also_relevant": []
+  },
+  {
+   "id": "q054",
+   "split": "dev",
+   "category": "unanswerable",
+   "question": "What is the average value of cos squared x between 0 and pi?",
+   "answerable": false,
+   "expected_answer": null,
+   "videos": [
+    "FnJqaIESC2s"
+   ],
+   "spans": [],
+   "also_relevant": []
+  },
+  {
+   "id": "q055",
+   "split": "dev",
+   "category": "unanswerable",
+   "question": "What is the capital of Mongolia?",
+   "answerable": false,
+   "expected_answer": null,
+   "videos": [
+    "9vKqVkMQHKk"
+   ],
+   "spans": [],
+   "also_relevant": []
+  },
+  {
+   "id": "q056",
+   "split": "test",
+   "category": "factual",
+   "question": "What are i-hat and j-hat?",
+   "answerable": true,
+   "expected_answer": "Unit vectors of length 1 pointing right (x) and up (y).",
+   "videos": [
+    "k7RM-ot2NWY"
+   ],
+   "spans": [
+    {
+     "video_id": "k7RM-ot2NWY",
+     "start": 45.14,
+     "end": 61.14
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q057",
+   "split": "test",
+   "category": "factual",
+   "question": "What is a linear combination of two vectors?",
+   "answerable": true,
+   "expected_answer": "Scaling each of the two vectors and adding the results.",
+   "videos": [
+    "k7RM-ot2NWY"
+   ],
+   "spans": [
+    {
+     "video_id": "k7RM-ot2NWY",
+     "start": 182.36,
+     "end": 188.72
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q058",
+   "split": "test",
+   "category": "conceptual",
+   "question": "If one scalar is held fixed and the other varies, what shape does the tip of the combined vector trace?",
+   "answerable": true,
+   "expected_answer": "A straight line.",
+   "videos": [
+    "k7RM-ot2NWY"
+   ],
+   "spans": [
+    {
+     "video_id": "k7RM-ot2NWY",
+     "start": 194.94,
+     "end": 205.62
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q059",
+   "split": "test",
+   "category": "factual",
+   "question": "What is meant by the span of a pair of vectors?",
+   "answerable": true,
+   "expected_answer": "The set of all vectors reachable with linear combinations of them.",
+   "videos": [
+    "k7RM-ot2NWY"
+   ],
+   "spans": [
+    {
+     "video_id": "k7RM-ot2NWY",
+     "start": 242.84,
+     "end": 250.94
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q060",
+   "split": "test",
+   "category": "conceptual",
+   "question": "When can two vectors in the plane fail to reach every point of it?",
+   "answerable": true,
+   "expected_answer": "When they line up (then only a line) or are both zero.",
+   "videos": [
+    "k7RM-ot2NWY"
+   ],
+   "spans": [
+    {
+     "video_id": "k7RM-ot2NWY",
+     "start": 223.56,
+     "end": 232.36
+    },
+    {
+     "video_id": "k7RM-ot2NWY",
+     "start": 236.48,
+     "end": 240.16
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q061",
+   "split": "test",
+   "category": "conceptual",
+   "question": "When is it better to picture vectors as points instead of arrows?",
+   "answerable": true,
+   "expected_answer": "When dealing with a whole collection of vectors.",
+   "videos": [
+    "k7RM-ot2NWY"
+   ],
+   "spans": [
+    {
+     "video_id": "k7RM-ot2NWY",
+     "start": 340.16,
+     "end": 344.42
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q062",
+   "split": "test",
+   "category": "conceptual",
+   "question": "What do all combinations of two non-parallel vectors in 3D space look like?",
+   "answerable": true,
+   "expected_answer": "A flat sheet through the origin.",
+   "videos": [
+    "k7RM-ot2NWY"
+   ],
+   "spans": [
+    {
+     "video_id": "k7RM-ot2NWY",
+     "start": 396.04,
+     "end": 401.12
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q063",
+   "split": "test",
+   "category": "conceptual",
+   "question": "What happens to the reachable set if a third 3D vector already lies on the sheet made by the first two?",
+   "answerable": true,
+   "expected_answer": "Nothing changes; you stay on the same sheet.",
+   "videos": [
+    "k7RM-ot2NWY"
+   ],
+   "spans": [
+    {
+     "video_id": "k7RM-ot2NWY",
+     "start": 446.32,
+     "end": 451.54
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q064",
+   "split": "test",
+   "category": "factual",
+   "question": "What do we call a set of vectors in which one is redundant?",
+   "answerable": true,
+   "expected_answer": "Linearly dependent.",
+   "videos": [
+    "k7RM-ot2NWY"
+   ],
+   "spans": [
+    {
+     "video_id": "k7RM-ot2NWY",
+     "start": 510.82,
+     "end": 519.42
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q065",
+   "split": "test",
+   "category": "factual",
+   "question": "What is the technical definition of a basis?",
+   "answerable": true,
+   "expected_answer": "A set of linearly independent vectors that span the space.",
+   "videos": [
+    "k7RM-ot2NWY"
+   ],
+   "spans": [
+    {
+     "video_id": "k7RM-ot2NWY",
+     "start": 552.28,
+     "end": 560.18
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q066",
+   "split": "test",
+   "category": "conceptual",
+   "question": "Why say \"transformation\" rather than \"function\"?",
+   "answerable": true,
+   "expected_answer": "It suggests movement: each input vector moves to its output vector.",
+   "videos": [
+    "kYB8IZa5AuE"
+   ],
+   "spans": [
+    {
+     "video_id": "kYB8IZa5AuE",
+     "start": 67.12,
+     "end": 71.34
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q067",
+   "split": "test",
+   "category": "factual",
+   "question": "What two visual properties make a transformation linear?",
+   "answerable": true,
+   "expected_answer": "Lines stay straight, and the origin stays fixed.",
+   "videos": [
+    "kYB8IZa5AuE"
+   ],
+   "spans": [
+    {
+     "video_id": "kYB8IZa5AuE",
+     "start": 163.7,
+     "end": 169.6
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q068",
+   "split": "test",
+   "category": "conceptual",
+   "question": "Can a transformation that keeps all lines straight still fail to be linear?",
+   "answerable": true,
+   "expected_answer": "Yes, if it moves the origin.",
+   "videos": [
+    "kYB8IZa5AuE"
+   ],
+   "spans": [
+    {
+     "video_id": "kYB8IZa5AuE",
+     "start": 176.1,
+     "end": 181.86
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q069",
+   "split": "test",
+   "category": "conceptual",
+   "question": "What is the minimum you need to record to know where every vector lands?",
+   "answerable": true,
+   "expected_answer": "Where the basis vectors i-hat and j-hat land.",
+   "videos": [
+    "kYB8IZa5AuE"
+   ],
+   "spans": [
+    {
+     "video_id": "kYB8IZa5AuE",
+     "start": 228.48,
+     "end": 236.6
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q070",
+   "split": "test",
+   "category": "mathematical",
+   "question": "If i-hat lands on (1, -2) and j-hat lands on (3, 0), where does the vector (-1, 2) land?",
+   "answerable": true,
+   "expected_answer": "(5, 2).",
+   "videos": [
+    "kYB8IZa5AuE"
+   ],
+   "spans": [
+    {
+     "video_id": "kYB8IZa5AuE",
+     "start": 307.1,
+     "end": 311.68
+    },
+    {
+     "video_id": "kYB8IZa5AuE",
+     "start": 295.54,
+     "end": 306.14
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q071",
+   "split": "test",
+   "category": "factual",
+   "question": "How many numbers describe a linear transformation of the plane?",
+   "answerable": true,
+   "expected_answer": "Four.",
+   "videos": [
+    "kYB8IZa5AuE"
+   ],
+   "spans": [
+    {
+     "video_id": "kYB8IZa5AuE",
+     "start": 364.86,
+     "end": 376.5
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q072",
+   "split": "test",
+   "category": "conceptual",
+   "question": "What do the columns of a 2x2 matrix mean?",
+   "answerable": true,
+   "expected_answer": "Where i-hat and j-hat land.",
+   "videos": [
+    "kYB8IZa5AuE"
+   ],
+   "spans": [
+    {
+     "video_id": "kYB8IZa5AuE",
+     "start": 378.38,
+     "end": 389.64
+    },
+    {
+     "video_id": "kYB8IZa5AuE",
+     "start": 426.24,
+     "end": 436.44
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q073",
+   "split": "test",
+   "category": "mathematical",
+   "question": "Which matrix rotates the plane a quarter turn counterclockwise?",
+   "answerable": true,
+   "expected_answer": "Columns (0, 1) and (-1, 0).",
+   "videos": [
+    "kYB8IZa5AuE"
+   ],
+   "spans": [
+    {
+     "video_id": "kYB8IZa5AuE",
+     "start": 484.58,
+     "end": 492.24
+    },
+    {
+     "video_id": "kYB8IZa5AuE",
+     "start": 497.98,
+     "end": 501.96
+    }
+   ],
+   "also_relevant": [
+    {
+     "video_id": "P2LTAUO1TdA",
+     "start": 565.58,
+     "end": 571.9
+    }
+   ]
+  },
+  {
+   "id": "q074",
+   "split": "test",
+   "category": "factual",
+   "question": "What does a shear do to each basis vector?",
+   "answerable": true,
+   "expected_answer": "i-hat stays fixed and j-hat moves to (1, 1).",
+   "videos": [
+    "kYB8IZa5AuE"
+   ],
+   "spans": [
+    {
+     "video_id": "kYB8IZa5AuE",
+     "start": 515.0,
+     "end": 519.16
+    },
+    {
+     "video_id": "kYB8IZa5AuE",
+     "start": 519.6,
+     "end": 525.3
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q075",
+   "split": "test",
+   "category": "factual",
+   "question": "What is the name for applying two linear transformations in a row, seen as one transformation?",
+   "answerable": true,
+   "expected_answer": "Their composition.",
+   "videos": [
+    "XkY2DOUCWMU"
+   ],
+   "spans": [
+    {
+     "video_id": "XkY2DOUCWMU",
+     "start": 142.28,
+     "end": 148.22
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q076",
+   "split": "test",
+   "category": "conceptual",
+   "question": "In a product of two matrices, which one acts first?",
+   "answerable": true,
+   "expected_answer": "The one on the right.",
+   "videos": [
+    "XkY2DOUCWMU"
+   ],
+   "spans": [
+    {
+     "video_id": "XkY2DOUCWMU",
+     "start": 250.04,
+     "end": 256.72
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q077",
+   "split": "test",
+   "category": "conceptual",
+   "question": "Why are matrix products read from right to left?",
+   "answerable": true,
+   "expected_answer": "It comes from function notation, where functions are written left of the variable.",
+   "videos": [
+    "XkY2DOUCWMU"
+   ],
+   "spans": [
+    {
+     "video_id": "XkY2DOUCWMU",
+     "start": 257.4,
+     "end": 265.46
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q078",
+   "split": "test",
+   "category": "mathematical",
+   "question": "What matrix results from rotating 90 degrees counterclockwise and then shearing?",
+   "answerable": true,
+   "expected_answer": "Columns (1, 1) and (-1, 0).",
+   "videos": [
+    "XkY2DOUCWMU"
+   ],
+   "spans": [
+    {
+     "video_id": "XkY2DOUCWMU",
+     "start": 156.02,
+     "end": 164.12
+    },
+    {
+     "video_id": "XkY2DOUCWMU",
+     "start": 164.96,
+     "end": 171.86
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q079",
+   "split": "test",
+   "category": "mathematical",
+   "question": "How do you find the first column of a product of two matrices?",
+   "answerable": true,
+   "expected_answer": "Multiply the left matrix by the first column of the right matrix.",
+   "videos": [
+    "XkY2DOUCWMU"
+   ],
+   "spans": [
+    {
+     "video_id": "XkY2DOUCWMU",
+     "start": 391.62,
+     "end": 398.1
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q080",
+   "split": "test",
+   "category": "conceptual",
+   "question": "Show with an example that the order of matrix multiplication matters.",
+   "answerable": true,
+   "expected_answer": "A shear then a rotation gives a different result from the rotation then the shear.",
+   "videos": [
+    "XkY2DOUCWMU"
+   ],
+   "spans": [
+    {
+     "video_id": "XkY2DOUCWMU",
+     "start": 463.6,
+     "end": 470.96
+    },
+    {
+     "video_id": "XkY2DOUCWMU",
+     "start": 486.38,
+     "end": 490.66
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q081",
+   "split": "test",
+   "category": "conceptual",
+   "question": "Why is it obvious that matrix multiplication is associative?",
+   "answerable": true,
+   "expected_answer": "Both groupings apply the same three transformations in the same order.",
+   "videos": [
+    "XkY2DOUCWMU"
+   ],
+   "spans": [
+    {
+     "video_id": "XkY2DOUCWMU",
+     "start": 535.76,
+     "end": 542.78
+    },
+    {
+     "video_id": "XkY2DOUCWMU",
+     "start": 554.54,
+     "end": 558.66
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q082",
+   "split": "test",
+   "category": "factual",
+   "question": "What does the determinant of a transformation measure?",
+   "answerable": true,
+   "expected_answer": "The factor by which it scales areas.",
+   "videos": [
+    "Ip3X9LOh2dk"
+   ],
+   "spans": [
+    {
+     "video_id": "Ip3X9LOh2dk",
+     "start": 148.9,
+     "end": 157.12
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q083",
+   "split": "test",
+   "category": "mathematical",
+   "question": "By how much does the matrix with columns (3, 0) and (0, 2) scale area?",
+   "answerable": true,
+   "expected_answer": "By a factor of 6.",
+   "videos": [
+    "Ip3X9LOh2dk"
+   ],
+   "spans": [
+    {
+     "video_id": "Ip3X9LOh2dk",
+     "start": 68.38,
+     "end": 77.28
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q084",
+   "split": "test",
+   "category": "conceptual",
+   "question": "Why does a shear leave area unchanged?",
+   "answerable": true,
+   "expected_answer": "The parallelogram still has base and height 1.",
+   "videos": [
+    "Ip3X9LOh2dk"
+   ],
+   "spans": [
+    {
+     "video_id": "Ip3X9LOh2dk",
+     "start": 87.0,
+     "end": 98.38
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q085",
+   "split": "test",
+   "category": "conceptual",
+   "question": "Why is knowing the change in one unit square enough to know how any region's area changes?",
+   "answerable": true,
+   "expected_answer": "All grid squares scale the same way, and any shape can be approximated by small squares.",
+   "videos": [
+    "Ip3X9LOh2dk"
+   ],
+   "spans": [
+    {
+     "video_id": "Ip3X9LOh2dk",
+     "start": 116.3,
+     "end": 123.58
+    },
+    {
+     "video_id": "Ip3X9LOh2dk",
+     "start": 128.76,
+     "end": 137.52
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q086",
+   "split": "test",
+   "category": "conceptual",
+   "question": "What does a determinant of zero say about a 2D transformation?",
+   "answerable": true,
+   "expected_answer": "It squishes space onto a line or a point.",
+   "videos": [
+    "Ip3X9LOh2dk"
+   ],
+   "spans": [
+    {
+     "video_id": "Ip3X9LOh2dk",
+     "start": 178.18,
+     "end": 193.5
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q087",
+   "split": "test",
+   "category": "conceptual",
+   "question": "What does a negative determinant mean?",
+   "answerable": true,
+   "expected_answer": "The orientation of space was flipped.",
+   "videos": [
+    "Ip3X9LOh2dk"
+   ],
+   "spans": [
+    {
+     "video_id": "Ip3X9LOh2dk",
+     "start": 272.12,
+     "end": 276.58
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q088",
+   "split": "test",
+   "category": "conceptual",
+   "question": "Why is it natural that flipping space corresponds to negative values of the determinant?",
+   "answerable": true,
+   "expected_answer": "As i-hat approaches j-hat the determinant falls to 0, and continuing past makes it negative.",
+   "videos": [
+    "Ip3X9LOh2dk"
+   ],
+   "spans": [
+    {
+     "video_id": "Ip3X9LOh2dk",
+     "start": 304.26,
+     "end": 310.14
+    },
+    {
+     "video_id": "Ip3X9LOh2dk",
+     "start": 322.44,
+     "end": 329.28
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q089",
+   "split": "test",
+   "category": "factual",
+   "question": "What shape does the unit cube become under a 3D linear transformation?",
+   "answerable": true,
+   "expected_answer": "A parallelepiped.",
+   "videos": [
+    "Ip3X9LOh2dk"
+   ],
+   "spans": [
+    {
+     "video_id": "Ip3X9LOh2dk",
+     "start": 370.34,
+     "end": 377.44
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q090",
+   "split": "test",
+   "category": "conceptual",
+   "question": "How can your hand show whether a 3D transformation flipped orientation?",
+   "answerable": true,
+   "expected_answer": "If only the left hand fits i-hat, j-hat, k-hat afterwards, orientation was flipped.",
+   "videos": [
+    "Ip3X9LOh2dk"
+   ],
+   "spans": [
+    {
+     "video_id": "Ip3X9LOh2dk",
+     "start": 418.78,
+     "end": 422.68
+    },
+    {
+     "video_id": "Ip3X9LOh2dk",
+     "start": 441.54,
+     "end": 449.38
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q091",
+   "split": "test",
+   "category": "mathematical",
+   "question": "What is the formula for the determinant of a 2x2 matrix with entries a, b, c, d?",
+   "answerable": true,
+   "expected_answer": "ad - bc.",
+   "videos": [
+    "Ip3X9LOh2dk"
+   ],
+   "spans": [
+    {
+     "video_id": "Ip3X9LOh2dk",
+     "start": 457.56,
+     "end": 464.42
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q092",
+   "split": "test",
+   "category": "factual",
+   "question": "What makes a system of equations linear?",
+   "answerable": true,
+   "expected_answer": "Variables are only scaled by constants and added together.",
+   "videos": [
+    "uQhTuRlWMxw"
+   ],
+   "spans": [
+    {
+     "video_id": "uQhTuRlWMxw",
+     "start": 86.44,
+     "end": 96.88
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q093",
+   "split": "test",
+   "category": "conceptual",
+   "question": "What does solving Ax = v mean geometrically?",
+   "answerable": true,
+   "expected_answer": "Finding the vector x that lands on v after the transformation A.",
+   "videos": [
+    "uQhTuRlWMxw"
+   ],
+   "spans": [
+    {
+     "video_id": "uQhTuRlWMxw",
+     "start": 167.62,
+     "end": 177.92
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q094",
+   "split": "test",
+   "category": "conceptual",
+   "question": "What is the inverse of a rightward shear?",
+   "answerable": true,
+   "expected_answer": "A leftward shear pushing j-hat back one unit.",
+   "videos": [
+    "uQhTuRlWMxw"
+   ],
+   "spans": [
+    {
+     "video_id": "uQhTuRlWMxw",
+     "start": 274.32,
+     "end": 282.48
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q095",
+   "split": "test",
+   "category": "factual",
+   "question": "What are the columns of the matrix that does nothing in two dimensions?",
+   "answerable": true,
+   "expected_answer": "(1, 0) and (0, 1).",
+   "videos": [
+    "uQhTuRlWMxw"
+   ],
+   "spans": [
+    {
+     "video_id": "uQhTuRlWMxw",
+     "start": 308.2,
+     "end": 311.32
+    },
+    {
+     "video_id": "uQhTuRlWMxw",
+     "start": 311.78,
+     "end": 318.08
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q096",
+   "split": "test",
+   "category": "conceptual",
+   "question": "Why does a transformation that squishes space to a line have no inverse?",
+   "answerable": true,
+   "expected_answer": "A function cannot send one vector to a whole line of vectors.",
+   "videos": [
+    "uQhTuRlWMxw"
+   ],
+   "spans": [
+    {
+     "video_id": "uQhTuRlWMxw",
+     "start": 412.48,
+     "end": 415.46
+    },
+    {
+     "video_id": "uQhTuRlWMxw",
+     "start": 418.36,
+     "end": 422.98
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q097",
+   "split": "test",
+   "category": "conceptual",
+   "question": "Can a system have a solution even though its matrix has zero determinant?",
+   "answerable": true,
+   "expected_answer": "Yes, if v happens to lie in the squished output, such as on the line.",
+   "videos": [
+    "uQhTuRlWMxw"
+   ],
+   "spans": [
+    {
+     "video_id": "uQhTuRlWMxw",
+     "start": 446.7,
+     "end": 450.64
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q098",
+   "split": "test",
+   "category": "factual",
+   "question": "What does the rank of a matrix tell you?",
+   "answerable": true,
+   "expected_answer": "The number of dimensions of its output (column space).",
+   "videos": [
+    "uQhTuRlWMxw"
+   ],
+   "spans": [
+    {
+     "video_id": "uQhTuRlWMxw",
+     "start": 502.92,
+     "end": 507.48
+    },
+    {
+     "video_id": "uQhTuRlWMxw",
+     "start": 563.3,
+     "end": 568.94
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q099",
+   "split": "test",
+   "category": "factual",
+   "question": "What is the column space?",
+   "answerable": true,
+   "expected_answer": "The set of all possible outputs; the span of the columns.",
+   "videos": [
+    "uQhTuRlWMxw"
+   ],
+   "spans": [
+    {
+     "video_id": "uQhTuRlWMxw",
+     "start": 534.52,
+     "end": 542.72
+    },
+    {
+     "video_id": "uQhTuRlWMxw",
+     "start": 556.36,
+     "end": 561.14
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q100",
+   "split": "test",
+   "category": "factual",
+   "question": "What do you call the set of vectors that end up at the origin?",
+   "answerable": true,
+   "expected_answer": "The null space or kernel.",
+   "videos": [
+    "uQhTuRlWMxw"
+   ],
+   "spans": [
+    {
+     "video_id": "uQhTuRlWMxw",
+     "start": 632.8,
+     "end": 638.78
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q101",
+   "split": "test",
+   "category": "conceptual",
+   "question": "If a 3D transformation flattens space onto a plane, how many vectors land on zero?",
+   "answerable": true,
+   "expected_answer": "A full line of them.",
+   "videos": [
+    "uQhTuRlWMxw"
+   ],
+   "spans": [
+    {
+     "video_id": "uQhTuRlWMxw",
+     "start": 611.78,
+     "end": 617.62
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q102",
+   "split": "test",
+   "category": "factual",
+   "question": "How does Jennifer describe the vector that we call (3, 2)?",
+   "answerable": true,
+   "expected_answer": "(5/3, 1/3).",
+   "videos": [
+    "P2LTAUO1TdA"
+   ],
+   "spans": [
+    {
+     "video_id": "P2LTAUO1TdA",
+     "start": 121.48,
+     "end": 125.9
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q103",
+   "split": "test",
+   "category": "conceptual",
+   "question": "On which point do all coordinate systems agree, whatever their basis?",
+   "answerable": true,
+   "expected_answer": "The origin.",
+   "videos": [
+    "P2LTAUO1TdA"
+   ],
+   "spans": [
+    {
+     "video_id": "P2LTAUO1TdA",
+     "start": 233.3,
+     "end": 239.22
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q104",
+   "split": "test",
+   "category": "mathematical",
+   "question": "What is Jennifer's vector (-1, 2) in our coordinates?",
+   "answerable": true,
+   "expected_answer": "(-4, 1).",
+   "videos": [
+    "P2LTAUO1TdA"
+   ],
+   "spans": [
+    {
+     "video_id": "P2LTAUO1TdA",
+     "start": 297.76,
+     "end": 301.34
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q105",
+   "split": "test",
+   "category": "conceptual",
+   "question": "What do the columns of a change of basis matrix represent?",
+   "answerable": true,
+   "expected_answer": "The other person's basis vectors written in our coordinates.",
+   "videos": [
+    "P2LTAUO1TdA"
+   ],
+   "spans": [
+    {
+     "video_id": "P2LTAUO1TdA",
+     "start": 318.44,
+     "end": 325.12
+    },
+    {
+     "video_id": "P2LTAUO1TdA",
+     "start": 515.4,
+     "end": 523.78
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q106",
+   "split": "test",
+   "category": "conceptual",
+   "question": "How do you convert a vector from our coordinates into someone else's?",
+   "answerable": true,
+   "expected_answer": "Multiply by the inverse of the change of basis matrix.",
+   "videos": [
+    "P2LTAUO1TdA"
+   ],
+   "spans": [
+    {
+     "video_id": "P2LTAUO1TdA",
+     "start": 452.22,
+     "end": 458.26
+    },
+    {
+     "video_id": "P2LTAUO1TdA",
+     "start": 491.28,
+     "end": 503.8
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q107",
+   "split": "test",
+   "category": "conceptual",
+   "question": "Why is it wrong to just translate the columns of a rotation matrix into another basis?",
+   "answerable": true,
+   "expected_answer": "Those columns show where our basis vectors go, not hers.",
+   "videos": [
+    "P2LTAUO1TdA"
+   ],
+   "spans": [
+    {
+     "video_id": "P2LTAUO1TdA",
+     "start": 611.46,
+     "end": 619.5
+    },
+    {
+     "video_id": "P2LTAUO1TdA",
+     "start": 607.58,
+     "end": 611.46
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q108",
+   "split": "test",
+   "category": "conceptual",
+   "question": "How should an expression of the form A^-1 M A be interpreted?",
+   "answerable": true,
+   "expected_answer": "The same transformation M seen from another perspective; the outer matrices are the shift in perspective.",
+   "videos": [
+    "P2LTAUO1TdA"
+   ],
+   "spans": [
+    {
+     "video_id": "P2LTAUO1TdA",
+     "start": 718.76,
+     "end": 726.62
+    },
+    {
+     "video_id": "P2LTAUO1TdA",
+     "start": 727.14,
+     "end": 735.64
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q109",
+   "split": "test",
+   "category": "factual",
+   "question": "In two dimensions, what quantity does the cross product give?",
+   "answerable": true,
+   "expected_answer": "The signed area of the parallelogram spanned by the vectors.",
+   "videos": [
+    "eu6i7WJeinw"
+   ],
+   "spans": [
+    {
+     "video_id": "eu6i7WJeinw",
+     "start": 62.04,
+     "end": 68.96
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q110",
+   "split": "test",
+   "category": "conceptual",
+   "question": "When is the 2D cross product of v and w negative?",
+   "answerable": true,
+   "expected_answer": "When v is on the left of w.",
+   "videos": [
+    "eu6i7WJeinw"
+   ],
+   "spans": [
+    {
+     "video_id": "eu6i7WJeinw",
+     "start": 81.52,
+     "end": 87.9
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q111",
+   "split": "test",
+   "category": "conceptual",
+   "question": "What happens to the cross product if you swap its two vectors?",
+   "answerable": true,
+   "expected_answer": "It changes sign.",
+   "videos": [
+    "eu6i7WJeinw"
+   ],
+   "spans": [
+    {
+     "video_id": "eu6i7WJeinw",
+     "start": 91.12,
+     "end": 97.86
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q112",
+   "split": "test",
+   "category": "mathematical",
+   "question": "What is the 2D cross product of (-3, 1) and (2, 1)?",
+   "answerable": true,
+   "expected_answer": "-5.",
+   "videos": [
+    "eu6i7WJeinw"
+   ],
+   "spans": [
+    {
+     "video_id": "eu6i7WJeinw",
+     "start": 230.98,
+     "end": 240.92
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q113",
+   "split": "test",
+   "category": "conceptual",
+   "question": "Do perpendicular vectors have a larger or smaller cross product than nearly parallel ones?",
+   "answerable": true,
+   "expected_answer": "Larger, because the parallelogram has more area.",
+   "videos": [
+    "eu6i7WJeinw"
+   ],
+   "spans": [
+    {
+     "video_id": "eu6i7WJeinw",
+     "start": 259.74,
+     "end": 275.36
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q114",
+   "split": "test",
+   "category": "factual",
+   "question": "Is the true cross product a number or a vector?",
+   "answerable": true,
+   "expected_answer": "A vector, perpendicular to the parallelogram with length equal to its area.",
+   "videos": [
+    "eu6i7WJeinw"
+   ],
+   "spans": [
+    {
+     "video_id": "eu6i7WJeinw",
+     "start": 327.1,
+     "end": 330.26
+    },
+    {
+     "video_id": "eu6i7WJeinw",
+     "start": 330.78,
+     "end": 341.86
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q115",
+   "split": "test",
+   "category": "conceptual",
+   "question": "How do you choose between the two directions perpendicular to a plane for v cross w?",
+   "answerable": true,
+   "expected_answer": "With the right hand rule.",
+   "videos": [
+    "eu6i7WJeinw"
+   ],
+   "spans": [
+    {
+     "video_id": "eu6i7WJeinw",
+     "start": 350.6,
+     "end": 352.52
+    },
+    {
+     "video_id": "eu6i7WJeinw",
+     "start": 353.02,
+     "end": 358.94
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q116",
+   "split": "test",
+   "category": "conceptual",
+   "question": "What does a matrix with three rows and two columns do geometrically?",
+   "answerable": true,
+   "expected_answer": "It maps two dimensions to three.",
+   "videos": [
+    "v8VSDg_WQlA"
+   ],
+   "spans": [
+    {
+     "video_id": "v8VSDg_WQlA",
+     "start": 137.14,
+     "end": 156.92
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q117",
+   "split": "test",
+   "category": "conceptual",
+   "question": "What does a 2x3 matrix do?",
+   "answerable": true,
+   "expected_answer": "It maps 3D space onto the 2D plane.",
+   "videos": [
+    "v8VSDg_WQlA"
+   ],
+   "spans": [
+    {
+     "video_id": "v8VSDg_WQlA",
+     "start": 180.52,
+     "end": 189.38
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q118",
+   "split": "test",
+   "category": "conceptual",
+   "question": "What does linearity look like for a transformation from the plane to the number line?",
+   "answerable": true,
+   "expected_answer": "Evenly spaced dots stay evenly spaced.",
+   "videos": [
+    "v8VSDg_WQlA"
+   ],
+   "spans": [
+    {
+     "video_id": "v8VSDg_WQlA",
+     "start": 205.84,
+     "end": 222.32
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q119",
+   "split": "test",
+   "category": "factual",
+   "question": "How many numbers describe a linear transformation of 3D space?",
+   "answerable": true,
+   "expected_answer": "Nine.",
+   "videos": [
+    "rHLEWRxRGiM"
+   ],
+   "spans": [
+    {
+     "video_id": "rHLEWRxRGiM",
+     "start": 131.26,
+     "end": 136.16
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q120",
+   "split": "test",
+   "category": "mathematical",
+   "question": "Where does k-hat go when space is rotated 90 degrees about the y-axis?",
+   "answerable": true,
+   "expected_answer": "To (1, 0, 0) on the x-axis.",
+   "videos": [
+    "rHLEWRxRGiM"
+   ],
+   "spans": [
+    {
+     "video_id": "rHLEWRxRGiM",
+     "start": 154.88,
+     "end": 158.84
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q121",
+   "split": "test",
+   "category": "factual",
+   "question": "In which fields is multiplying 3x3 matrices useful?",
+   "answerable": true,
+   "expected_answer": "Computer graphics and robotics.",
+   "videos": [
+    "rHLEWRxRGiM"
+   ],
+   "spans": [
+    {
+     "video_id": "rHLEWRxRGiM",
+     "start": 224.06,
+     "end": 241.16
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q122",
+   "split": "test",
+   "category": "comparative",
+   "question": "How does the span of two vectors differ between vectors that line up and vectors that do not?",
+   "answerable": true,
+   "expected_answer": "Lined up: a line. Otherwise: the whole plane.",
+   "videos": [
+    "k7RM-ot2NWY"
+   ],
+   "spans": [
+    {
+     "video_id": "k7RM-ot2NWY",
+     "start": 254.68,
+     "end": 265.78
+    },
+    {
+     "video_id": "k7RM-ot2NWY",
+     "start": 345.24,
+     "end": 351.92
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q123",
+   "split": "test",
+   "category": "comparative",
+   "question": "How do the matrices of a shear and of a quarter-turn rotation differ?",
+   "answerable": true,
+   "expected_answer": "Shear: (1,0),(1,1). Rotation: (0,1),(-1,0).",
+   "videos": [
+    "kYB8IZa5AuE"
+   ],
+   "spans": [
+    {
+     "video_id": "kYB8IZa5AuE",
+     "start": 497.98,
+     "end": 501.96
+    },
+    {
+     "video_id": "kYB8IZa5AuE",
+     "start": 519.6,
+     "end": 525.3
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q124",
+   "split": "test",
+   "category": "comparative",
+   "question": "How does the meaning of the determinant differ between two and three dimensions?",
+   "answerable": true,
+   "expected_answer": "It scales area in 2D and volume in 3D.",
+   "videos": [
+    "Ip3X9LOh2dk"
+   ],
+   "spans": [
+    {
+     "video_id": "Ip3X9LOh2dk",
+     "start": 336.92,
+     "end": 343.24
+    },
+    {
+     "video_id": "Ip3X9LOh2dk",
+     "start": 148.9,
+     "end": 157.12
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q125",
+   "split": "test",
+   "category": "comparative",
+   "question": "Compare solving a linear system when the determinant is zero and when it is not.",
+   "answerable": true,
+   "expected_answer": "Non-zero: exactly one solution through the inverse. Zero: no inverse, and a solution only if v lies in the output.",
+   "videos": [
+    "uQhTuRlWMxw"
+   ],
+   "spans": [
+    {
+     "video_id": "uQhTuRlWMxw",
+     "start": 238.6,
+     "end": 246.16
+    },
+    {
+     "video_id": "uQhTuRlWMxw",
+     "start": 403.5,
+     "end": 412.06
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q126",
+   "split": "test",
+   "category": "comparative",
+   "question": "What is the difference between the 2D cross product and the true 3D one?",
+   "answerable": true,
+   "expected_answer": "The 2D version gives a signed number; the true one gives a vector.",
+   "videos": [
+    "eu6i7WJeinw"
+   ],
+   "spans": [
+    {
+     "video_id": "eu6i7WJeinw",
+     "start": 298.1,
+     "end": 305.06
+    },
+    {
+     "video_id": "eu6i7WJeinw",
+     "start": 305.72,
+     "end": 311.74
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q127",
+   "split": "test",
+   "category": "comparative",
+   "question": "How do 3x2 and 2x3 matrices differ in what they map?",
+   "answerable": true,
+   "expected_answer": "2D to 3D versus 3D to 2D.",
+   "videos": [
+    "v8VSDg_WQlA"
+   ],
+   "spans": [
+    {
+     "video_id": "v8VSDg_WQlA",
+     "start": 137.14,
+     "end": 156.92
+    },
+    {
+     "video_id": "v8VSDg_WQlA",
+     "start": 180.52,
+     "end": 189.38
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q128",
+   "split": "test",
+   "category": "multi_hop",
+   "question": "Why can the 2D cross product be computed as a determinant?",
+   "answerable": true,
+   "expected_answer": "The matrix with v and w as columns turns the unit square into their parallelogram, and the determinant measures that area change.",
+   "videos": [
+    "eu6i7WJeinw",
+    "Ip3X9LOh2dk"
+   ],
+   "spans": [
+    {
+     "video_id": "eu6i7WJeinw",
+     "start": 171.32,
+     "end": 181.38
+    },
+    {
+     "video_id": "eu6i7WJeinw",
+     "start": 202.44,
+     "end": 211.98
+    },
+    {
+     "video_id": "Ip3X9LOh2dk",
+     "start": 148.9,
+     "end": 157.12
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q129",
+   "split": "test",
+   "category": "multi_hop",
+   "question": "If the columns of a matrix are linearly dependent, does the matrix have an inverse?",
+   "answerable": true,
+   "expected_answer": "No: space is squished to a lower dimension, the determinant is zero, and there is no inverse.",
+   "videos": [
+    "uQhTuRlWMxw",
+    "Ip3X9LOh2dk",
+    "kYB8IZa5AuE"
+   ],
+   "spans": [
+    {
+     "video_id": "uQhTuRlWMxw",
+     "start": 403.5,
+     "end": 412.06
+    },
+    {
+     "video_id": "Ip3X9LOh2dk",
+     "start": 403.76,
+     "end": 409.24
+    },
+    {
+     "video_id": "kYB8IZa5AuE",
+     "start": 561.68,
+     "end": 582.42
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q130",
+   "split": "test",
+   "category": "multi_hop",
+   "question": "Which steps give the matrix of our 90 degree rotation in Jennifer's coordinates, and which operation combines them?",
+   "answerable": true,
+   "expected_answer": "Change of basis, then the rotation, then the inverse change of basis, combined by matrix multiplication.",
+   "videos": [
+    "P2LTAUO1TdA",
+    "XkY2DOUCWMU"
+   ],
+   "spans": [
+    {
+     "video_id": "P2LTAUO1TdA",
+     "start": 664.3,
+     "end": 679.02
+    },
+    {
+     "video_id": "XkY2DOUCWMU",
+     "start": 236.6,
+     "end": 244.28
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q131",
+   "split": "test",
+   "category": "multi_hop",
+   "question": "How is composing two 3D rotations related to composing transformations of the plane?",
+   "answerable": true,
+   "expected_answer": "Both multiply matrices, applying the right one first.",
+   "videos": [
+    "rHLEWRxRGiM",
+    "XkY2DOUCWMU"
+   ],
+   "spans": [
+    {
+     "video_id": "rHLEWRxRGiM",
+     "start": 212.02,
+     "end": 223.26
+    },
+    {
+     "video_id": "XkY2DOUCWMU",
+     "start": 250.04,
+     "end": 256.72
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q132",
+   "split": "test",
+   "category": "multi_hop",
+   "question": "Can a 3x2 matrix have full rank, and what does that mean?",
+   "answerable": true,
+   "expected_answer": "Yes: its column space has two dimensions, as many as its columns.",
+   "videos": [
+    "v8VSDg_WQlA",
+    "uQhTuRlWMxw"
+   ],
+   "spans": [
+    {
+     "video_id": "v8VSDg_WQlA",
+     "start": 127.36,
+     "end": 135.48
+    },
+    {
+     "video_id": "uQhTuRlWMxw",
+     "start": 569.94,
+     "end": 576.12
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q133",
+   "split": "test",
+   "category": "multi_hop",
+   "question": "Which two facts explain why the determinant of a product is the product of the determinants?",
+   "answerable": true,
+   "expected_answer": "The product means applying one transformation then the other, and each scales area by its determinant.",
+   "videos": [
+    "Ip3X9LOh2dk",
+    "XkY2DOUCWMU"
+   ],
+   "spans": [
+    {
+     "video_id": "Ip3X9LOh2dk",
+     "start": 560.64,
+     "end": 570.08
+    },
+    {
+     "video_id": "XkY2DOUCWMU",
+     "start": 236.6,
+     "end": 244.28
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q134",
+   "split": "test",
+   "category": "multi_hop",
+   "question": "How are the span of two vectors and the column space of a matrix related?",
+   "answerable": true,
+   "expected_answer": "The column space is the span of the matrix's columns.",
+   "videos": [
+    "k7RM-ot2NWY",
+    "uQhTuRlWMxw"
+   ],
+   "spans": [
+    {
+     "video_id": "k7RM-ot2NWY",
+     "start": 242.84,
+     "end": 250.94
+    },
+    {
+     "video_id": "uQhTuRlWMxw",
+     "start": 556.36,
+     "end": 561.14
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q135",
+   "split": "test",
+   "category": "mathematical",
+   "question": "How do you calculate a dot product from two lists of numbers?",
+   "answerable": true,
+   "expected_answer": "Pair up coordinates, multiply each pair, and add the results.",
+   "videos": [
+    "LyGKycYT2v0"
+   ],
+   "spans": [
+    {
+     "video_id": "LyGKycYT2v0",
+     "start": 51.44,
+     "end": 64.98
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q136",
+   "split": "test",
+   "category": "conceptual",
+   "question": "What is the geometric meaning of the dot product of v and w?",
+   "answerable": true,
+   "expected_answer": "The length of the projection of w onto v's line times the length of v.",
+   "videos": [
+    "LyGKycYT2v0"
+   ],
+   "spans": [
+    {
+     "video_id": "LyGKycYT2v0",
+     "start": 89.34,
+     "end": 97.98
+    },
+    {
+     "video_id": "LyGKycYT2v0",
+     "start": 98.78,
+     "end": 104.46
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q137",
+   "split": "test",
+   "category": "factual",
+   "question": "What is the dot product of two perpendicular vectors?",
+   "answerable": true,
+   "expected_answer": "Zero.",
+   "videos": [
+    "LyGKycYT2v0"
+   ],
+   "spans": [
+    {
+     "video_id": "LyGKycYT2v0",
+     "start": 119.24,
+     "end": 125.56
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q138",
+   "split": "test",
+   "category": "conceptual",
+   "question": "What does a negative dot product tell you?",
+   "answerable": true,
+   "expected_answer": "The vectors point in generally opposite directions.",
+   "videos": [
+    "LyGKycYT2v0"
+   ],
+   "spans": [
+    {
+     "video_id": "LyGKycYT2v0",
+     "start": 125.98,
+     "end": 129.6
+    },
+    {
+     "video_id": "LyGKycYT2v0",
+     "start": 106.42,
+     "end": 112.16
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q139",
+   "split": "test",
+   "category": "conceptual",
+   "question": "Why does it not matter which vector is projected onto which in a dot product?",
+   "answerable": true,
+   "expected_answer": "For equal lengths it is a mirror image, and scaling one vector doubles the result in both views.",
+   "videos": [
+    "LyGKycYT2v0"
+   ],
+   "spans": [
+    {
+     "video_id": "LyGKycYT2v0",
+     "start": 158.44,
+     "end": 162.18
+    },
+    {
+     "video_id": "LyGKycYT2v0",
+     "start": 227.28,
+     "end": 234.86
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q140",
+   "split": "test",
+   "category": "mathematical",
+   "question": "A linear map sends i-hat to 1 and j-hat to -2. On which number does (4, 3) land?",
+   "answerable": true,
+   "expected_answer": "-2.",
+   "videos": [
+    "LyGKycYT2v0"
+   ],
+   "spans": [
+    {
+     "video_id": "LyGKycYT2v0",
+     "start": 361.84,
+     "end": 375.78
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q141",
+   "split": "test",
+   "category": "conceptual",
+   "question": "What are the entries of the 1x2 matrix that projects onto the line through a unit vector u-hat?",
+   "answerable": true,
+   "expected_answer": "The coordinates of u-hat.",
+   "videos": [
+    "LyGKycYT2v0"
+   ],
+   "spans": [
+    {
+     "video_id": "LyGKycYT2v0",
+     "start": 600.92,
+     "end": 607.26
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q142",
+   "split": "test",
+   "category": "factual",
+   "question": "What does duality mean, loosely?",
+   "answerable": true,
+   "expected_answer": "A natural but surprising correspondence between two types of mathematical thing.",
+   "videos": [
+    "LyGKycYT2v0"
+   ],
+   "spans": [
+    {
+     "video_id": "LyGKycYT2v0",
+     "start": 742.67,
+     "end": 750.23
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q143",
+   "split": "test",
+   "category": "factual",
+   "question": "What is the dual of a vector?",
+   "answerable": true,
+   "expected_answer": "The linear transformation that it encodes.",
+   "videos": [
+    "LyGKycYT2v0"
+   ],
+   "spans": [
+    {
+     "video_id": "LyGKycYT2v0",
+     "start": 751.01,
+     "end": 764.65
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q144",
+   "split": "test",
+   "category": "factual",
+   "question": "What is an eigenvector?",
+   "answerable": true,
+   "expected_answer": "A vector that stays on its own span during a transformation.",
+   "videos": [
+    "PFDu9oVAE-g"
+   ],
+   "spans": [
+    {
+     "video_id": "PFDu9oVAE-g",
+     "start": 202.52,
+     "end": 217.38
+    },
+    {
+     "video_id": "PFDu9oVAE-g",
+     "start": 117.4,
+     "end": 127.04
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q145",
+   "split": "test",
+   "category": "factual",
+   "question": "What does an eigenvalue measure?",
+   "answerable": true,
+   "expected_answer": "The factor by which its eigenvector is stretched or squished.",
+   "videos": [
+    "PFDu9oVAE-g"
+   ],
+   "spans": [
+    {
+     "video_id": "PFDu9oVAE-g",
+     "start": 202.52,
+     "end": 217.38
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q146",
+   "split": "test",
+   "category": "conceptual",
+   "question": "What do you learn by finding an eigenvector of a 3D rotation?",
+   "answerable": true,
+   "expected_answer": "The axis of rotation.",
+   "videos": [
+    "PFDu9oVAE-g"
+   ],
+   "spans": [
+    {
+     "video_id": "PFDu9oVAE-g",
+     "start": 251.66,
+     "end": 260.5
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q147",
+   "split": "test",
+   "category": "conceptual",
+   "question": "Why must a rotation's axis have eigenvalue 1?",
+   "answerable": true,
+   "expected_answer": "Rotations never stretch or squish anything.",
+   "videos": [
+    "PFDu9oVAE-g"
+   ],
+   "spans": [
+    {
+     "video_id": "PFDu9oVAE-g",
+     "start": 277.0,
+     "end": 285.86
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q148",
+   "split": "test",
+   "category": "conceptual",
+   "question": "Why do we look for values of lambda that make the determinant of A minus lambda I zero?",
+   "answerable": true,
+   "expected_answer": "A non-zero vector can only be sent to zero if the matrix squishes space to a lower dimension.",
+   "videos": [
+    "PFDu9oVAE-g"
+   ],
+   "spans": [
+    {
+     "video_id": "PFDu9oVAE-g",
+     "start": 434.42,
+     "end": 448.02
+    },
+    {
+     "video_id": "PFDu9oVAE-g",
+     "start": 478.22,
+     "end": 487.24
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q149",
+   "split": "test",
+   "category": "mathematical",
+   "question": "What are the eigenvalues of the matrix with columns (3, 0) and (1, 2)?",
+   "answerable": true,
+   "expected_answer": "2 and 3.",
+   "videos": [
+    "PFDu9oVAE-g"
+   ],
+   "spans": [
+    {
+     "video_id": "PFDu9oVAE-g",
+     "start": 597.8,
+     "end": 608.84
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q150",
+   "split": "test",
+   "category": "conceptual",
+   "question": "Does a quarter-turn rotation of the plane have real eigenvectors?",
+   "answerable": true,
+   "expected_answer": "No; it rotates every vector off its span and the roots are i and -i.",
+   "videos": [
+    "PFDu9oVAE-g"
+   ],
+   "spans": [
+    {
+     "video_id": "PFDu9oVAE-g",
+     "start": 653.66,
+     "end": 658.2
+    },
+    {
+     "video_id": "PFDu9oVAE-g",
+     "start": 682.68,
+     "end": 687.92
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q151",
+   "split": "test",
+   "category": "conceptual",
+   "question": "Can a transformation with only one eigenvalue have more than a line of eigenvectors?",
+   "answerable": true,
+   "expected_answer": "Yes; scaling everything by 2 makes every vector an eigenvector.",
+   "videos": [
+    "PFDu9oVAE-g"
+   ],
+   "spans": [
+    {
+     "video_id": "PFDu9oVAE-g",
+     "start": 741.08,
+     "end": 748.02
+    },
+    {
+     "video_id": "PFDu9oVAE-g",
+     "start": 753.9,
+     "end": 760.7
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q152",
+   "split": "test",
+   "category": "factual",
+   "question": "What is a diagonal matrix?",
+   "answerable": true,
+   "expected_answer": "A matrix with zeros everywhere off the diagonal.",
+   "videos": [
+    "PFDu9oVAE-g"
+   ],
+   "spans": [
+    {
+     "video_id": "PFDu9oVAE-g",
+     "start": 818.88,
+     "end": 825.42
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q153",
+   "split": "test",
+   "category": "conceptual",
+   "question": "Why are diagonal matrices easy to raise to a high power?",
+   "answerable": true,
+   "expected_answer": "Each basis vector is just scaled by that power of its eigenvalue.",
+   "videos": [
+    "PFDu9oVAE-g"
+   ],
+   "spans": [
+    {
+     "video_id": "PFDu9oVAE-g",
+     "start": 849.42,
+     "end": 864.6
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q154",
+   "split": "test",
+   "category": "factual",
+   "question": "What is an eigenbasis?",
+   "answerable": true,
+   "expected_answer": "A set of basis vectors that are also eigenvectors.",
+   "videos": [
+    "PFDu9oVAE-g"
+   ],
+   "spans": [
+    {
+     "video_id": "PFDu9oVAE-g",
+     "start": 955.8,
+     "end": 961.56
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q155",
+   "split": "test",
+   "category": "factual",
+   "question": "In the introduction to neural networks, what is a neuron?",
+   "answerable": true,
+   "expected_answer": "A thing that holds a number between 0 and 1.",
+   "videos": [
+    "aircAruvnKk"
+   ],
+   "spans": [
+    {
+     "video_id": "aircAruvnKk",
+     "start": 172.5,
+     "end": 180.44
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q156",
+   "split": "test",
+   "category": "mathematical",
+   "question": "Why does the first layer of the digit network have 784 neurons?",
+   "answerable": true,
+   "expected_answer": "One for each pixel of the 28x28 image.",
+   "videos": [
+    "aircAruvnKk"
+   ],
+   "spans": [
+    {
+     "video_id": "aircAruvnKk",
+     "start": 183.78,
+     "end": 194.22
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q157",
+   "split": "test",
+   "category": "factual",
+   "question": "What does the number held in an input neuron stand for?",
+   "answerable": true,
+   "expected_answer": "The grayscale value of a pixel, 0 for black to 1 for white.",
+   "videos": [
+    "aircAruvnKk"
+   ],
+   "spans": [
+    {
+     "video_id": "aircAruvnKk",
+     "start": 194.7,
+     "end": 204.38
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q158",
+   "split": "test",
+   "category": "factual",
+   "question": "How many hidden layers does the example network have, and how large are they?",
+   "answerable": true,
+   "expected_answer": "Two layers with 16 neurons each.",
+   "videos": [
+    "aircAruvnKk"
+   ],
+   "spans": [
+    {
+     "video_id": "aircAruvnKk",
+     "start": 254.26,
+     "end": 260.56
+    }
+   ],
+   "also_relevant": [
+    {
+     "video_id": "IHZwWFHWa-w",
+     "start": 69.48,
+     "end": 84.38
+    },
+    {
+     "video_id": "Ilg3gGewQ5U",
+     "start": 31.68,
+     "end": 49.04
+    }
+   ]
+  },
+  {
+   "id": "q159",
+   "split": "test",
+   "category": "conceptual",
+   "question": "How do you read the digit chosen by the network?",
+   "answerable": true,
+   "expected_answer": "It is the brightest neuron in the output layer.",
+   "videos": [
+    "aircAruvnKk"
+   ],
+   "spans": [
+    {
+     "video_id": "aircAruvnKk",
+     "start": 322.56,
+     "end": 329.4
+    }
+   ],
+   "also_relevant": [
+    {
+     "video_id": "IHZwWFHWa-w",
+     "start": 84.88,
+     "end": 93.3
+    }
+   ]
+  },
+  {
+   "id": "q160",
+   "split": "test",
+   "category": "conceptual",
+   "question": "What would we ideally hope that the middle layers of the network detect?",
+   "answerable": true,
+   "expected_answer": "Edges in one layer and patterns such as loops and lines in the next.",
+   "videos": [
+    "aircAruvnKk"
+   ],
+   "spans": [
+    {
+     "video_id": "aircAruvnKk",
+     "start": 367.6,
+     "end": 383.78
+    },
+    {
+     "video_id": "aircAruvnKk",
+     "start": 435.14,
+     "end": 442.72
+    }
+   ],
+   "also_relevant": [
+    {
+     "video_id": "IHZwWFHWa-w",
+     "start": 94.1,
+     "end": 108.8
+    },
+    {
+     "video_id": "IHZwWFHWa-w",
+     "start": 842.56,
+     "end": 857.18
+    }
+   ]
+  },
+  {
+   "id": "q161",
+   "split": "test",
+   "category": "conceptual",
+   "question": "How can weights make a neuron respond to an edge in one region of the image?",
+   "answerable": true,
+   "expected_answer": "Positive weights in that region and negative weights around it.",
+   "videos": [
+    "aircAruvnKk"
+   ],
+   "spans": [
+    {
+     "video_id": "aircAruvnKk",
+     "start": 599.14,
+     "end": 606.6
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q162",
+   "split": "test",
+   "category": "conceptual",
+   "question": "What is the purpose of the sigmoid function?",
+   "answerable": true,
+   "expected_answer": "To squish a weighted sum into the range 0 to 1.",
+   "videos": [
+    "aircAruvnKk"
+   ],
+   "spans": [
+    {
+     "video_id": "aircAruvnKk",
+     "start": 624.12,
+     "end": 632.14
+    },
+    {
+     "video_id": "aircAruvnKk",
+     "start": 632.46,
+     "end": 637.42
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q163",
+   "split": "test",
+   "category": "conceptual",
+   "question": "What does a neuron's bias control?",
+   "answerable": true,
+   "expected_answer": "How high the weighted sum must be before the neuron becomes active.",
+   "videos": [
+    "aircAruvnKk"
+   ],
+   "spans": [
+    {
+     "video_id": "aircAruvnKk",
+     "start": 683.46,
+     "end": 695.18
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q164",
+   "split": "test",
+   "category": "factual",
+   "question": "Roughly how many adjustable parameters does the digit network have?",
+   "answerable": true,
+   "expected_answer": "About 13,000 weights and biases.",
+   "videos": [
+    "aircAruvnKk"
+   ],
+   "spans": [
+    {
+     "video_id": "aircAruvnKk",
+     "start": 738.34,
+     "end": 743.8
+    }
+   ],
+   "also_relevant": [
+    {
+     "video_id": "IHZwWFHWa-w",
+     "start": 69.48,
+     "end": 84.38
+    }
+   ]
+  },
+  {
+   "id": "q165",
+   "split": "test",
+   "category": "factual",
+   "question": "What does ReLU stand for, and what does it compute?",
+   "answerable": true,
+   "expected_answer": "Rectified linear unit: the maximum of zero and a.",
+   "videos": [
+    "aircAruvnKk"
+   ],
+   "spans": [
+    {
+     "video_id": "aircAruvnKk",
+     "start": 1059.4,
+     "end": 1062.34
+    },
+    {
+     "video_id": "aircAruvnKk",
+     "start": 1062.68,
+     "end": 1081.36
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q166",
+   "split": "test",
+   "category": "conceptual",
+   "question": "How are the weights between two layers written compactly?",
+   "answerable": true,
+   "expected_answer": "As a matrix whose rows belong to the neurons of the next layer.",
+   "videos": [
+    "aircAruvnKk"
+   ],
+   "spans": [
+    {
+     "video_id": "aircAruvnKk",
+     "start": 821.38,
+     "end": 838.0
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q167",
+   "split": "test",
+   "category": "mathematical",
+   "question": "How is the cost of one training example computed?",
+   "answerable": true,
+   "expected_answer": "Add up the squared differences between the output activations and the desired values.",
+   "videos": [
+    "IHZwWFHWa-w"
+   ],
+   "spans": [
+    {
+     "video_id": "IHZwWFHWa-w",
+     "start": 231.72,
+     "end": 245.02
+    }
+   ],
+   "also_relevant": [
+    {
+     "video_id": "Ilg3gGewQ5U",
+     "start": 62.04,
+     "end": 74.6
+    }
+   ]
+  },
+  {
+   "id": "q168",
+   "split": "test",
+   "category": "conceptual",
+   "question": "How do we check that a trained network generalizes?",
+   "answerable": true,
+   "expected_answer": "Show it labelled images it has never seen and measure its accuracy.",
+   "videos": [
+    "IHZwWFHWa-w"
+   ],
+   "spans": [
+    {
+     "video_id": "IHZwWFHWa-w",
+     "start": 137.64,
+     "end": 146.7
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q169",
+   "split": "test",
+   "category": "factual",
+   "question": "Which database supplies the labelled handwritten digits?",
+   "answerable": true,
+   "expected_answer": "MNIST.",
+   "videos": [
+    "IHZwWFHWa-w"
+   ],
+   "spans": [
+    {
+     "video_id": "IHZwWFHWa-w",
+     "start": 151.12,
+     "end": 164.2
+    }
+   ],
+   "also_relevant": [
+    {
+     "video_id": "Ilg3gGewQ5U",
+     "start": 726.42,
+     "end": 734.74
+    }
+   ]
+  },
+  {
+   "id": "q170",
+   "split": "test",
+   "category": "conceptual",
+   "question": "If the slope is positive where you stand, which way should you step to lower the function?",
+   "answerable": true,
+   "expected_answer": "To the left.",
+   "videos": [
+    "IHZwWFHWa-w"
+   ],
+   "spans": [
+    {
+     "video_id": "IHZwWFHWa-w",
+     "start": 360.08,
+     "end": 369.9
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q171",
+   "split": "test",
+   "category": "conceptual",
+   "question": "Why should step sizes be proportional to the slope?",
+   "answerable": true,
+   "expected_answer": "Steps shrink near the minimum, which helps avoid overshooting.",
+   "videos": [
+    "IHZwWFHWa-w"
+   ],
+   "spans": [
+    {
+     "video_id": "IHZwWFHWa-w",
+     "start": 403.18,
+     "end": 414.6
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q172",
+   "split": "test",
+   "category": "conceptual",
+   "question": "Does this method always find the lowest possible cost?",
+   "answerable": true,
+   "expected_answer": "No; it may land in any local minimum, depending on the start.",
+   "videos": [
+    "IHZwWFHWa-w"
+   ],
+   "spans": [
+    {
+     "video_id": "IHZwWFHWa-w",
+     "start": 384.62,
+     "end": 399.4
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q173",
+   "split": "test",
+   "category": "factual",
+   "question": "In which direction does the gradient point?",
+   "answerable": true,
+   "expected_answer": "The direction of steepest increase.",
+   "videos": [
+    "IHZwWFHWa-w"
+   ],
+   "spans": [
+    {
+     "video_id": "IHZwWFHWa-w",
+     "start": 446.66,
+     "end": 458.78
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q174",
+   "split": "test",
+   "category": "conceptual",
+   "question": "Why do artificial neurons have continuous activations rather than on/off ones?",
+   "answerable": true,
+   "expected_answer": "So the cost function is smooth and small downhill steps are possible.",
+   "videos": [
+    "IHZwWFHWa-w"
+   ],
+   "spans": [
+    {
+     "video_id": "IHZwWFHWa-w",
+     "start": 609.26,
+     "end": 619.14
+    },
+    {
+     "video_id": "IHZwWFHWa-w",
+     "start": 599.3,
+     "end": 608.1
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q175",
+   "split": "test",
+   "category": "conceptual",
+   "question": "What two things does each component of the negative gradient tell you?",
+   "answerable": true,
+   "expected_answer": "Its sign says up or down; its relative size says how much that change matters.",
+   "videos": [
+    "IHZwWFHWa-w"
+   ],
+   "spans": [
+    {
+     "video_id": "IHZwWFHWa-w",
+     "start": 645.08,
+     "end": 648.44
+    },
+    {
+     "video_id": "IHZwWFHWa-w",
+     "start": 655.8,
+     "end": 662.72
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q176",
+   "split": "test",
+   "category": "factual",
+   "question": "What accuracy does the plain network reach on new images?",
+   "answerable": true,
+   "expected_answer": "About 96%.",
+   "videos": [
+    "IHZwWFHWa-w"
+   ],
+   "spans": [
+    {
+     "video_id": "IHZwWFHWa-w",
+     "start": 794.1,
+     "end": 805.96
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q177",
+   "split": "test",
+   "category": "conceptual",
+   "question": "Did the trained network really learn to detect little edges in its second layer?",
+   "answerable": true,
+   "expected_answer": "No; the weights look almost random.",
+   "videos": [
+    "IHZwWFHWa-w"
+   ],
+   "spans": [
+    {
+     "video_id": "IHZwWFHWa-w",
+     "start": 877.78,
+     "end": 893.68
+    },
+    {
+     "video_id": "IHZwWFHWa-w",
+     "start": 893.76,
+     "end": 908.96
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q178",
+   "split": "test",
+   "category": "conceptual",
+   "question": "How does the trained network react to an image of random noise?",
+   "answerable": true,
+   "expected_answer": "It confidently gives a nonsense answer.",
+   "videos": [
+    "IHZwWFHWa-w"
+   ],
+   "spans": [
+    {
+     "video_id": "IHZwWFHWa-w",
+     "start": 914.32,
+     "end": 934.16
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q179",
+   "split": "test",
+   "category": "factual",
+   "question": "What does backpropagation compute?",
+   "answerable": true,
+   "expected_answer": "The gradient of the cost function.",
+   "videos": [
+    "Ilg3gGewQ5U"
+   ],
+   "spans": [
+    {
+     "video_id": "Ilg3gGewQ5U",
+     "start": 103.26,
+     "end": 108.58
+    }
+   ],
+   "also_relevant": [
+    {
+     "video_id": "IHZwWFHWa-w",
+     "start": 563.82,
+     "end": 573.98
+    }
+   ]
+  },
+  {
+   "id": "q180",
+   "split": "test",
+   "category": "mathematical",
+   "question": "If two gradient components are 3.2 and 0.1, how do the two weights compare?",
+   "answerable": true,
+   "expected_answer": "The cost is 32 times more sensitive to the first weight.",
+   "videos": [
+    "Ilg3gGewQ5U"
+   ],
+   "spans": [
+    {
+     "video_id": "Ilg3gGewQ5U",
+     "start": 146.82,
+     "end": 163.06
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q181",
+   "split": "test",
+   "category": "conceptual",
+   "question": "What are the three ways to raise the activation of an output neuron?",
+   "answerable": true,
+   "expected_answer": "Increase the bias, increase the weights, change the previous layer's activations.",
+   "videos": [
+    "Ilg3gGewQ5U"
+   ],
+   "spans": [
+    {
+     "video_id": "Ilg3gGewQ5U",
+     "start": 307.44,
+     "end": 314.04
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q182",
+   "split": "test",
+   "category": "conceptual",
+   "question": "Which weights have the strongest influence on an output neuron?",
+   "answerable": true,
+   "expected_answer": "Those connected to the brightest neurons of the previous layer.",
+   "videos": [
+    "Ilg3gGewQ5U"
+   ],
+   "spans": [
+    {
+     "video_id": "Ilg3gGewQ5U",
+     "start": 321.44,
+     "end": 329.1
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q183",
+   "split": "test",
+   "category": "factual",
+   "question": "Which neuroscience theory resembles the way weights are strengthened?",
+   "answerable": true,
+   "expected_answer": "Hebbian theory: neurons that fire together wire together.",
+   "videos": [
+    "Ilg3gGewQ5U"
+   ],
+   "spans": [
+    {
+     "video_id": "Ilg3gGewQ5U",
+     "start": 355.02,
+     "end": 366.46
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q184",
+   "split": "test",
+   "category": "conceptual",
+   "question": "Where does the idea of propagating backwards come from?",
+   "answerable": true,
+   "expected_answer": "The desired changes for one layer are summed and applied recursively to the layer before.",
+   "videos": [
+    "Ilg3gGewQ5U"
+   ],
+   "spans": [
+    {
+     "video_id": "Ilg3gGewQ5U",
+     "start": 481.6,
+     "end": 485.48
+    },
+    {
+     "video_id": "Ilg3gGewQ5U",
+     "start": 494.22,
+     "end": 505.1
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q185",
+   "split": "test",
+   "category": "conceptual",
+   "question": "What would go wrong if the network only listened to one training image of a 2?",
+   "answerable": true,
+   "expected_answer": "It would learn to classify everything as a 2.",
+   "videos": [
+    "Ilg3gGewQ5U"
+   ],
+   "spans": [
+    {
+     "video_id": "Ilg3gGewQ5U",
+     "start": 517.48,
+     "end": 523.22
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q186",
+   "split": "test",
+   "category": "factual",
+   "question": "What is stochastic gradient descent?",
+   "answerable": true,
+   "expected_answer": "Computing each step from a random mini-batch instead of all the data.",
+   "videos": [
+    "Ilg3gGewQ5U"
+   ],
+   "spans": [
+    {
+     "video_id": "Ilg3gGewQ5U",
+     "start": 631.54,
+     "end": 634.66
+    },
+    {
+     "video_id": "Ilg3gGewQ5U",
+     "start": 585.48,
+     "end": 592.42
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q187",
+   "split": "test",
+   "category": "comparative",
+   "question": "How do a shear and a uniform scaling by 2 differ in their eigenvectors?",
+   "answerable": true,
+   "expected_answer": "The shear only has the x-axis; for the scaling every vector is one.",
+   "videos": [
+    "PFDu9oVAE-g"
+   ],
+   "spans": [
+    {
+     "video_id": "PFDu9oVAE-g",
+     "start": 708.74,
+     "end": 714.54
+    },
+    {
+     "video_id": "PFDu9oVAE-g",
+     "start": 753.9,
+     "end": 760.7
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q188",
+   "split": "test",
+   "category": "comparative",
+   "question": "How does ReLU compare with the sigmoid function?",
+   "answerable": true,
+   "expected_answer": "ReLU is much easier to train; few modern networks use sigmoid.",
+   "videos": [
+    "aircAruvnKk"
+   ],
+   "spans": [
+    {
+     "video_id": "aircAruvnKk",
+     "start": 1055.76,
+     "end": 1058.98
+    },
+    {
+     "video_id": "aircAruvnKk",
+     "start": 1050.56,
+     "end": 1054.04
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q189",
+   "split": "test",
+   "category": "comparative",
+   "question": "How does a mini-batch step compare with a true gradient descent step?",
+   "answerable": true,
+   "expected_answer": "It is less exact but much faster.",
+   "videos": [
+    "Ilg3gGewQ5U"
+   ],
+   "spans": [
+    {
+     "video_id": "Ilg3gGewQ5U",
+     "start": 596.96,
+     "end": 612.12
+    },
+    {
+     "video_id": "Ilg3gGewQ5U",
+     "start": 612.82,
+     "end": 630.16
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q190",
+   "split": "test",
+   "category": "multi_hop",
+   "question": "Why is the matrix guaranteed to be diagonal after changing to a basis of eigenvectors?",
+   "answerable": true,
+   "expected_answer": "In that system the basis vectors are only scaled, and A^-1 M A gives the same transformation in that basis.",
+   "videos": [
+    "PFDu9oVAE-g",
+    "P2LTAUO1TdA"
+   ],
+   "spans": [
+    {
+     "video_id": "PFDu9oVAE-g",
+     "start": 937.44,
+     "end": 946.68
+    },
+    {
+     "video_id": "P2LTAUO1TdA",
+     "start": 727.14,
+     "end": 735.64
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q191",
+   "split": "test",
+   "category": "multi_hop",
+   "question": "How is a dot product related to matrices that map the plane to the number line?",
+   "answerable": true,
+   "expected_answer": "Multiplying by a 1x2 matrix is the same as a dot product with that matrix turned on its side.",
+   "videos": [
+    "LyGKycYT2v0",
+    "v8VSDg_WQlA"
+   ],
+   "spans": [
+    {
+     "video_id": "LyGKycYT2v0",
+     "start": 697.33,
+     "end": 707.91
+    },
+    {
+     "video_id": "v8VSDg_WQlA",
+     "start": 223.38,
+     "end": 230.18
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q192",
+   "split": "test",
+   "category": "multi_hop",
+   "question": "How do backpropagation and gradient descent work together to train a network?",
+   "answerable": true,
+   "expected_answer": "Backpropagation computes the gradient; gradient descent repeatedly nudges the weights along its negative.",
+   "videos": [
+    "Ilg3gGewQ5U",
+    "IHZwWFHWa-w"
+   ],
+   "spans": [
+    {
+     "video_id": "Ilg3gGewQ5U",
+     "start": 103.26,
+     "end": 108.58
+    },
+    {
+     "video_id": "IHZwWFHWa-w",
+     "start": 620.22,
+     "end": 626.76
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q193",
+   "split": "test",
+   "category": "multi_hop",
+   "question": "Why does calling a network \"learning\" come down to calculus, and which algorithm supplies the needed gradient?",
+   "answerable": true,
+   "expected_answer": "Learning means minimizing a cost function; backpropagation computes the gradient.",
+   "videos": [
+    "IHZwWFHWa-w"
+   ],
+   "spans": [
+    {
+     "video_id": "IHZwWFHWa-w",
+     "start": 587.78,
+     "end": 598.36
+    },
+    {
+     "video_id": "IHZwWFHWa-w",
+     "start": 563.82,
+     "end": 573.98
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q194",
+   "split": "test",
+   "category": "multi_hop",
+   "question": "What do the weights and biases do, and how are good values for them found?",
+   "answerable": true,
+   "expected_answer": "They set which patterns activate a neuron; training adjusts them to minimize a cost.",
+   "videos": [
+    "aircAruvnKk",
+    "IHZwWFHWa-w"
+   ],
+   "spans": [
+    {
+     "video_id": "aircAruvnKk",
+     "start": 683.46,
+     "end": 695.18
+    },
+    {
+     "video_id": "IHZwWFHWa-w",
+     "start": 587.78,
+     "end": 598.36
+    }
+   ],
+   "also_relevant": []
+  },
+  {
+   "id": "q195",
+   "split": "test",
+   "category": "unanswerable",
+   "question": "What is the Gram-Schmidt process?",
+   "answerable": false,
+   "expected_answer": null,
+   "videos": [
+    "k7RM-ot2NWY"
+   ],
+   "spans": [],
+   "also_relevant": []
+  },
+  {
+   "id": "q196",
+   "split": "test",
+   "category": "unanswerable",
+   "question": "Which matrix reflects the plane across the line y = x?",
+   "answerable": false,
+   "expected_answer": null,
+   "videos": [
+    "kYB8IZa5AuE"
+   ],
+   "spans": [],
+   "also_relevant": []
+  },
+  {
+   "id": "q197",
+   "split": "test",
+   "category": "unanswerable",
+   "question": "What is the running time of Strassen's algorithm?",
+   "answerable": false,
+   "expected_answer": null,
+   "videos": [
+    "XkY2DOUCWMU"
+   ],
+   "spans": [],
+   "also_relevant": []
+  },
+  {
+   "id": "q198",
+   "split": "test",
+   "category": "unanswerable",
+   "question": "How does cofactor expansion along a row work for a 4x4 matrix?",
+   "answerable": false,
+   "expected_answer": null,
+   "videos": [
+    "Ip3X9LOh2dk"
+   ],
+   "spans": [],
+   "also_relevant": []
+  },
+  {
+   "id": "q199",
+   "split": "test",
+   "category": "unanswerable",
+   "question": "What are the steps of Gaussian elimination?",
+   "answerable": false,
+   "expected_answer": null,
+   "videos": [
+    "uQhTuRlWMxw"
+   ],
+   "spans": [],
+   "also_relevant": []
+  },
+  {
+   "id": "q200",
+   "split": "test",
+   "category": "unanswerable",
+   "question": "What is an orthogonal matrix?",
+   "answerable": false,
+   "expected_answer": null,
+   "videos": [
+    "P2LTAUO1TdA"
+   ],
+   "spans": [],
+   "also_relevant": []
+  },
+  {
+   "id": "q201",
+   "split": "test",
+   "category": "unanswerable",
+   "question": "What is the cross product formula for torque in physics?",
+   "answerable": false,
+   "expected_answer": null,
+   "videos": [
+    "eu6i7WJeinw"
+   ],
+   "spans": [],
+   "also_relevant": []
+  },
+  {
+   "id": "q202",
+   "split": "test",
+   "category": "unanswerable",
+   "question": "What is the Moore-Penrose pseudoinverse?",
+   "answerable": false,
+   "expected_answer": null,
+   "videos": [
+    "v8VSDg_WQlA"
+   ],
+   "spans": [],
+   "also_relevant": []
+  },
+  {
+   "id": "q203",
+   "split": "test",
+   "category": "unanswerable",
+   "question": "How do quaternions avoid gimbal lock?",
+   "answerable": false,
+   "expected_answer": null,
+   "videos": [
+    "rHLEWRxRGiM"
+   ],
+   "spans": [],
+   "also_relevant": []
+  },
+  {
+   "id": "q204",
+   "split": "test",
+   "category": "unanswerable",
+   "question": "How is cosine similarity used to compare documents?",
+   "answerable": false,
+   "expected_answer": null,
+   "videos": [
+    "LyGKycYT2v0"
+   ],
+   "spans": [],
+   "also_relevant": []
+  },
+  {
+   "id": "q205",
+   "split": "test",
+   "category": "unanswerable",
+   "question": "How does Google's PageRank use eigenvectors?",
+   "answerable": false,
+   "expected_answer": null,
+   "videos": [
+    "PFDu9oVAE-g"
+   ],
+   "spans": [],
+   "also_relevant": []
+  },
+  {
+   "id": "q206",
+   "split": "test",
+   "category": "unanswerable",
+   "question": "What does the spectral theorem say about symmetric matrices?",
+   "answerable": false,
+   "expected_answer": null,
+   "videos": [
+    "PFDu9oVAE-g"
+   ],
+   "spans": [],
+   "also_relevant": []
+  },
+  {
+   "id": "q207",
+   "split": "test",
+   "category": "unanswerable",
+   "question": "What learning rate was used to train the digit network?",
+   "answerable": false,
+   "expected_answer": null,
+   "videos": [
+    "aircAruvnKk"
+   ],
+   "spans": [],
+   "also_relevant": []
+  },
+  {
+   "id": "q208",
+   "split": "test",
+   "category": "unanswerable",
+   "question": "How does a convolutional layer share its weights?",
+   "answerable": false,
+   "expected_answer": null,
+   "videos": [
+    "aircAruvnKk"
+   ],
+   "spans": [],
+   "also_relevant": []
+  },
+  {
+   "id": "q209",
+   "split": "test",
+   "category": "unanswerable",
+   "question": "How does the Adam optimizer adapt its step sizes?",
+   "answerable": false,
+   "expected_answer": null,
+   "videos": [
+    "IHZwWFHWa-w"
+   ],
+   "spans": [],
+   "also_relevant": []
+  },
+  {
+   "id": "q210",
+   "split": "test",
+   "category": "unanswerable",
+   "question": "How many epochs did the network need to reach its accuracy?",
+   "answerable": false,
+   "expected_answer": null,
+   "videos": [
+    "IHZwWFHWa-w"
+   ],
+   "spans": [],
+   "also_relevant": []
+  },
+  {
+   "id": "q211",
+   "split": "test",
+   "category": "unanswerable",
+   "question": "What is dropout and why does it reduce overfitting?",
+   "answerable": false,
+   "expected_answer": null,
+   "videos": [
+    "Ilg3gGewQ5U"
+   ],
+   "spans": [],
+   "also_relevant": []
+  },
+  {
+   "id": "q212",
+   "split": "test",
+   "category": "unanswerable",
+   "question": "How do I bake sourdough bread at home?",
+   "answerable": false,
+   "expected_answer": null,
+   "videos": [
+    "XkY2DOUCWMU"
+   ],
+   "spans": [],
+   "also_relevant": []
+  }
+ ]
+}

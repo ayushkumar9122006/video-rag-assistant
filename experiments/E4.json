@@ -1,0 +1,413 @@
+{
+ "id": "E4",
+ "title": "Retrieval strategy",
+ "question": "Do keyword search, fusion, and reranking improve on vector search?",
+ "created_at": "2026-12-26T01:32:52+00:00",
+ "git_commit": "de37900e8facfd09a5dd9366ac2710b168c739e5",
+ "dataset": {
+  "name": "yti-math-lectures",
+  "version": "1.0",
+  "content_hash": "5e5136be13a13137",
+  "split": "test",
+  "questions": 139,
+  "videos": 14,
+  "review_status": "Drafted, not human-reviewed"
+ },
+ "models": {
+  "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "embedding (all-MiniLM-L6-v2)": "sentence-transformers/all-MiniLM-L6-v2@1110a243"
+ },
+ "environment": {
+  "python": "3.13.18",
+  "torch": "2.16.0+cpu",
+  "sentence_transformers": "6.3.0",
+  "faiss": "1.16.1",
+  "cpu_cores": "4",
+  "machine": "x86_64"
+ },
+ "seed": 0,
+ "primary_metric": "span_recall@6",
+ "variants": [
+  {
+   "name": "vector",
+   "config": {
+    "chunking": {
+     "strategy": "fixed",
+     "size": 400,
+     "overlap": 80,
+     "breakpoint_percentile": 85,
+     "min_size": 100
+    },
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "truncate": false,
+    "retrieval": {
+     "strategy": "vector",
+     "top_k": 6,
+     "candidate_k": 30,
+     "rerank_k": 20,
+     "rrf_k0": 60,
+     "context_tokens": 2400,
+     "min_per_video": 0,
+     "min_cosine": 0.3,
+     "min_rerank_score": -9.0
+    },
+    "scope": "all lectures of the split",
+    "chunks": 110
+   },
+   "questions": 139,
+   "metrics": {
+    "span_recall@6": {
+     "mean": 0.8788968824940049,
+     "low": 0.839549952443664,
+     "high": 0.9160310055602676
+    },
+    "precision@6": {
+     "mean": 0.2134292565947242,
+     "low": 0.19614345738295316,
+     "high": 0.22973466166896817
+    },
+    "recall@6": {
+     "mean": 0.8471223021582733,
+     "low": 0.8116178963760778,
+     "high": 0.885969097361725
+    },
+    "mrr": {
+     "mean": 0.6954436450839329,
+     "low": 0.6475343309859155,
+     "high": 0.7404113812544044
+    },
+    "ndcg@6": {
+     "mean": 0.6928337008290795,
+     "low": 0.6558324515627679,
+     "high": 0.7317479948498437
+    },
+    "hit@6": {
+     "mean": 0.935251798561151,
+     "low": 0.8987320390010264,
+     "high": 0.9703703703703703
+    },
+    "context_tokens": {
+     "mean": 2301.661870503597,
+     "low": 2258.329185461485,
+     "high": 2332.7070101159356
+    },
+    "latency_ms": {
+     "mean": 14.516402877697843,
+     "low": 13.828173813310496,
+     "high": 15.202755799442079
+    },
+    "latency_p95_ms": {
+     "mean": 24.833999999999996
+    }
+   }
+  },
+  {
+   "name": "bm25",
+   "config": {
+    "chunking": {
+     "strategy": "fixed",
+     "size": 400,
+     "overlap": 80,
+     "breakpoint_percentile": 85,
+     "min_size": 100
+    },
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "truncate": false,
+    "retrieval": {
+     "strategy": "bm25",
+     "top_k": 6,
+     "candidate_k": 30,
+     "rerank_k": 20,
+     "rrf_k0": 60,
+     "context_tokens": 2400,
+     "min_per_video": 0,
+     "min_cosine": 0.3,
+     "min_rerank_score": -9.0
+    },
+    "scope": "all lectures of the split",
+    "chunks": 110
+   },
+   "questions": 139,
+   "metrics": {
+    "span_recall@6": {
+     "mean": 0.9196642685851318,
+     "low": 0.8787878787878788,
+     "high": 0.9572427026618268
+    },
+    "precision@6": {
+     "mean": 0.22541966426858515,
+     "low": 0.2092186681898234,
+     "high": 0.2412617554858934
+    },
+    "recall@6": {
+     "mean": 0.8836930455635491,
+     "low": 0.8295665858165856,
+     "high": 0.9388898401826483
+    },
+    "mrr": {
+     "mean": 0.7970023980815347,
+     "low": 0.7213029151345517,
+     "high": 0.8643593554154685
+    },
+    "ndcg@6": {
+     "mean": 0.7886989214318193,
+     "low": 0.721685659686196,
+     "high": 0.8495350421652667
+    },
+    "hit@6": {
+     "mean": 0.9568345323741008,
+     "low": 0.9189134256207427,
+     "high": 0.9867571453468108
+    },
+    "context_tokens": {
+     "mean": 2322.8057553956833,
+     "low": 2294.80818627451,
+     "high": 2346.3716390506042
+    },
+    "latency_ms": {
+     "mean": 0.3251798561151079,
+     "low": 0.20282947295821602,
+     "high": 0.5699585791117278
+    },
+    "latency_p95_ms": {
+     "mean": 0.3119999999999999
+    }
+   }
+  },
+  {
+   "name": "hybrid",
+   "config": {
+    "chunking": {
+     "strategy": "fixed",
+     "size": 400,
+     "overlap": 80,
+     "breakpoint_percentile": 85,
+     "min_size": 100
+    },
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "truncate": false,
+    "retrieval": {
+     "strategy": "hybrid",
+     "top_k": 6,
+     "candidate_k": 30,
+     "rerank_k": 20,
+     "rrf_k0": 60,
+     "context_tokens": 2400,
+     "min_per_video": 0,
+     "min_cosine": 0.3,
+     "min_rerank_score": -9.0
+    },
+    "scope": "all lectures of the split",
+    "chunks": 110
+   },
+   "questions": 139,
+   "metrics": {
+    "span_recall@6": {
+     "mean": 0.9592326139088727,
+     "low": 0.9415397673793197,
+     "high": 0.9775426127897967
+    },
+    "precision@6": {
+     "mean": 0.23261390887290165,
+     "low": 0.2181189130544482,
+     "high": 0.24820143884892087
+    },
+    "recall@6": {
+     "mean": 0.9166666666666667,
+     "low": 0.8722222222222223,
+     "high": 0.9606028948643411
+    },
+    "mrr": {
+     "mean": 0.804556354916067,
+     "low": 0.7451675326720201,
+     "high": 0.8579076808608058
+    },
+    "ndcg@6": {
+     "mean": 0.7964955247515849,
+     "low": 0.7397219039128483,
+     "high": 0.8497939367195051
+    },
+    "hit@6": {
+     "mean": 0.9856115107913669,
+     "low": 0.9657475200755786,
+     "high": 1.0
+    },
+    "context_tokens": {
+     "mean": 2323.1582733812947,
+     "low": 2290.6481249999997,
+     "high": 2347.9147713513075
+    },
+    "latency_ms": {
+     "mean": 16.148201438848922,
+     "low": 14.779025364963504,
+     "high": 17.59902165678524
+    },
+    "latency_p95_ms": {
+     "mean": 25.505999999999993
+    }
+   }
+  },
+  {
+   "name": "hybrid_reranked",
+   "config": {
+    "chunking": {
+     "strategy": "fixed",
+     "size": 400,
+     "overlap": 80,
+     "breakpoint_percentile": 85,
+     "min_size": 100
+    },
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "truncate": false,
+    "retrieval": {
+     "strategy": "hybrid_reranked",
+     "top_k": 6,
+     "candidate_k": 30,
+     "rerank_k": 20,
+     "rrf_k0": 60,
+     "context_tokens": 2400,
+     "min_per_video": 0,
+     "min_cosine": 0.3,
+     "min_rerank_score": -9.0
+    },
+    "scope": "all lectures of the split",
+    "chunks": 110
+   },
+   "questions": 139,
+   "metrics": {
+    "span_recall@6": {
+     "mean": 0.9316546762589928,
+     "low": 0.8983970380926114,
+     "high": 0.9638269408770103
+    },
+    "precision@6": {
+     "mean": 0.23261390887290165,
+     "low": 0.21153735632183907,
+     "high": 0.25675675675675674
+    },
+    "recall@6": {
+     "mean": 0.8968824940047962,
+     "low": 0.8654309116809116,
+     "high": 0.9319341072943175
+    },
+    "mrr": {
+     "mean": 0.7571942446043166,
+     "low": 0.7071478487150978,
+     "high": 0.8135347752332486
+    },
+    "ndcg@6": {
+     "mean": 0.7583994427406713,
+     "low": 0.7123588807434647,
+     "high": 0.81144418880927
+    },
+    "hit@6": {
+     "mean": 0.9640287769784173,
+     "low": 0.9379831595829992,
+     "high": 0.9867571453468108
+    },
+    "context_tokens": {
+     "mean": 2313.3525179856115,
+     "low": 2271.088766019016,
+     "high": 2342.9657760403206
+    },
+    "latency_ms": {
+     "mean": 678.9347482014388,
+     "low": 647.9270854393939,
+     "high": 713.6993132462686
+    },
+    "latency_p95_ms": {
+     "mean": 946.6089999999999
+    }
+   }
+  }
+ ],
+ "comparisons": [
+  {
+   "variant": "bm25",
+   "baseline": "vector",
+   "metric": "span_recall@6",
+   "difference": 0.0407673860911271,
+   "low": -0.005380824372759857,
+   "high": 0.0911111111111111,
+   "conclusive": false
+  },
+  {
+   "variant": "bm25",
+   "baseline": "vector",
+   "metric": "mrr",
+   "difference": 0.10155875299760193,
+   "low": 0.025691052342423335,
+   "high": 0.1798891369047619,
+   "conclusive": true
+  },
+  {
+   "variant": "bm25",
+   "baseline": "vector",
+   "metric": "context_tokens",
+   "difference": 21.14388489208633,
+   "low": -2.3080460526315787,
+   "high": 50.73999999999997,
+   "conclusive": false
+  },
+  {
+   "variant": "hybrid",
+   "baseline": "vector",
+   "metric": "span_recall@6",
+   "difference": 0.08033573141486812,
+   "low": 0.043789038384718745,
+   "high": 0.11982664070194289,
+   "conclusive": true
+  },
+  {
+   "variant": "hybrid",
+   "baseline": "vector",
+   "metric": "mrr",
+   "difference": 0.1091127098321343,
+   "low": 0.06234285742137997,
+   "high": 0.15625067640692641,
+   "conclusive": true
+  },
+  {
+   "variant": "hybrid",
+   "baseline": "vector",
+   "metric": "context_tokens",
+   "difference": 21.496402877697843,
+   "low": 0.9270231553238457,
+   "high": 44.222953935599165,
+   "conclusive": true
+  },
+  {
+   "variant": "hybrid_reranked",
+   "baseline": "vector",
+   "metric": "span_recall@6",
+   "difference": 0.05275779376498801,
+   "low": 0.0032087745218747445,
+   "high": 0.10306043256997452,
+   "conclusive": true
+  },
+  {
+   "variant": "hybrid_reranked",
+   "baseline": "vector",
+   "metric": "mrr",
+   "difference": 0.061750599520383684,
+   "low": -0.0003312369438641706,
+   "high": 0.128554076703145,
+   "conclusive": false
+  },
+  {
+   "variant": "hybrid_reranked",
+   "baseline": "vector",
+   "metric": "context_tokens",
+   "difference": 11.690647482014388,
+   "low": -4.662455967310131,
+   "high": 28.26495846430175,
+   "conclusive": false
+  }
+ ],
+ "notes": [
+  "bm25 vs vector, span recall at 6: +0.041 (95% interval -0.005 to +0.091, inconclusive).",
+  "hybrid vs vector, span recall at 6: +0.080 (95% interval +0.044 to +0.120).",
+  "hybrid_reranked vs vector, span recall at 6: +0.053 (95% interval +0.003 to +0.103).",
+  "Times were measured on a CPU, one question at a time."
+ ]
+}
