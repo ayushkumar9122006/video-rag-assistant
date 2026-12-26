@@ -46,7 +46,13 @@ def send(client, session_id, content="How does gradient descent lower cost?", **
     )
 
 
+def use_strategy(client, strategy):
+    retrieval = client.get("/api/v1/settings").json()["retrieval"] | {"strategy": strategy}
+    assert client.patch("/api/v1/settings", json={"retrieval": retrieval}).status_code == 200
+
+
 def test_ask_and_reload(client, session_id, video_id, llm):
+    use_strategy(client, "hybrid_reranked")
     llm(cite("slope", "following the slope downhill"))
     response = send(client, session_id)
     assert response.status_code == 201
@@ -80,9 +86,17 @@ def test_follow_up_uses_history(client, session_id, llm):
     assert "How does gradient descent" in fake.prompts[0][1]["content"]
 
 
+def test_unrelated_question_is_declined_without_asking_the_model(client, session_id, llm):
+    fake = llm()
+    answer = send(client, session_id, "Who won the 1998 World Cup?").json()["answer"]
+    assert answer["outcome"] == "insufficient_evidence"
+    assert answer["trace"]["reason"] == "low_relevance"
+    assert fake.prompts == []
+
+
 def test_insufficient_evidence_is_explicit(client, session_id, llm):
     llm({"answerable": False, "claims": [], "not_covered": None})
-    answer = send(client, session_id, "Who won the 1998 World Cup?").json()["answer"]
+    answer = send(client, session_id, "Who invented the learning rate for gradient descent?").json()["answer"]
     assert answer["outcome"] == "insufficient_evidence"
     assert answer["citations"] == []
     assert answer["trace"]["reason"] == "model_declined"
@@ -112,7 +126,7 @@ def test_strategy_can_be_chosen(client, video_id):
 
 def test_settings_round_trip(client):
     before = client.get("/api/v1/settings").json()
-    assert before["retrieval"]["strategy"] == "hybrid_reranked"
+    assert before["retrieval"]["strategy"] == "hybrid"
     changed = before["retrieval"] | {"strategy": "bm25", "rrf_k0": 10}
     client.patch("/api/v1/settings", json={"retrieval": changed})
     after = client.get("/api/v1/settings").json()

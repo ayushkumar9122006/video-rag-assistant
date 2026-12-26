@@ -958,7 +958,7 @@ export interface components {
         RetrievalConfig: {
             /**
              * Strategy
-             * @default hybrid_reranked
+             * @default hybrid
              * @enum {string}
              */
             strategy: "vector" | "bm25" | "hybrid" | "hybrid_reranked";
@@ -998,10 +998,16 @@ export interface components {
              * @default 0
              */
             min_per_video: number;
-            /** Min Cosine */
-            min_cosine?: number | null;
-            /** Min Rerank Score */
-            min_rerank_score?: number | null;
+            /**
+             * Min Cosine
+             * @default 0.3
+             */
+            min_cosine: number | null;
+            /**
+             * Min Rerank Score
+             * @default -9
+             */
+            min_rerank_score: number | null;
         };
         /** SearchRequest */
         SearchRequest: {

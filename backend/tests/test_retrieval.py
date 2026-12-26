@@ -115,7 +115,9 @@ def test_reranker_scores_only_its_candidates_and_decides_the_order():
 
     reranker = Reverse()
     hybrid = ids(run("engine", strategy="hybrid", top_k=3))
-    reranked = ids(run("engine", reranker=reranker, rerank_k=3, top_k=3))
+    reranked = ids(
+        run("engine", strategy="hybrid_reranked", reranker=reranker, rerank_k=3, top_k=3)
+    )
     assert len(reranker.calls[0][1]) == 3
     assert reranked == hybrid[::-1]
 

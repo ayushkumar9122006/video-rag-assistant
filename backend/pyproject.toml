@@ -55,6 +55,7 @@ select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
 ignore = ["B008", "RUF012", "SIM905", "RUF001", "RUF002", "RUF003"]
 
 [tool.mypy]
+plugins = ["pydantic.mypy"]
 python_version = "3.12"
 ignore_missing_imports = true
 check_untyped_defs = true

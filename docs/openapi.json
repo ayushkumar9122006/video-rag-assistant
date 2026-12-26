@@ -2768,7 +2768,7 @@
        "hybrid_reranked"
       ],
       "title": "Strategy",
-      "default": "hybrid_reranked"
+      "default": "hybrid"
      },
      "top_k": {
       "type": "integer",
@@ -2829,7 +2829,8 @@
         "type": "null"
        }
       ],
-      "title": "Min Cosine"
+      "title": "Min Cosine",
+      "default": 0.3
      },
      "min_rerank_score": {
       "anyOf": [
@@ -2840,7 +2841,8 @@
         "type": "null"
        }
       ],
-      "title": "Min Rerank Score"
+      "title": "Min Rerank Score",
+      "default": -9.0
      }
     },
     "type": "object",

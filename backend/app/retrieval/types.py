@@ -14,7 +14,7 @@ Strategy = Literal["vector", "bm25", "hybrid", "hybrid_reranked"]
 class RetrievalConfig(BaseModel):
     model_config = ConfigDict(frozen=True)
 
-    strategy: Strategy = "hybrid_reranked"
+    strategy: Strategy = "hybrid"  # chosen on the dev split, see EXPERIMENTS.md
     top_k: int = Field(6, ge=1, le=30, description="Passages returned")
     candidate_k: int = Field(30, ge=1, le=200, description="Passages taken from each search")
     rerank_k: int = Field(20, ge=1, le=100, description="Passages scored by the cross-encoder")
@@ -24,8 +24,10 @@ class RetrievalConfig(BaseModel):
         0, ge=0, le=5, description="Places kept for each selected video, so none is crowded out"
     )
     # Below these, nothing relevant was found. RRF scores cannot show that, so hybrid uses cosine.
-    min_cosine: float | None = Field(None, ge=-1, le=1)
-    min_rerank_score: float | None = None
+    # Set on the benchmark's dev split (EXPERIMENTS.md) for the default models, low enough to keep
+    # every answerable question there. They only catch questions far from the subject.
+    min_cosine: float | None = Field(0.3, ge=-1, le=1)
+    min_rerank_score: float | None = -9.0
 
     def for_videos(self, count: int) -> "RetrievalConfig":
         """With several videos, keep a place for each and make room for all of them."""

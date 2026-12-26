@@ -151,7 +151,7 @@ def get_material(material_id: int, session: Db, user: CurrentUser) -> MaterialDe
     """Quizzes come without answers. Submit an attempt to see them."""
     m = service.get(session, user.id, material_id)
     videos = service.videos_of(session, [m.id])[m.id]
-    return MaterialDetail(**_material(m, videos), content=m.content)  # type: ignore[arg-type]
+    return MaterialDetail(**_material(m, videos), content=m.content)
 
 
 @router.post("/materials/{material_id}/retry", status_code=202, tags=["materials"])

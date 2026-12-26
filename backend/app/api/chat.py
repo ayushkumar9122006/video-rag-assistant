@@ -86,9 +86,9 @@ def message_out(m: Message) -> MessageOut:
         )
     return MessageOut(
         id=m.id,
-        role=m.role,  # type: ignore[arg-type]
+        role=m.role,
         content=m.content,
-        outcome=m.outcome,  # type: ignore[arg-type]
+        outcome=m.outcome,
         not_covered=m.not_covered,
         search_query=m.search_query,
         trace=trace,

@@ -5,14 +5,19 @@ import { Badge, Card, Empty, ErrorNote, Loading, PageHeader, Select } from "../c
 import { api, type Experiment } from "../services/api";
 
 const NAMES: Record<string, string> = {
+  span_recall: "Labelled moments found",
   precision: "Precision",
   recall: "Recall",
   ndcg: "NDCG",
   mrr: "MRR",
   hit: "Hit rate",
+  context_tokens: "Context tokens",
+  latency_p95_ms: "Retrieval time, 95th percentile (ms)",
+  total_latency_p95_ms: "Total time, 95th percentile (ms)",
   latency_ms: "Retrieval time (ms)",
   total_latency_ms: "Total time (ms)",
   faithfulness: "Faithfulness",
+  correctness: "Agreement with the expected answer",
   answer_relevance: "Answer relevance",
   evidence_support: "Evidence support",
   timestamp_accuracy: "Timestamp accuracy",
