@@ -32,6 +32,8 @@ class Settings(BaseSettings):
     chunk_size: int = 400
     chunk_overlap: int = 80
 
+    warm_models: bool = True
+
     llm_api_key: SecretStr | None = None
     llm_base_url: str = "https://generativelanguage.googleapis.com/v1beta/openai"
     llm_model: str = "gemini-3.5-flash-lite"

@@ -140,6 +140,116 @@ class ChunkVector(Base):
     window_idx: Mapped[int]
 
 
+class ChatSession(Base):
+    __tablename__ = "chat_sessions"
+    user_id: Mapped[int] = fk("users.id")
+    title: Mapped[str]
+
+
+class ChatSessionVideo(Base):
+    """The videos a conversation may use."""
+
+    __tablename__ = "chat_session_videos"
+    __table_args__ = (UniqueConstraint("session_id", "video_id"),)
+    session_id: Mapped[int] = fk("chat_sessions.id", index=False)
+    video_id: Mapped[int] = fk("videos.id")
+
+
+class Message(Base):
+    __tablename__ = "messages"
+    __table_args__ = (
+        one_of("role", ("user", "assistant")),
+        CheckConstraint(
+            "outcome IS NULL OR outcome IN ('answered', 'insufficient_evidence')", name="outcome"
+        ),
+    )
+    session_id: Mapped[int] = fk("chat_sessions.id")
+    role: Mapped[str]
+    content: Mapped[str] = mapped_column(Text)
+    outcome: Mapped[str | None]
+    not_covered: Mapped[str | None] = mapped_column(Text)
+    search_query: Mapped[str | None] = mapped_column(Text)
+    # How the answer was produced: settings, retrieved passages, timings, tokens, and versions.
+    trace: Mapped[dict | None]
+    citations: Mapped[list["MessageCitation"]] = relationship(
+        order_by="MessageCitation.ordinal", cascade="all, delete-orphan"
+    )
+
+
+class MessageCitation(Base):
+    """Copies the quote and times, so an answer stays valid after the video is re-indexed."""
+
+    __tablename__ = "message_citations"
+    __table_args__ = (UniqueConstraint("message_id", "ordinal"),)
+    message_id: Mapped[int] = fk("messages.id", index=False)
+    ordinal: Mapped[int]
+    video_id: Mapped[int] = fk("videos.id")
+    chunk_id: Mapped[int | None] = fk("chunks.id", ondelete="SET NULL")
+    quote: Mapped[str] = mapped_column(Text)
+    start_s: Mapped[float]
+    end_s: Mapped[float]
+    video: Mapped[Video] = relationship()
+
+
+class Collection(Base):
+    __tablename__ = "collections"
+    user_id: Mapped[int] = fk("users.id")
+    name: Mapped[str]
+    description: Mapped[str] = mapped_column(Text, default="")
+
+
+class CollectionVideo(Base):
+    __tablename__ = "collection_videos"
+    __table_args__ = (UniqueConstraint("collection_id", "video_id"),)
+    collection_id: Mapped[int] = fk("collections.id", index=False)
+    video_id: Mapped[int] = fk("videos.id")
+
+
+class StudyMaterial(Base):
+    """A generated summary, set of notes, comparison, or quiz."""
+
+    __tablename__ = "study_materials"
+    __table_args__ = (
+        one_of("kind", ("summary", "notes", "comparison", "quiz")),
+        one_of("status", ("pending", "ready", "failed")),
+    )
+    user_id: Mapped[int] = fk("users.id")
+    kind: Mapped[str]
+    title: Mapped[str]
+    options: Mapped[dict]
+    status: Mapped[str] = mapped_column(default="pending")
+    error_message: Mapped[str | None] = mapped_column(Text)
+    # Validated output. Every source in it holds a video, a quote, and times.
+    content: Mapped[dict | None]
+    trace: Mapped[dict | None]
+
+
+class StudyMaterialVideo(Base):
+    __tablename__ = "study_material_videos"
+    __table_args__ = (UniqueConstraint("material_id", "video_id"),)
+    material_id: Mapped[int] = fk("study_materials.id", index=False)
+    video_id: Mapped[int] = fk("videos.id")
+
+
+class QuizAttempt(Base):
+    __tablename__ = "quiz_attempts"
+    material_id: Mapped[int] = fk("study_materials.id")
+    answers: Mapped[list]  # chosen option per question, or null
+    score: Mapped[int]
+    total: Mapped[int]
+
+
+class Note(Base):
+    """Written by the user, optionally about a moment in a video."""
+
+    __tablename__ = "notes"
+    user_id: Mapped[int] = fk("users.id")
+    title: Mapped[str]
+    body: Mapped[str] = mapped_column(Text)
+    video_id: Mapped[int | None] = fk("videos.id", ondelete="SET NULL")
+    start_s: Mapped[float | None]
+
+
 class Job(Base):
     __tablename__ = "jobs"
     __table_args__ = (

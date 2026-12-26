@@ -8,7 +8,7 @@ cannot overwrite the result of the one that replaced it.
 from datetime import datetime, timedelta
 from typing import Any
 
-from sqlalchemy import and_, func, or_, select, update
+from sqlalchemy import and_, func, or_, select, text, update
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
@@ -39,7 +39,9 @@ def enqueue(session: Session, kind: str, payload: dict[str, Any], dedupe_key: st
         )
         .on_conflict_do_nothing(
             index_elements=["dedupe_key"],
-            index_where=Job.status.in_(["queued", "running"]),
+            # Literal, not bound: PostgreSQL cannot match bound values to a partial index once it
+            # reuses a generic plan, and the statement would start failing.
+            index_where=text("status IN ('queued', 'running')"),
         )
         .returning(Job.id)
     )
@@ -105,6 +107,11 @@ def report(session: Session, job_id: int, attempt: int, stage: str, progress: fl
     _owned_update(
         session, job_id, attempt, stage=stage, progress=progress, lease_expires_at=_lease()
     )
+
+
+def renew(session: Session, job_id: int, attempt: int) -> None:
+    """Extend the lease without reporting progress."""
+    _owned_update(session, job_id, attempt, lease_expires_at=_lease())
 
 
 def succeed(session: Session, job_id: int, attempt: int) -> None:

@@ -58,7 +58,9 @@ def _parse_cues(text: str) -> list[Segment]:
             body.append(line)
             last_line = line
         if body:
-            segments.append(Segment(" ".join(body), start, end - start))
+            # Some published captions have a cue that ends before it starts. Starts are reliable, so
+            # keep the start and claim no duration.
+            segments.append(Segment(" ".join(body), start, max(0.0, end - start)))
     return segments
 
 

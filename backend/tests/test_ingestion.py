@@ -159,7 +159,7 @@ def test_json_and_sorting():
         b'[{"text": "a", "start": -1, "duration": 1}]',
         b'[{"text": "a", "start": NaN, "duration": 1}]',
         b'[{"text": "a\\u0000", "start": 0, "duration": 1}]',
-        b"1\n00:00:05,000 --> 00:00:01,000\nbackwards\n",
+        b'[{"text": "backwards", "start": 5, "duration": -4}]',
     ],
 )
 def test_bad_transcripts_are_rejected(raw):
@@ -195,3 +195,8 @@ def test_autofetch_errors_are_explained(error, code):
     with pytest.raises(AppError) as caught:
         fetch_transcript(ID, ["en"], FakeApi(error))
     assert caught.value.code == code
+
+
+def test_cue_that_ends_before_it_starts_keeps_its_start():
+    raw = b"1\n00:00:05,000 --> 00:00:04,000\nHello\n\n2\n00:00:06,000 --> 00:00:07,000\nBye\n"
+    assert [(s.start, s.duration) for s in parse_transcript(raw)] == [(5.0, 0.0), (6.0, 1.0)]

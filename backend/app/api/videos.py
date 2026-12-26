@@ -2,20 +2,17 @@ from datetime import datetime
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, File, Form, Response, UploadFile
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints
+from pydantic import BaseModel, Field, StringConstraints
 from sqlalchemy import select
 
 from app.api.deps import Config, CurrentUser, Db
+from app.api.schemas import Orm
 from app.database.models import Job, TranscriptSegment
 from app.errors import AppError, NotFound
 from app.services import videos as service
 from app.services.transcripts import active_transcript
 
 router = APIRouter(tags=["videos"])
-
-
-class Orm(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
 
 
 class VideoCreate(BaseModel):

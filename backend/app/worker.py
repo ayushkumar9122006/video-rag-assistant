@@ -4,7 +4,8 @@ import logging
 import signal
 import socket
 import threading
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 from typing import Any
 
 from app.config import get_settings
@@ -13,7 +14,7 @@ from app.database.session import session_scope
 from app.errors import AppError
 from app.jobs import queue
 from app.logging import configure_logging
-from app.services import ingest
+from app.services import education, ingest
 
 log = logging.getLogger(__name__)
 
@@ -23,7 +24,34 @@ FailureHook = Callable[[dict[str, Any], str, str], None]
 
 
 def handlers() -> dict[str, tuple[Handler, FailureHook]]:
-    return {"ingest": (ingest.run, ingest.on_failure)}
+    return {
+        "ingest": (ingest.run, ingest.on_failure),
+        education.JOB_KIND: (education.run, education.on_failure),
+    }
+
+
+@contextmanager
+def _lease_renewed(job: Job) -> Iterator[None]:
+    """Keep the lease during steps that report nothing, such as a long model call."""
+    done = threading.Event()
+
+    def renew() -> None:
+        while not done.wait(get_settings().job_lease_s / 3):
+            try:
+                with session_scope() as session:
+                    queue.renew(session, job.id, job.attempts)
+            except queue.LeaseLost:
+                return  # the next report, or finishing, stops the job
+            except Exception:
+                log.warning("could not renew the lease of job %d", job.id)
+
+    thread = threading.Thread(target=renew, daemon=True)
+    thread.start()
+    try:
+        yield
+    finally:
+        done.set()
+        thread.join(timeout=5)
 
 
 def _finish_failed(job: Job, code: str, message: str, *, retry: bool) -> None:
@@ -53,7 +81,8 @@ def run_once() -> bool:
     try:
         if job.kind not in handlers():
             raise AppError("unknown_job", f"No handler for {job.kind!r}.")
-        handlers()[job.kind][0](job.payload, report)
+        with _lease_renewed(job):
+            handlers()[job.kind][0](job.payload, report)
         with session_scope() as session:
             queue.succeed(session, job.id, job.attempts)
         log.info("job succeeded", extra={"fields": fields})

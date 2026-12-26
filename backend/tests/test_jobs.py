@@ -1,7 +1,10 @@
+import time
+
 import pytest
 from sqlalchemy import text
 
 from app import worker
+from app.config import get_settings
 from app.database.models import Job
 from app.errors import AppError
 from app.jobs import queue
@@ -128,3 +131,27 @@ def test_two_workers_never_claim_the_same_job(db):
     add(db, "b")
     with db() as one, db() as two:
         assert queue.claim(one).id != queue.claim(two).id
+
+
+def test_enqueue_keeps_working_on_a_long_lived_connection(db):
+    """PostgreSQL switches to a generic plan after a few uses of a prepared statement."""
+    with db() as s:
+        for i in range(25):
+            queue.enqueue(s, "demo", {}, f"key{i}")
+
+
+def test_lease_is_renewed_while_a_handler_is_silent(db, monkeypatch):
+    monkeypatch.setattr(get_settings(), "job_lease_s", 1)
+    held = []
+
+    def slow(payload, report):
+        time.sleep(1.6)
+        with db() as s:
+            held.append(queue.claim(s) is None)
+
+    monkeypatch.setattr(worker, "handlers", lambda: {"demo": (slow, lambda *_: None)})
+    job_id = add(db)
+    worker.run_once()
+    assert held == [True]
+    with db() as s:
+        assert s.get(Job, job_id).status == "succeeded"
