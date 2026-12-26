@@ -50,7 +50,8 @@
 - [ ] **Owner review of the questions**
 
 ## Stage 9: Integration and deployment
-- [x] End-to-end tests, accessibility and responsive checks, performance
+- [x] End-to-end browser run, phone layout check, search timings
+- [ ] Full accessibility audit (labels and keyboard use were built in, but not audited)
 - [x] Docker verified; README, API documentation, screenshots
 
 ## Needed from the owner
