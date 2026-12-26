@@ -39,6 +39,9 @@
   h2 {
     @apply text-lg font-semibold;
   }
+  input {
+    accent-color: var(--c-accent);
+  }
   button:not(:disabled),
   select {
     cursor: pointer;

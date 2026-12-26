@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes, ReactNode } from "react";
+import { type ButtonHTMLAttributes, type KeyboardEvent, type ReactNode, useId, useState } from "react";
 
 type Tone = "neutral" | "good" | "bad" | "busy";
 
@@ -108,5 +108,90 @@ export function Field({ label, hint, children }: { label: string; hint?: ReactNo
       {children}
       {hint && <span className="mt-1 block text-muted">{hint}</span>}
     </label>
+  );
+}
+
+export function Select<T extends string>({
+  label,
+  value,
+  onChange,
+  options,
+  className = "",
+}: {
+  label: string;
+  value: T;
+  onChange: (value: T) => void;
+  options: readonly (readonly [T, string])[];
+  className?: string;
+}) {
+  return (
+    <label className={`inline-flex items-center gap-2 text-sm ${className}`}>
+      <span className="whitespace-nowrap text-muted">{label}</span>
+      <select className={`${inputClass} w-auto`} value={value} onChange={(e) => onChange(e.target.value as T)}>
+        {options.map(([key, text]) => (
+          <option key={key} value={key}>
+            {text}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}
+
+interface Tab {
+  id: string;
+  title: string;
+  panel: ReactNode;
+}
+
+/** Tabs with arrow-key movement. Panels stay mounted so their state survives switching. */
+export function Tabs({ label, tabs }: { label: string; tabs: [Tab, ...Tab[]] }) {
+  const [active, setActive] = useState(tabs[0].id);
+  const [opened, setOpened] = useState(new Set([tabs[0].id]));
+  const prefix = useId();
+  const open = (id: string) => {
+    setActive(id);
+    setOpened((before) => new Set(before).add(id));
+  };
+  function onKeyDown(event: KeyboardEvent) {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+    if (!step) return;
+    const next = tabs.at((tabs.findIndex((t) => t.id === active) + step) % tabs.length)?.id ?? active;
+    open(next);
+    document.getElementById(`${prefix}-tab-${next}`)?.focus();
+  }
+  return (
+    <div>
+      <div role="tablist" aria-label={label} onKeyDown={onKeyDown} className="mb-4 flex gap-1 overflow-x-auto border-b border-line">
+        {tabs.map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            role="tab"
+            id={`${prefix}-tab-${t.id}`}
+            aria-selected={t.id === active}
+            aria-controls={`${prefix}-panel-${t.id}`}
+            tabIndex={t.id === active ? 0 : -1}
+            onClick={() => open(t.id)}
+            className={`min-h-10 whitespace-nowrap border-b-2 px-3 text-sm ${
+              t.id === active ? "border-accent font-medium" : "border-transparent text-muted hover:text-ink"
+            }`}
+          >
+            {t.title}
+          </button>
+        ))}
+      </div>
+      {tabs.map((t) => (
+        <div
+          key={t.id}
+          role="tabpanel"
+          id={`${prefix}-panel-${t.id}`}
+          aria-labelledby={`${prefix}-tab-${t.id}`}
+          hidden={t.id !== active}
+        >
+          {opened.has(t.id) && t.panel}
+        </div>
+      ))}
+    </div>
   );
 }

@@ -20,7 +20,7 @@ export function Timestamp({ moment, showTitle }: { moment: Moment; showTitle?: b
   const content = (
     <>
       <span>{time}</span>
-      {showTitle && <span className="truncate font-sans">{moment.title}</span>}
+      {showTitle && <span className="max-w-56 truncate font-sans">{moment.title}</span>}
     </>
   );
   if (player) {

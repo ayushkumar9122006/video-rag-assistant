@@ -138,10 +138,321 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Search
+         * @description Find passages without generating an answer. Needs no language model.
+         */
+        post: operations["search"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sessions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Sessions
+         * @description Newest first. With `video_id`, only conversations about that single video.
+         */
+        get: operations["list_sessions"];
+        put?: never;
+        /** Create Session */
+        post: operations["create_session"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sessions/{session_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Session */
+        delete: operations["delete_session"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sessions/{session_id}/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Messages */
+        get: operations["list_messages"];
+        put?: never;
+        /** Send Message */
+        post: operations["send_message"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/materials": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Materials */
+        get: operations["list_materials"];
+        put?: never;
+        /**
+         * Create Material
+         * @description Start generating. Poll the material until its status is no longer `pending`.
+         */
+        post: operations["create_material"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/materials/{material_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Material
+         * @description Quizzes come without answers. Submit an attempt to see them.
+         */
+        get: operations["get_material"];
+        put?: never;
+        post?: never;
+        /** Delete Material */
+        delete: operations["delete_material"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/materials/{material_id}/retry": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Retry Material */
+        post: operations["retry_material"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/materials/{material_id}/attempts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Attempts */
+        get: operations["list_attempts"];
+        put?: never;
+        /** Submit Attempt */
+        post: operations["submit_attempt"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/collections": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Collections */
+        get: operations["list_collections"];
+        put?: never;
+        /** Create Collection */
+        post: operations["create_collection"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/collections/{collection_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Update Collection */
+        put: operations["update_collection"];
+        post?: never;
+        /**
+         * Delete Collection
+         * @description Delete the collection. Its videos stay in the library.
+         */
+        delete: operations["delete_collection"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Notes */
+        get: operations["list_notes"];
+        put?: never;
+        /** Create Note */
+        post: operations["create_note"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notes/{note_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Update Note */
+        put: operations["update_note"];
+        post?: never;
+        /** Delete Note */
+        delete: operations["delete_note"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/evaluation/experiments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Experiments
+         * @description Every recorded experiment, in order. Empty until one has been run.
+         */
+        get: operations["list_experiments"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Preferences */
+        get: operations["get_preferences"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update Preferences */
+        patch: operations["update_preferences"];
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** Aspect */
+        Aspect: {
+            /** Aspect */
+            aspect: string;
+            /** Views */
+            views: components["schemas"]["View"][];
+        };
+        /** AttemptCreate */
+        AttemptCreate: {
+            /**
+             * Answers
+             * @description Chosen option per question, or null if skipped
+             */
+            answers: (number | null)[];
+        };
+        /** AttemptOut */
+        AttemptOut: {
+            /** Id */
+            id: number;
+            /** Score */
+            score: number;
+            /** Total */
+            total: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Results */
+            results: components["schemas"]["QuestionResult"][];
+        };
+        /** AttemptSummary */
+        AttemptSummary: {
+            /** Id */
+            id: number;
+            /** Score */
+            score: number;
+            /** Total */
+            total: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
         /** Body_upload_transcript */
         Body_upload_transcript: {
             /**
@@ -155,6 +466,197 @@ export interface components {
              * @default en
              */
             language: string;
+        };
+        /** ChunkConfig */
+        ChunkConfig: {
+            /**
+             * Strategy
+             * @default fixed
+             * @enum {string}
+             */
+            strategy: "fixed" | "sentence" | "semantic";
+            /**
+             * Size
+             * @description Maximum tokens per chunk
+             * @default 400
+             */
+            size: number;
+            /**
+             * Overlap
+             * @description Tokens shared by neighbours; unused by semantic
+             * @default 80
+             */
+            overlap: number;
+            /**
+             * Breakpoint Percentile
+             * @default 85
+             */
+            breakpoint_percentile: number;
+            /**
+             * Min Size
+             * @description Semantic only: smallest chunk before a split
+             * @default 100
+             */
+            min_size: number;
+        };
+        /** CitationOut */
+        CitationOut: {
+            /** Ordinal */
+            ordinal: number;
+            /** Video Id */
+            video_id: number;
+            /** Youtube Id */
+            youtube_id: string;
+            /** Title */
+            title: string;
+            /** Quote */
+            quote: string;
+            /** Start S */
+            start_s: number;
+            /** End S */
+            end_s: number;
+        };
+        /** CollectionOut */
+        CollectionOut: {
+            /** Id */
+            id: number;
+            /** Name */
+            name: string;
+            /** Description */
+            description: string;
+            /** Video Ids */
+            video_ids: number[];
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
+        /** CollectionWrite */
+        CollectionWrite: {
+            /** Name */
+            name: string;
+            /**
+             * Description
+             * @default
+             */
+            description: string;
+            /**
+             * Video Ids
+             * @default []
+             */
+            video_ids: number[];
+        };
+        /** Comparison */
+        Comparison: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "comparison";
+            overview: components["schemas"]["Point"];
+            /** Aspects */
+            aspects: components["schemas"]["Aspect"][];
+        };
+        /** DatasetInfo */
+        DatasetInfo: {
+            /** Name */
+            name: string;
+            /** Version */
+            version: string;
+            /** Content Hash */
+            content_hash: string;
+            /** Split */
+            split: string;
+            /** Questions */
+            questions: number;
+            /** Videos */
+            videos: number;
+            /** Review Status */
+            review_status: string;
+        };
+        /** Definition */
+        Definition: {
+            /** Text */
+            text: string;
+            /** Sources */
+            sources: components["schemas"]["SourceRef"][];
+            /** Term */
+            term: string;
+        };
+        /**
+         * Estimate
+         * @description A mean with its 95% bootstrap interval.
+         */
+        Estimate: {
+            /** Mean */
+            mean: number;
+            /** Low */
+            low?: number | null;
+            /** High */
+            high?: number | null;
+        };
+        /** Example */
+        Example: {
+            /** Text */
+            text: string;
+            /** Sources */
+            sources: components["schemas"]["SourceRef"][];
+            /** Title */
+            title: string;
+        };
+        /** Exchange */
+        Exchange: {
+            question: components["schemas"]["MessageOut"];
+            answer: components["schemas"]["MessageOut"];
+        };
+        /** Experiment */
+        Experiment: {
+            /** Id */
+            id: string;
+            /** Title */
+            title: string;
+            /**
+             * Question
+             * @description What the experiment set out to learn
+             */
+            question: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Git Commit */
+            git_commit: string;
+            dataset: components["schemas"]["DatasetInfo"];
+            /** Models */
+            models: {
+                [key: string]: string;
+            };
+            /** Environment */
+            environment: {
+                [key: string]: string;
+            };
+            /** Primary Metric */
+            primary_metric: string;
+            /** Variants */
+            variants: components["schemas"]["Variant"][];
+            /**
+             * Notes
+             * @default []
+             */
+            notes: string[];
+        };
+        /** Formula */
+        Formula: {
+            /** Text */
+            text: string;
+            /** Sources */
+            sources: components["schemas"]["SourceRef"][];
+            /** Name */
+            name: string;
+            /** Expression */
+            expression: string;
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -190,6 +692,252 @@ export interface components {
              */
             status: "ok";
         };
+        /** MaterialCreate */
+        MaterialCreate: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "summary" | "notes" | "comparison" | "quiz";
+            /** Video Ids */
+            video_ids: number[];
+            /**
+             * Style
+             * @description Summaries only
+             * @default short
+             * @enum {string}
+             */
+            style: "short" | "detailed" | "sections";
+            /**
+             * Difficulty
+             * @description Quizzes only
+             * @default medium
+             * @enum {string}
+             */
+            difficulty: "easy" | "medium" | "hard";
+            /**
+             * Question Count
+             * @description Quizzes only
+             * @default 5
+             */
+            question_count: number;
+        };
+        /** MaterialDetail */
+        MaterialDetail: {
+            /** Id */
+            id: number;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "summary" | "notes" | "comparison" | "quiz";
+            /** Title */
+            title: string;
+            /** Options */
+            options: {
+                [key: string]: unknown;
+            };
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "pending" | "ready" | "failed";
+            /** Error Message */
+            error_message: string | null;
+            /** Videos */
+            videos: components["schemas"]["VideoRef"][];
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Content */
+            content: (components["schemas"]["Summary"] | components["schemas"]["Notes"] | components["schemas"]["Comparison"] | components["schemas"]["QuizQuestions"]) | null;
+        };
+        /** MaterialOut */
+        MaterialOut: {
+            /** Id */
+            id: number;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "summary" | "notes" | "comparison" | "quiz";
+            /** Title */
+            title: string;
+            /** Options */
+            options: {
+                [key: string]: unknown;
+            };
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "pending" | "ready" | "failed";
+            /** Error Message */
+            error_message: string | null;
+            /** Videos */
+            videos: components["schemas"]["VideoRef"][];
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
+        /** MessageCreate */
+        MessageCreate: {
+            /** Content */
+            content: string;
+            /**
+             * Level
+             * @default intermediate
+             * @enum {string}
+             */
+            level: "beginner" | "intermediate" | "advanced";
+            /** Strategy */
+            strategy?: ("vector" | "bm25" | "hybrid" | "hybrid_reranked") | null;
+        };
+        /** MessageOut */
+        MessageOut: {
+            /** Id */
+            id: number;
+            /**
+             * Role
+             * @enum {string}
+             */
+            role: "user" | "assistant";
+            /** Content */
+            content: string;
+            /** Outcome */
+            outcome: ("answered" | "insufficient_evidence") | null;
+            /** Not Covered */
+            not_covered: string | null;
+            /** Search Query */
+            search_query: string | null;
+            /** Citations */
+            citations: components["schemas"]["CitationOut"][];
+            trace: components["schemas"]["TraceOut"] | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
+        /** NoteOut */
+        NoteOut: {
+            /** Id */
+            id: number;
+            /** Title */
+            title: string;
+            /** Body */
+            body: string;
+            /** Video Id */
+            video_id: number | null;
+            /** Start S */
+            start_s: number | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
+        /** NoteWrite */
+        NoteWrite: {
+            /** Title */
+            title: string;
+            /**
+             * Body
+             * @default
+             */
+            body: string;
+            /** Video Id */
+            video_id?: number | null;
+            /**
+             * Start S
+             * @description A moment in the video
+             */
+            start_s?: number | null;
+        };
+        /** Notes */
+        Notes: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "notes";
+            /** Topics */
+            topics: components["schemas"]["Section"][];
+            /** Definitions */
+            definitions: components["schemas"]["Definition"][];
+            /** Formulas */
+            formulas: components["schemas"]["Formula"][];
+            /** Examples */
+            examples: components["schemas"]["Example"][];
+            /** Applications */
+            applications: components["schemas"]["Point"][];
+        };
+        /** PassageOut */
+        PassageOut: {
+            /** Chunk Id */
+            chunk_id: number;
+            /** Video Id */
+            video_id: number;
+            /** Youtube Id */
+            youtube_id: string;
+            /** Title */
+            title: string;
+            /** Text */
+            text: string;
+            /** Start S */
+            start_s: number;
+            /** End S */
+            end_s: number;
+            /** Scores */
+            scores: {
+                [key: string]: components["schemas"]["StageScoreOut"];
+            };
+        };
+        /** Point */
+        Point: {
+            /** Text */
+            text: string;
+            /** Sources */
+            sources: components["schemas"]["SourceRef"][];
+        };
+        /** QuestionResult */
+        QuestionResult: {
+            /** Selected */
+            selected: number | null;
+            /** Correct Index */
+            correct_index: number;
+            /** Is Correct */
+            is_correct: boolean;
+            /** Explanation */
+            explanation: string;
+            source: components["schemas"]["SourceRef"];
+        };
+        /**
+         * QuizQuestion
+         * @description A question without its answer.
+         */
+        QuizQuestion: {
+            /** Topic */
+            topic: string;
+            /** Question */
+            question: string;
+            /** Options */
+            options: string[];
+        };
+        /** QuizQuestions */
+        QuizQuestions: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "quiz";
+            /** Questions */
+            questions: components["schemas"]["QuizQuestion"][];
+        };
         /** Ready */
         Ready: {
             /**
@@ -206,6 +954,87 @@ export interface components {
             /** Llm Configured */
             llm_configured: boolean;
         };
+        /** RetrievalConfig */
+        RetrievalConfig: {
+            /**
+             * Strategy
+             * @default hybrid_reranked
+             * @enum {string}
+             */
+            strategy: "vector" | "bm25" | "hybrid" | "hybrid_reranked";
+            /**
+             * Top K
+             * @description Passages returned
+             * @default 6
+             */
+            top_k: number;
+            /**
+             * Candidate K
+             * @description Passages taken from each search
+             * @default 30
+             */
+            candidate_k: number;
+            /**
+             * Rerank K
+             * @description Passages scored by the cross-encoder
+             * @default 20
+             */
+            rerank_k: number;
+            /**
+             * Rrf K0
+             * @description RRF constant
+             * @default 60
+             */
+            rrf_k0: number;
+            /**
+             * Context Tokens
+             * @description Context budget
+             * @default 2400
+             */
+            context_tokens: number;
+            /**
+             * Min Per Video
+             * @description Places kept for each selected video, so none is crowded out
+             * @default 0
+             */
+            min_per_video: number;
+            /** Min Cosine */
+            min_cosine?: number | null;
+            /** Min Rerank Score */
+            min_rerank_score?: number | null;
+        };
+        /** SearchRequest */
+        SearchRequest: {
+            /** Query */
+            query: string;
+            /** Video Ids */
+            video_ids: number[];
+            /** Strategy */
+            strategy?: ("vector" | "bm25" | "hybrid" | "hybrid_reranked") | null;
+            /** Top K */
+            top_k?: number | null;
+        };
+        /** SearchResponse */
+        SearchResponse: {
+            /**
+             * Strategy
+             * @enum {string}
+             */
+            strategy: "vector" | "bm25" | "hybrid" | "hybrid_reranked";
+            /** Timings Ms */
+            timings_ms: {
+                [key: string]: number;
+            };
+            /** Passages */
+            passages: components["schemas"]["PassageOut"][];
+        };
+        /** Section */
+        Section: {
+            /** Heading */
+            heading: string;
+            /** Points */
+            points: components["schemas"]["Point"][];
+        };
         /** SegmentOut */
         SegmentOut: {
             /** Idx */
@@ -216,6 +1045,106 @@ export interface components {
             start_s: number;
             /** Duration S */
             duration_s: number;
+        };
+        /** SessionCreate */
+        SessionCreate: {
+            /** Video Ids */
+            video_ids: number[];
+            /** Title */
+            title?: string | null;
+        };
+        /** SessionOut */
+        SessionOut: {
+            /** Id */
+            id: number;
+            /** Title */
+            title: string;
+            /** Video Ids */
+            video_ids: number[];
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
+        /** SettingsOut */
+        SettingsOut: {
+            chunking: components["schemas"]["ChunkConfig"];
+            retrieval: components["schemas"]["RetrievalConfig"];
+            /** Embedding Model */
+            embedding_model: string;
+            /** Reranker Model */
+            reranker_model: string;
+            /** Llm Model */
+            llm_model: string;
+            /**
+             * Llm Configured
+             * @description Whether a key is set. The key is never returned.
+             */
+            llm_configured: boolean;
+            /** Transcript Autofetch Enabled */
+            transcript_autofetch_enabled: boolean;
+        };
+        /**
+         * SettingsPatch
+         * @description Complete replacements. New chunking applies when a video is processed again.
+         */
+        SettingsPatch: {
+            chunking?: components["schemas"]["ChunkConfig"] | null;
+            retrieval?: components["schemas"]["RetrievalConfig"] | null;
+        };
+        /** SourceRef */
+        SourceRef: {
+            /** Video Id */
+            video_id: number;
+            /** Quote */
+            quote: string;
+            /** Start S */
+            start_s: number;
+            /** End S */
+            end_s: number;
+        };
+        /** StageScoreOut */
+        StageScoreOut: {
+            /** Rank */
+            rank: number;
+            /** Score */
+            score: number;
+        };
+        /** Summary */
+        Summary: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "summary";
+            overview: components["schemas"]["Point"];
+            /** Sections */
+            sections: components["schemas"]["Section"][];
+        };
+        /**
+         * TraceOut
+         * @description How an answer was produced.
+         */
+        TraceOut: {
+            /** Strategy */
+            strategy: string;
+            /** Passages */
+            passages: components["schemas"]["PassageOut"][];
+            /** Timings Ms */
+            timings_ms: {
+                [key: string]: number;
+            };
+            /** Reason */
+            reason: string | null;
+            /** Level */
+            level: string;
+            /** Llm Model */
+            llm_model: string | null;
+            /** Input Tokens */
+            input_tokens: number;
+            /** Output Tokens */
+            output_tokens: number;
         };
         /** TranscriptOut */
         TranscriptOut: {
@@ -240,6 +1169,21 @@ export interface components {
             input?: unknown;
             /** Context */
             ctx?: Record<string, never>;
+        };
+        /** Variant */
+        Variant: {
+            /** Name */
+            name: string;
+            /** Config */
+            config: {
+                [key: string]: unknown;
+            };
+            /** Questions */
+            questions: number;
+            /** Metrics */
+            metrics: {
+                [key: string]: components["schemas"]["Estimate"];
+            };
         };
         /** VideoCreate */
         VideoCreate: {
@@ -276,6 +1220,24 @@ export interface components {
              * Format: date-time
              */
             created_at: string;
+        };
+        /** VideoRef */
+        VideoRef: {
+            /** Id */
+            id: number;
+            /** Youtube Id */
+            youtube_id: string;
+            /** Title */
+            title: string;
+        };
+        /** View */
+        View: {
+            /** Text */
+            text: string;
+            /** Sources */
+            sources: components["schemas"]["SourceRef"][];
+            /** Video Id */
+            video_id: number;
         };
     };
     responses: never;
@@ -554,6 +1516,738 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["JobOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    search: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SearchRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SearchResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_sessions: {
+        parameters: {
+            query?: {
+                video_id?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SessionOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_session: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SessionCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SessionOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_session: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_messages: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MessageOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    send_message: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MessageCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Exchange"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_materials: {
+        parameters: {
+            query?: {
+                kind?: ("summary" | "notes" | "comparison" | "quiz") | null;
+                video_id?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MaterialOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_material: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MaterialCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MaterialOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_material: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                material_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MaterialDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_material: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                material_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    retry_material: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                material_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_attempts: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                material_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AttemptSummary"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    submit_attempt: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                material_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AttemptCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AttemptOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_collections: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CollectionOut"][];
+                };
+            };
+        };
+    };
+    create_collection: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CollectionWrite"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CollectionOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_collection: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                collection_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CollectionWrite"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CollectionOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_collection: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                collection_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_notes: {
+        parameters: {
+            query?: {
+                video_id?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NoteOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_note: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NoteWrite"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NoteOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_note: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                note_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NoteWrite"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NoteOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_note: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                note_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_experiments: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Experiment"][];
+                };
+            };
+        };
+    };
+    get_preferences: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SettingsOut"];
+                };
+            };
+        };
+    };
+    update_preferences: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SettingsPatch"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SettingsOut"];
                 };
             };
             /** @description Validation Error */

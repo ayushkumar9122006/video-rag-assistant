@@ -365,10 +365,1127 @@
      }
     }
    }
+  },
+  "/api/v1/search": {
+   "post": {
+    "tags": [
+     "chat"
+    ],
+    "summary": "Search",
+    "description": "Find passages without generating an answer. Needs no language model.",
+    "operationId": "search",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SearchRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SearchResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/sessions": {
+   "post": {
+    "tags": [
+     "chat"
+    ],
+    "summary": "Create Session",
+    "operationId": "create_session",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SessionCreate"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SessionOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "tags": [
+     "chat"
+    ],
+    "summary": "List Sessions",
+    "description": "Newest first. With `video_id`, only conversations about that single video.",
+    "operationId": "list_sessions",
+    "parameters": [
+     {
+      "name": "video_id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Video Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/SessionOut"
+         },
+         "title": "Response List Sessions"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/sessions/{session_id}": {
+   "delete": {
+    "tags": [
+     "chat"
+    ],
+    "summary": "Delete Session",
+    "operationId": "delete_session",
+    "parameters": [
+     {
+      "name": "session_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Session Id"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/sessions/{session_id}/messages": {
+   "get": {
+    "tags": [
+     "chat"
+    ],
+    "summary": "List Messages",
+    "operationId": "list_messages",
+    "parameters": [
+     {
+      "name": "session_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Session Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/MessageOut"
+         },
+         "title": "Response List Messages"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "chat"
+    ],
+    "summary": "Send Message",
+    "operationId": "send_message",
+    "parameters": [
+     {
+      "name": "session_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Session Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/MessageCreate"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Exchange"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/materials": {
+   "post": {
+    "tags": [
+     "materials"
+    ],
+    "summary": "Create Material",
+    "description": "Start generating. Poll the material until its status is no longer `pending`.",
+    "operationId": "create_material",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/MaterialCreate"
+       }
+      }
+     }
+    },
+    "responses": {
+     "202": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MaterialOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "tags": [
+     "materials"
+    ],
+    "summary": "List Materials",
+    "operationId": "list_materials",
+    "parameters": [
+     {
+      "name": "kind",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "enum": [
+          "summary",
+          "notes",
+          "comparison",
+          "quiz"
+         ],
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Kind"
+      }
+     },
+     {
+      "name": "video_id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Video Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/MaterialOut"
+         },
+         "title": "Response List Materials"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/materials/{material_id}": {
+   "get": {
+    "tags": [
+     "materials"
+    ],
+    "summary": "Get Material",
+    "description": "Quizzes come without answers. Submit an attempt to see them.",
+    "operationId": "get_material",
+    "parameters": [
+     {
+      "name": "material_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Material Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MaterialDetail"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "materials"
+    ],
+    "summary": "Delete Material",
+    "operationId": "delete_material",
+    "parameters": [
+     {
+      "name": "material_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Material Id"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/materials/{material_id}/retry": {
+   "post": {
+    "tags": [
+     "materials"
+    ],
+    "summary": "Retry Material",
+    "operationId": "retry_material",
+    "parameters": [
+     {
+      "name": "material_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Material Id"
+      }
+     }
+    ],
+    "responses": {
+     "202": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/materials/{material_id}/attempts": {
+   "post": {
+    "tags": [
+     "materials"
+    ],
+    "summary": "Submit Attempt",
+    "operationId": "submit_attempt",
+    "parameters": [
+     {
+      "name": "material_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Material Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AttemptCreate"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AttemptOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "tags": [
+     "materials"
+    ],
+    "summary": "List Attempts",
+    "operationId": "list_attempts",
+    "parameters": [
+     {
+      "name": "material_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Material Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/AttemptSummary"
+         },
+         "title": "Response List Attempts"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/collections": {
+   "get": {
+    "tags": [
+     "collections"
+    ],
+    "summary": "List Collections",
+    "operationId": "list_collections",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/CollectionOut"
+         },
+         "type": "array",
+         "title": "Response List Collections"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "collections"
+    ],
+    "summary": "Create Collection",
+    "operationId": "create_collection",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CollectionWrite"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CollectionOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/collections/{collection_id}": {
+   "put": {
+    "tags": [
+     "collections"
+    ],
+    "summary": "Update Collection",
+    "operationId": "update_collection",
+    "parameters": [
+     {
+      "name": "collection_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Collection Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CollectionWrite"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CollectionOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "collections"
+    ],
+    "summary": "Delete Collection",
+    "description": "Delete the collection. Its videos stay in the library.",
+    "operationId": "delete_collection",
+    "parameters": [
+     {
+      "name": "collection_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Collection Id"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/notes": {
+   "get": {
+    "tags": [
+     "notes"
+    ],
+    "summary": "List Notes",
+    "operationId": "list_notes",
+    "parameters": [
+     {
+      "name": "video_id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Video Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/NoteOut"
+         },
+         "title": "Response List Notes"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "notes"
+    ],
+    "summary": "Create Note",
+    "operationId": "create_note",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NoteWrite"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/NoteOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/notes/{note_id}": {
+   "put": {
+    "tags": [
+     "notes"
+    ],
+    "summary": "Update Note",
+    "operationId": "update_note",
+    "parameters": [
+     {
+      "name": "note_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Note Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NoteWrite"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/NoteOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "notes"
+    ],
+    "summary": "Delete Note",
+    "operationId": "delete_note",
+    "parameters": [
+     {
+      "name": "note_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Note Id"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/evaluation/experiments": {
+   "get": {
+    "tags": [
+     "evaluation"
+    ],
+    "summary": "List Experiments",
+    "description": "Every recorded experiment, in order. Empty until one has been run.",
+    "operationId": "list_experiments",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/Experiment"
+         },
+         "type": "array",
+         "title": "Response List Experiments"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/settings": {
+   "get": {
+    "tags": [
+     "settings"
+    ],
+    "summary": "Get Preferences",
+    "operationId": "get_preferences",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SettingsOut"
+        }
+       }
+      }
+     }
+    }
+   },
+   "patch": {
+    "tags": [
+     "settings"
+    ],
+    "summary": "Update Preferences",
+    "operationId": "update_preferences",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SettingsPatch"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SettingsOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
   }
  },
  "components": {
   "schemas": {
+   "Aspect": {
+    "properties": {
+     "aspect": {
+      "type": "string",
+      "title": "Aspect"
+     },
+     "views": {
+      "items": {
+       "$ref": "#/components/schemas/View"
+      },
+      "type": "array",
+      "title": "Views"
+     }
+    },
+    "type": "object",
+    "required": [
+     "aspect",
+     "views"
+    ],
+    "title": "Aspect"
+   },
+   "AttemptCreate": {
+    "properties": {
+     "answers": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Answers",
+      "description": "Chosen option per question, or null if skipped"
+     }
+    },
+    "type": "object",
+    "required": [
+     "answers"
+    ],
+    "title": "AttemptCreate"
+   },
+   "AttemptOut": {
+    "properties": {
+     "id": {
+      "type": "integer",
+      "title": "Id"
+     },
+     "score": {
+      "type": "integer",
+      "title": "Score"
+     },
+     "total": {
+      "type": "integer",
+      "title": "Total"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     },
+     "results": {
+      "items": {
+       "$ref": "#/components/schemas/QuestionResult"
+      },
+      "type": "array",
+      "title": "Results"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "score",
+     "total",
+     "created_at",
+     "results"
+    ],
+    "title": "AttemptOut"
+   },
+   "AttemptSummary": {
+    "properties": {
+     "id": {
+      "type": "integer",
+      "title": "Id"
+     },
+     "score": {
+      "type": "integer",
+      "title": "Score"
+     },
+     "total": {
+      "type": "integer",
+      "title": "Total"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "score",
+     "total",
+     "created_at"
+    ],
+    "title": "AttemptSummary"
+   },
    "Body_upload_transcript": {
     "properties": {
      "file": {
@@ -390,6 +1507,441 @@
      "file"
     ],
     "title": "Body_upload_transcript"
+   },
+   "ChunkConfig": {
+    "properties": {
+     "strategy": {
+      "type": "string",
+      "enum": [
+       "fixed",
+       "sentence",
+       "semantic"
+      ],
+      "title": "Strategy",
+      "default": "fixed"
+     },
+     "size": {
+      "type": "integer",
+      "maximum": 2000.0,
+      "minimum": 20.0,
+      "title": "Size",
+      "description": "Maximum tokens per chunk",
+      "default": 400
+     },
+     "overlap": {
+      "type": "integer",
+      "minimum": 0.0,
+      "title": "Overlap",
+      "description": "Tokens shared by neighbours; unused by semantic",
+      "default": 80
+     },
+     "breakpoint_percentile": {
+      "type": "number",
+      "maximum": 99.0,
+      "minimum": 50.0,
+      "title": "Breakpoint Percentile",
+      "default": 85
+     },
+     "min_size": {
+      "type": "integer",
+      "minimum": 1.0,
+      "title": "Min Size",
+      "description": "Semantic only: smallest chunk before a split",
+      "default": 100
+     }
+    },
+    "type": "object",
+    "title": "ChunkConfig"
+   },
+   "CitationOut": {
+    "properties": {
+     "ordinal": {
+      "type": "integer",
+      "title": "Ordinal"
+     },
+     "video_id": {
+      "type": "integer",
+      "title": "Video Id"
+     },
+     "youtube_id": {
+      "type": "string",
+      "title": "Youtube Id"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "quote": {
+      "type": "string",
+      "title": "Quote"
+     },
+     "start_s": {
+      "type": "number",
+      "title": "Start S"
+     },
+     "end_s": {
+      "type": "number",
+      "title": "End S"
+     }
+    },
+    "type": "object",
+    "required": [
+     "ordinal",
+     "video_id",
+     "youtube_id",
+     "title",
+     "quote",
+     "start_s",
+     "end_s"
+    ],
+    "title": "CitationOut"
+   },
+   "CollectionOut": {
+    "properties": {
+     "id": {
+      "type": "integer",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "description": {
+      "type": "string",
+      "title": "Description"
+     },
+     "video_ids": {
+      "items": {
+       "type": "integer"
+      },
+      "type": "array",
+      "title": "Video Ids"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "description",
+     "video_ids",
+     "created_at"
+    ],
+    "title": "CollectionOut"
+   },
+   "CollectionWrite": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Name"
+     },
+     "description": {
+      "type": "string",
+      "maxLength": 1000,
+      "title": "Description",
+      "default": ""
+     },
+     "video_ids": {
+      "items": {
+       "type": "integer"
+      },
+      "type": "array",
+      "maxItems": 50,
+      "title": "Video Ids",
+      "default": []
+     }
+    },
+    "type": "object",
+    "required": [
+     "name"
+    ],
+    "title": "CollectionWrite"
+   },
+   "Comparison": {
+    "properties": {
+     "kind": {
+      "type": "string",
+      "const": "comparison",
+      "title": "Kind",
+      "default": "comparison"
+     },
+     "overview": {
+      "$ref": "#/components/schemas/Point"
+     },
+     "aspects": {
+      "items": {
+       "$ref": "#/components/schemas/Aspect"
+      },
+      "type": "array",
+      "title": "Aspects"
+     }
+    },
+    "type": "object",
+    "required": [
+     "overview",
+     "aspects"
+    ],
+    "title": "Comparison"
+   },
+   "DatasetInfo": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "version": {
+      "type": "string",
+      "title": "Version"
+     },
+     "content_hash": {
+      "type": "string",
+      "title": "Content Hash"
+     },
+     "split": {
+      "type": "string",
+      "title": "Split"
+     },
+     "questions": {
+      "type": "integer",
+      "title": "Questions"
+     },
+     "videos": {
+      "type": "integer",
+      "title": "Videos"
+     },
+     "review_status": {
+      "type": "string",
+      "title": "Review Status"
+     }
+    },
+    "type": "object",
+    "required": [
+     "name",
+     "version",
+     "content_hash",
+     "split",
+     "questions",
+     "videos",
+     "review_status"
+    ],
+    "title": "DatasetInfo"
+   },
+   "Definition": {
+    "properties": {
+     "text": {
+      "type": "string",
+      "title": "Text"
+     },
+     "sources": {
+      "items": {
+       "$ref": "#/components/schemas/SourceRef"
+      },
+      "type": "array",
+      "title": "Sources"
+     },
+     "term": {
+      "type": "string",
+      "title": "Term"
+     }
+    },
+    "type": "object",
+    "required": [
+     "text",
+     "sources",
+     "term"
+    ],
+    "title": "Definition"
+   },
+   "Estimate": {
+    "properties": {
+     "mean": {
+      "type": "number",
+      "title": "Mean"
+     },
+     "low": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Low"
+     },
+     "high": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "High"
+     }
+    },
+    "type": "object",
+    "required": [
+     "mean"
+    ],
+    "title": "Estimate",
+    "description": "A mean with its 95% bootstrap interval."
+   },
+   "Example": {
+    "properties": {
+     "text": {
+      "type": "string",
+      "title": "Text"
+     },
+     "sources": {
+      "items": {
+       "$ref": "#/components/schemas/SourceRef"
+      },
+      "type": "array",
+      "title": "Sources"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     }
+    },
+    "type": "object",
+    "required": [
+     "text",
+     "sources",
+     "title"
+    ],
+    "title": "Example"
+   },
+   "Exchange": {
+    "properties": {
+     "question": {
+      "$ref": "#/components/schemas/MessageOut"
+     },
+     "answer": {
+      "$ref": "#/components/schemas/MessageOut"
+     }
+    },
+    "type": "object",
+    "required": [
+     "question",
+     "answer"
+    ],
+    "title": "Exchange"
+   },
+   "Experiment": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "question": {
+      "type": "string",
+      "title": "Question",
+      "description": "What the experiment set out to learn"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     },
+     "git_commit": {
+      "type": "string",
+      "title": "Git Commit"
+     },
+     "dataset": {
+      "$ref": "#/components/schemas/DatasetInfo"
+     },
+     "models": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "type": "object",
+      "title": "Models"
+     },
+     "environment": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "type": "object",
+      "title": "Environment"
+     },
+     "primary_metric": {
+      "type": "string",
+      "title": "Primary Metric"
+     },
+     "variants": {
+      "items": {
+       "$ref": "#/components/schemas/Variant"
+      },
+      "type": "array",
+      "title": "Variants"
+     },
+     "notes": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Notes",
+      "default": []
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "title",
+     "question",
+     "created_at",
+     "git_commit",
+     "dataset",
+     "models",
+     "environment",
+     "primary_metric",
+     "variants"
+    ],
+    "title": "Experiment"
+   },
+   "Formula": {
+    "properties": {
+     "text": {
+      "type": "string",
+      "title": "Text"
+     },
+     "sources": {
+      "items": {
+       "$ref": "#/components/schemas/SourceRef"
+      },
+      "type": "array",
+      "title": "Sources"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "expression": {
+      "type": "string",
+      "title": "Expression"
+     }
+    },
+    "type": "object",
+    "required": [
+     "text",
+     "sources",
+     "name",
+     "expression"
+    ],
+    "title": "Formula"
    },
    "HTTPValidationError": {
     "properties": {
@@ -486,6 +2038,687 @@
     "type": "object",
     "title": "Live"
    },
+   "MaterialCreate": {
+    "properties": {
+     "kind": {
+      "type": "string",
+      "enum": [
+       "summary",
+       "notes",
+       "comparison",
+       "quiz"
+      ],
+      "title": "Kind"
+     },
+     "video_ids": {
+      "items": {
+       "type": "integer"
+      },
+      "type": "array",
+      "maxItems": 50,
+      "minItems": 1,
+      "title": "Video Ids"
+     },
+     "style": {
+      "type": "string",
+      "enum": [
+       "short",
+       "detailed",
+       "sections"
+      ],
+      "title": "Style",
+      "description": "Summaries only",
+      "default": "short"
+     },
+     "difficulty": {
+      "type": "string",
+      "enum": [
+       "easy",
+       "medium",
+       "hard"
+      ],
+      "title": "Difficulty",
+      "description": "Quizzes only",
+      "default": "medium"
+     },
+     "question_count": {
+      "type": "integer",
+      "maximum": 20.0,
+      "minimum": 1.0,
+      "title": "Question Count",
+      "description": "Quizzes only",
+      "default": 5
+     }
+    },
+    "type": "object",
+    "required": [
+     "kind",
+     "video_ids"
+    ],
+    "title": "MaterialCreate"
+   },
+   "MaterialDetail": {
+    "properties": {
+     "id": {
+      "type": "integer",
+      "title": "Id"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "summary",
+       "notes",
+       "comparison",
+       "quiz"
+      ],
+      "title": "Kind"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "options": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Options"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "pending",
+       "ready",
+       "failed"
+      ],
+      "title": "Status"
+     },
+     "error_message": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error Message"
+     },
+     "videos": {
+      "items": {
+       "$ref": "#/components/schemas/VideoRef"
+      },
+      "type": "array",
+      "title": "Videos"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     },
+     "content": {
+      "anyOf": [
+       {
+        "oneOf": [
+         {
+          "$ref": "#/components/schemas/Summary"
+         },
+         {
+          "$ref": "#/components/schemas/Notes"
+         },
+         {
+          "$ref": "#/components/schemas/Comparison"
+         },
+         {
+          "$ref": "#/components/schemas/QuizQuestions"
+         }
+        ],
+        "discriminator": {
+         "propertyName": "kind",
+         "mapping": {
+          "comparison": "#/components/schemas/Comparison",
+          "notes": "#/components/schemas/Notes",
+          "quiz": "#/components/schemas/QuizQuestions",
+          "summary": "#/components/schemas/Summary"
+         }
+        }
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Content"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "kind",
+     "title",
+     "options",
+     "status",
+     "error_message",
+     "videos",
+     "created_at",
+     "content"
+    ],
+    "title": "MaterialDetail"
+   },
+   "MaterialOut": {
+    "properties": {
+     "id": {
+      "type": "integer",
+      "title": "Id"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "summary",
+       "notes",
+       "comparison",
+       "quiz"
+      ],
+      "title": "Kind"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "options": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Options"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "pending",
+       "ready",
+       "failed"
+      ],
+      "title": "Status"
+     },
+     "error_message": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error Message"
+     },
+     "videos": {
+      "items": {
+       "$ref": "#/components/schemas/VideoRef"
+      },
+      "type": "array",
+      "title": "Videos"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "kind",
+     "title",
+     "options",
+     "status",
+     "error_message",
+     "videos",
+     "created_at"
+    ],
+    "title": "MaterialOut"
+   },
+   "MessageCreate": {
+    "properties": {
+     "content": {
+      "type": "string",
+      "maxLength": 2000,
+      "minLength": 1,
+      "title": "Content"
+     },
+     "level": {
+      "type": "string",
+      "enum": [
+       "beginner",
+       "intermediate",
+       "advanced"
+      ],
+      "title": "Level",
+      "default": "intermediate"
+     },
+     "strategy": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "vector",
+         "bm25",
+         "hybrid",
+         "hybrid_reranked"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Strategy"
+     }
+    },
+    "type": "object",
+    "required": [
+     "content"
+    ],
+    "title": "MessageCreate"
+   },
+   "MessageOut": {
+    "properties": {
+     "id": {
+      "type": "integer",
+      "title": "Id"
+     },
+     "role": {
+      "type": "string",
+      "enum": [
+       "user",
+       "assistant"
+      ],
+      "title": "Role"
+     },
+     "content": {
+      "type": "string",
+      "title": "Content"
+     },
+     "outcome": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "answered",
+         "insufficient_evidence"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Outcome"
+     },
+     "not_covered": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Not Covered"
+     },
+     "search_query": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Search Query"
+     },
+     "citations": {
+      "items": {
+       "$ref": "#/components/schemas/CitationOut"
+      },
+      "type": "array",
+      "title": "Citations"
+     },
+     "trace": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/TraceOut"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "role",
+     "content",
+     "outcome",
+     "not_covered",
+     "search_query",
+     "citations",
+     "trace",
+     "created_at"
+    ],
+    "title": "MessageOut"
+   },
+   "NoteOut": {
+    "properties": {
+     "id": {
+      "type": "integer",
+      "title": "Id"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "body": {
+      "type": "string",
+      "title": "Body"
+     },
+     "video_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Video Id"
+     },
+     "start_s": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Start S"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "title",
+     "body",
+     "video_id",
+     "start_s",
+     "created_at"
+    ],
+    "title": "NoteOut"
+   },
+   "NoteWrite": {
+    "properties": {
+     "title": {
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Title"
+     },
+     "body": {
+      "type": "string",
+      "maxLength": 50000,
+      "title": "Body",
+      "default": ""
+     },
+     "video_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Video Id"
+     },
+     "start_s": {
+      "anyOf": [
+       {
+        "type": "number",
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Start S",
+      "description": "A moment in the video"
+     }
+    },
+    "type": "object",
+    "required": [
+     "title"
+    ],
+    "title": "NoteWrite"
+   },
+   "Notes": {
+    "properties": {
+     "kind": {
+      "type": "string",
+      "const": "notes",
+      "title": "Kind",
+      "default": "notes"
+     },
+     "topics": {
+      "items": {
+       "$ref": "#/components/schemas/Section"
+      },
+      "type": "array",
+      "title": "Topics"
+     },
+     "definitions": {
+      "items": {
+       "$ref": "#/components/schemas/Definition"
+      },
+      "type": "array",
+      "title": "Definitions"
+     },
+     "formulas": {
+      "items": {
+       "$ref": "#/components/schemas/Formula"
+      },
+      "type": "array",
+      "title": "Formulas"
+     },
+     "examples": {
+      "items": {
+       "$ref": "#/components/schemas/Example"
+      },
+      "type": "array",
+      "title": "Examples"
+     },
+     "applications": {
+      "items": {
+       "$ref": "#/components/schemas/Point"
+      },
+      "type": "array",
+      "title": "Applications"
+     }
+    },
+    "type": "object",
+    "required": [
+     "topics",
+     "definitions",
+     "formulas",
+     "examples",
+     "applications"
+    ],
+    "title": "Notes"
+   },
+   "PassageOut": {
+    "properties": {
+     "chunk_id": {
+      "type": "integer",
+      "title": "Chunk Id"
+     },
+     "video_id": {
+      "type": "integer",
+      "title": "Video Id"
+     },
+     "youtube_id": {
+      "type": "string",
+      "title": "Youtube Id"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "text": {
+      "type": "string",
+      "title": "Text"
+     },
+     "start_s": {
+      "type": "number",
+      "title": "Start S"
+     },
+     "end_s": {
+      "type": "number",
+      "title": "End S"
+     },
+     "scores": {
+      "additionalProperties": {
+       "$ref": "#/components/schemas/StageScoreOut"
+      },
+      "type": "object",
+      "title": "Scores"
+     }
+    },
+    "type": "object",
+    "required": [
+     "chunk_id",
+     "video_id",
+     "youtube_id",
+     "title",
+     "text",
+     "start_s",
+     "end_s",
+     "scores"
+    ],
+    "title": "PassageOut"
+   },
+   "Point": {
+    "properties": {
+     "text": {
+      "type": "string",
+      "title": "Text"
+     },
+     "sources": {
+      "items": {
+       "$ref": "#/components/schemas/SourceRef"
+      },
+      "type": "array",
+      "title": "Sources"
+     }
+    },
+    "type": "object",
+    "required": [
+     "text",
+     "sources"
+    ],
+    "title": "Point"
+   },
+   "QuestionResult": {
+    "properties": {
+     "selected": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Selected"
+     },
+     "correct_index": {
+      "type": "integer",
+      "title": "Correct Index"
+     },
+     "is_correct": {
+      "type": "boolean",
+      "title": "Is Correct"
+     },
+     "explanation": {
+      "type": "string",
+      "title": "Explanation"
+     },
+     "source": {
+      "$ref": "#/components/schemas/SourceRef"
+     }
+    },
+    "type": "object",
+    "required": [
+     "selected",
+     "correct_index",
+     "is_correct",
+     "explanation",
+     "source"
+    ],
+    "title": "QuestionResult"
+   },
+   "QuizQuestion": {
+    "properties": {
+     "topic": {
+      "type": "string",
+      "title": "Topic"
+     },
+     "question": {
+      "type": "string",
+      "title": "Question"
+     },
+     "options": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Options"
+     }
+    },
+    "type": "object",
+    "required": [
+     "topic",
+     "question",
+     "options"
+    ],
+    "title": "QuizQuestion",
+    "description": "A question without its answer."
+   },
+   "QuizQuestions": {
+    "properties": {
+     "kind": {
+      "type": "string",
+      "const": "quiz",
+      "title": "Kind",
+      "default": "quiz"
+     },
+     "questions": {
+      "items": {
+       "$ref": "#/components/schemas/QuizQuestion"
+      },
+      "type": "array",
+      "title": "Questions"
+     }
+    },
+    "type": "object",
+    "required": [
+     "questions"
+    ],
+    "title": "QuizQuestions"
+   },
    "Ready": {
     "properties": {
      "status": {
@@ -524,6 +2757,204 @@
     ],
     "title": "Ready"
    },
+   "RetrievalConfig": {
+    "properties": {
+     "strategy": {
+      "type": "string",
+      "enum": [
+       "vector",
+       "bm25",
+       "hybrid",
+       "hybrid_reranked"
+      ],
+      "title": "Strategy",
+      "default": "hybrid_reranked"
+     },
+     "top_k": {
+      "type": "integer",
+      "maximum": 30.0,
+      "minimum": 1.0,
+      "title": "Top K",
+      "description": "Passages returned",
+      "default": 6
+     },
+     "candidate_k": {
+      "type": "integer",
+      "maximum": 200.0,
+      "minimum": 1.0,
+      "title": "Candidate K",
+      "description": "Passages taken from each search",
+      "default": 30
+     },
+     "rerank_k": {
+      "type": "integer",
+      "maximum": 100.0,
+      "minimum": 1.0,
+      "title": "Rerank K",
+      "description": "Passages scored by the cross-encoder",
+      "default": 20
+     },
+     "rrf_k0": {
+      "type": "integer",
+      "maximum": 1000.0,
+      "minimum": 1.0,
+      "title": "Rrf K0",
+      "description": "RRF constant",
+      "default": 60
+     },
+     "context_tokens": {
+      "type": "integer",
+      "maximum": 16000.0,
+      "minimum": 200.0,
+      "title": "Context Tokens",
+      "description": "Context budget",
+      "default": 2400
+     },
+     "min_per_video": {
+      "type": "integer",
+      "maximum": 5.0,
+      "minimum": 0.0,
+      "title": "Min Per Video",
+      "description": "Places kept for each selected video, so none is crowded out",
+      "default": 0
+     },
+     "min_cosine": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 1.0,
+        "minimum": -1.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Min Cosine"
+     },
+     "min_rerank_score": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Min Rerank Score"
+     }
+    },
+    "type": "object",
+    "title": "RetrievalConfig"
+   },
+   "SearchRequest": {
+    "properties": {
+     "query": {
+      "type": "string",
+      "maxLength": 2000,
+      "minLength": 1,
+      "title": "Query"
+     },
+     "video_ids": {
+      "items": {
+       "type": "integer"
+      },
+      "type": "array",
+      "maxItems": 50,
+      "minItems": 1,
+      "title": "Video Ids"
+     },
+     "strategy": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "vector",
+         "bm25",
+         "hybrid",
+         "hybrid_reranked"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Strategy"
+     },
+     "top_k": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Top K"
+     }
+    },
+    "type": "object",
+    "required": [
+     "query",
+     "video_ids"
+    ],
+    "title": "SearchRequest"
+   },
+   "SearchResponse": {
+    "properties": {
+     "strategy": {
+      "type": "string",
+      "enum": [
+       "vector",
+       "bm25",
+       "hybrid",
+       "hybrid_reranked"
+      ],
+      "title": "Strategy"
+     },
+     "timings_ms": {
+      "additionalProperties": {
+       "type": "number"
+      },
+      "type": "object",
+      "title": "Timings Ms"
+     },
+     "passages": {
+      "items": {
+       "$ref": "#/components/schemas/PassageOut"
+      },
+      "type": "array",
+      "title": "Passages"
+     }
+    },
+    "type": "object",
+    "required": [
+     "strategy",
+     "timings_ms",
+     "passages"
+    ],
+    "title": "SearchResponse"
+   },
+   "Section": {
+    "properties": {
+     "heading": {
+      "type": "string",
+      "title": "Heading"
+     },
+     "points": {
+      "items": {
+       "$ref": "#/components/schemas/Point"
+      },
+      "type": "array",
+      "title": "Points"
+     }
+    },
+    "type": "object",
+    "required": [
+     "heading",
+     "points"
+    ],
+    "title": "Section"
+   },
    "SegmentOut": {
     "properties": {
      "idx": {
@@ -551,6 +2982,280 @@
      "duration_s"
     ],
     "title": "SegmentOut"
+   },
+   "SessionCreate": {
+    "properties": {
+     "video_ids": {
+      "items": {
+       "type": "integer"
+      },
+      "type": "array",
+      "maxItems": 50,
+      "minItems": 1,
+      "title": "Video Ids"
+     },
+     "title": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 200,
+        "minLength": 1
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Title"
+     }
+    },
+    "type": "object",
+    "required": [
+     "video_ids"
+    ],
+    "title": "SessionCreate"
+   },
+   "SessionOut": {
+    "properties": {
+     "id": {
+      "type": "integer",
+      "title": "Id"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "video_ids": {
+      "items": {
+       "type": "integer"
+      },
+      "type": "array",
+      "title": "Video Ids"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "title",
+     "video_ids",
+     "created_at"
+    ],
+    "title": "SessionOut"
+   },
+   "SettingsOut": {
+    "properties": {
+     "chunking": {
+      "$ref": "#/components/schemas/ChunkConfig"
+     },
+     "retrieval": {
+      "$ref": "#/components/schemas/RetrievalConfig"
+     },
+     "embedding_model": {
+      "type": "string",
+      "title": "Embedding Model"
+     },
+     "reranker_model": {
+      "type": "string",
+      "title": "Reranker Model"
+     },
+     "llm_model": {
+      "type": "string",
+      "title": "Llm Model"
+     },
+     "llm_configured": {
+      "type": "boolean",
+      "title": "Llm Configured",
+      "description": "Whether a key is set. The key is never returned."
+     },
+     "transcript_autofetch_enabled": {
+      "type": "boolean",
+      "title": "Transcript Autofetch Enabled"
+     }
+    },
+    "type": "object",
+    "required": [
+     "chunking",
+     "retrieval",
+     "embedding_model",
+     "reranker_model",
+     "llm_model",
+     "llm_configured",
+     "transcript_autofetch_enabled"
+    ],
+    "title": "SettingsOut"
+   },
+   "SettingsPatch": {
+    "properties": {
+     "chunking": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ChunkConfig"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "retrieval": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/RetrievalConfig"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "SettingsPatch",
+    "description": "Complete replacements. New chunking applies when a video is processed again."
+   },
+   "SourceRef": {
+    "properties": {
+     "video_id": {
+      "type": "integer",
+      "title": "Video Id"
+     },
+     "quote": {
+      "type": "string",
+      "title": "Quote"
+     },
+     "start_s": {
+      "type": "number",
+      "title": "Start S"
+     },
+     "end_s": {
+      "type": "number",
+      "title": "End S"
+     }
+    },
+    "type": "object",
+    "required": [
+     "video_id",
+     "quote",
+     "start_s",
+     "end_s"
+    ],
+    "title": "SourceRef"
+   },
+   "StageScoreOut": {
+    "properties": {
+     "rank": {
+      "type": "integer",
+      "title": "Rank"
+     },
+     "score": {
+      "type": "number",
+      "title": "Score"
+     }
+    },
+    "type": "object",
+    "required": [
+     "rank",
+     "score"
+    ],
+    "title": "StageScoreOut"
+   },
+   "Summary": {
+    "properties": {
+     "kind": {
+      "type": "string",
+      "const": "summary",
+      "title": "Kind",
+      "default": "summary"
+     },
+     "overview": {
+      "$ref": "#/components/schemas/Point"
+     },
+     "sections": {
+      "items": {
+       "$ref": "#/components/schemas/Section"
+      },
+      "type": "array",
+      "title": "Sections"
+     }
+    },
+    "type": "object",
+    "required": [
+     "overview",
+     "sections"
+    ],
+    "title": "Summary"
+   },
+   "TraceOut": {
+    "properties": {
+     "strategy": {
+      "type": "string",
+      "title": "Strategy"
+     },
+     "passages": {
+      "items": {
+       "$ref": "#/components/schemas/PassageOut"
+      },
+      "type": "array",
+      "title": "Passages"
+     },
+     "timings_ms": {
+      "additionalProperties": {
+       "type": "number"
+      },
+      "type": "object",
+      "title": "Timings Ms"
+     },
+     "reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reason"
+     },
+     "level": {
+      "type": "string",
+      "title": "Level"
+     },
+     "llm_model": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Llm Model"
+     },
+     "input_tokens": {
+      "type": "integer",
+      "title": "Input Tokens"
+     },
+     "output_tokens": {
+      "type": "integer",
+      "title": "Output Tokens"
+     }
+    },
+    "type": "object",
+    "required": [
+     "strategy",
+     "passages",
+     "timings_ms",
+     "reason",
+     "level",
+     "llm_model",
+     "input_tokens",
+     "output_tokens"
+    ],
+    "title": "TraceOut",
+    "description": "How an answer was produced."
    },
    "TranscriptOut": {
     "properties": {
@@ -629,6 +3334,38 @@
      "type"
     ],
     "title": "ValidationError"
+   },
+   "Variant": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "config": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Config"
+     },
+     "questions": {
+      "type": "integer",
+      "title": "Questions"
+     },
+     "metrics": {
+      "additionalProperties": {
+       "$ref": "#/components/schemas/Estimate"
+      },
+      "type": "object",
+      "title": "Metrics"
+     }
+    },
+    "type": "object",
+    "required": [
+     "name",
+     "config",
+     "questions",
+     "metrics"
+    ],
+    "title": "Variant"
    },
    "VideoCreate": {
     "properties": {
@@ -757,6 +3494,55 @@
      "created_at"
     ],
     "title": "VideoOut"
+   },
+   "VideoRef": {
+    "properties": {
+     "id": {
+      "type": "integer",
+      "title": "Id"
+     },
+     "youtube_id": {
+      "type": "string",
+      "title": "Youtube Id"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "youtube_id",
+     "title"
+    ],
+    "title": "VideoRef"
+   },
+   "View": {
+    "properties": {
+     "text": {
+      "type": "string",
+      "title": "Text"
+     },
+     "sources": {
+      "items": {
+       "$ref": "#/components/schemas/SourceRef"
+      },
+      "type": "array",
+      "title": "Sources"
+     },
+     "video_id": {
+      "type": "integer",
+      "title": "Video Id"
+     }
+    },
+    "type": "object",
+    "required": [
+     "text",
+     "sources",
+     "video_id"
+    ],
+    "title": "View"
    }
   }
  }
