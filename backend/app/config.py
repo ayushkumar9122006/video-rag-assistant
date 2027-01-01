@@ -25,8 +25,11 @@ class Settings(BaseSettings):
     max_upload_bytes: int = 5_000_000
     max_segments: int = 50_000
 
-    # Speech-to-text for uploaded recordings. Larger models are slower and more accurate.
-    speech_model: str = "small"
+    # Transcripts from video, audio, photos, and YouTube links, written by Gemini.
+    # The key falls back to LLM_API_KEY when that is a Gemini key.
+    gemini_api_key: SecretStr | None = None
+    media_model: str = ""  # empty: use LLM_MODEL
+    media_timeout_s: float = 600.0
     max_media_bytes: int = 1_000_000_000
 
     embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
@@ -48,7 +51,7 @@ class Settings(BaseSettings):
     job_lease_s: int = 120
     job_max_attempts: int = 3
 
-    @field_validator("llm_api_key", mode="before")
+    @field_validator("llm_api_key", "gemini_api_key", mode="before")
     @classmethod
     def _blank_key_is_none(cls, value: object) -> object:
         return None if isinstance(value, str) and not value.strip() else value

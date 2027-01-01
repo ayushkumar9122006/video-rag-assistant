@@ -53,3 +53,8 @@
 - [x] End-to-end browser run, phone layout check, search timings
 - [x] Accessibility audit with `scripts/a11y.mjs` (not tried with a real screen reader)
 - [x] Docker verified; README, API documentation, screenshots
+
+## Added after the plan: AI transcripts (TD-18)
+- [x] YouTube links, direct file links, and uploads; full transcript with download and copy
+- [ ] Try it against the real Gemini service (blocked here: the key is not sent the way this interface needs)
+- [ ] Rebuild and check the Docker images

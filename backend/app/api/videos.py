@@ -103,7 +103,15 @@ Task = Annotated[
     Literal["transcribe", "translate"],
     Form(description="Write the words as spoken, or translated into English"),
 ]
-Recording = Annotated[UploadFile, File(description="A video or audio file")]
+Recording = Annotated[UploadFile, File(description="A video, audio, or image file")]
+
+
+class TranscribeRequest(BaseModel):
+    task: Literal["transcribe", "translate"] = "transcribe"
+
+
+class LinkCreate(TranscribeRequest, VideoCreate):
+    pass
 
 
 @router.post("/videos/upload", status_code=201)
@@ -115,7 +123,7 @@ def add_recording(
     task: Task = "transcribe",
     title: Annotated[str | None, Form(max_length=300)] = None,
 ) -> VideoOut:
-    """Add a video from a file. Its transcript is written from the sound."""
+    """Add a video, audio, or image file. Gemini writes its transcript."""
     received = media.receive(file.file, file.filename or "")
     try:
         video, created = service.add_recording(
@@ -137,13 +145,34 @@ def add_recording(
 def upload_recording(
     video_id: int, session: Db, user: CurrentUser, file: Recording, task: Task = "transcribe"
 ) -> JobOut:
-    """Make the transcript of a video from its sound."""
+    """Make the transcript of a video from a file of it."""
     video = service.get_video(session, user.id, video_id)
     received = media.receive(file.file, file.filename or "")
     try:
         job = service.upload_recording(session, video, received, translate=task == "translate")
     finally:
         received.path.unlink(missing_ok=True)
+    return JobOut.model_validate(job)
+
+
+@router.post("/videos/link", status_code=201)
+def add_link(body: LinkCreate, session: Db, user: CurrentUser, response: Response) -> VideoOut:
+    """Add a video, audio, or image file from a direct link."""
+    video, created = service.add_link(
+        session, user.id, body.url, body.title, translate=body.task == "translate"
+    )
+    if not created:
+        response.status_code = 200
+    return VideoOut.model_validate(video)
+
+
+@router.post("/videos/{video_id}/transcribe", status_code=202)
+def transcribe_youtube(
+    video_id: int, body: TranscribeRequest, session: Db, user: CurrentUser
+) -> JobOut:
+    """Have Gemini watch the YouTube video and write its transcript."""
+    video = service.get_video(session, user.id, video_id)
+    job = service.transcribe_youtube(session, video, translate=body.task == "translate")
     return JobOut.model_validate(job)
 
 

@@ -286,7 +286,7 @@
      "videos"
     ],
     "summary": "Add Recording",
-    "description": "Add a video from a file. Its transcript is written from the sound.",
+    "description": "Add a video, audio, or image file. Gemini writes its transcript.",
     "operationId": "add_recording",
     "requestBody": {
      "content": {
@@ -328,7 +328,7 @@
      "videos"
     ],
     "summary": "Upload Recording",
-    "description": "Make the transcript of a video from its sound.",
+    "description": "Make the transcript of a video from a file of it.",
     "operationId": "upload_recording",
     "parameters": [
      {
@@ -347,6 +347,101 @@
       "multipart/form-data": {
        "schema": {
         "$ref": "#/components/schemas/Body_upload_recording"
+       }
+      }
+     }
+    },
+    "responses": {
+     "202": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/JobOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/videos/link": {
+   "post": {
+    "tags": [
+     "videos"
+    ],
+    "summary": "Add Link",
+    "description": "Add a video, audio, or image file from a direct link.",
+    "operationId": "add_link",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/LinkCreate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/VideoOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/videos/{video_id}/transcribe": {
+   "post": {
+    "tags": [
+     "videos"
+    ],
+    "summary": "Transcribe Youtube",
+    "description": "Have Gemini watch the YouTube video and write its transcript.",
+    "operationId": "transcribe_youtube",
+    "parameters": [
+     {
+      "name": "video_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Video Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/TranscribeRequest"
        }
       }
      }
@@ -1624,7 +1719,7 @@
       "format": "binary",
       "contentMediaType": "application/octet-stream",
       "title": "File",
-      "description": "A video or audio file"
+      "description": "A video, audio, or image file"
      },
      "task": {
       "type": "string",
@@ -1662,7 +1757,7 @@
       "format": "binary",
       "contentMediaType": "application/octet-stream",
       "title": "File",
-      "description": "A video or audio file"
+      "description": "A video, audio, or image file"
      },
      "task": {
       "type": "string",
@@ -2220,6 +2315,42 @@
      "error_message"
     ],
     "title": "JobOut"
+   },
+   "LinkCreate": {
+    "properties": {
+     "url": {
+      "type": "string",
+      "maxLength": 2000,
+      "title": "Url"
+     },
+     "title": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 300,
+        "minLength": 1
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Title"
+     },
+     "task": {
+      "type": "string",
+      "enum": [
+       "transcribe",
+       "translate"
+      ],
+      "title": "Task",
+      "default": "transcribe"
+     }
+    },
+    "type": "object",
+    "required": [
+     "url"
+    ],
+    "title": "LinkCreate"
    },
    "Live": {
     "properties": {
@@ -3453,6 +3584,21 @@
     ],
     "title": "TraceOut",
     "description": "How an answer was produced."
+   },
+   "TranscribeRequest": {
+    "properties": {
+     "task": {
+      "type": "string",
+      "enum": [
+       "transcribe",
+       "translate"
+      ],
+      "title": "Task",
+      "default": "transcribe"
+     }
+    },
+    "type": "object",
+    "title": "TranscribeRequest"
    },
    "TranscriptOut": {
     "properties": {

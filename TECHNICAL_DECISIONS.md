@@ -72,6 +72,17 @@ Transcripts are not in the repository, because their source has no licence that 
 ## TD-17: One table for generated study material
 Summaries, notes, comparisons, and quizzes are created by the same job, polled the same way, and deleted the same way. They are rows of `study_materials` whose `content` is validated by a Pydantic schema for each kind. Separate tables for quiz questions and answers would add joins without adding a query the app needs.
 
+## TD-18: Transcripts written by Gemini
+The owner asked for a full transcript from any video link, video file, or photo, including written text. Gemini can read public YouTube videos from their link, and uploaded audio, video, and images.
+
+**Decision:** Gemini writes these transcripts (`source = "ai"`). The owner chose this on 2027-01-01 over a local speech model, which could not read YouTube links or on-screen text.
+
+**This changes a rule.** Timestamps come from stored segments, but for AI transcripts those stored times are estimates made by a language model. The app labels them approximate. Answers still cite stored segments only, and the model that answers never produces a time.
+
+- Each line of Gemini's answer is parsed; other lines are ignored. A cut-off answer is continued from its last moment, and a video that cannot be finished fails instead of being stored in part.
+- Other sites: direct file links only. Private network addresses are refused, and there is no scraping or signing in.
+- Uploaded files are deleted from Google after use.
+
 ## Changes from PLAN.md
 
 | Plan | Change | Why |

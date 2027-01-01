@@ -29,7 +29,14 @@ docker compose up --build
 
 Open http://localhost:8080. The first start downloads about 200 MB of models.
 
-To add a video, paste its link and upload its transcript as SRT, VTT, or JSON. Automatic transcript fetching exists but is off by default, because it uses unofficial access to YouTube ([TD-03](TECHNICAL_DECISIONS.md#td-03-transcript-sources)).
+To add a video, paste a YouTube link or a direct link to a video, audio, or image file, or upload the file. Google's Gemini then writes the transcript, in the spoken language or in English, including text shown on screen. You can download or copy the full transcript. For a YouTube video you can upload your own SRT, VTT, or JSON captions instead.
+
+**About AI transcripts** ([TD-18](TECHNICAL_DECISIONS.md#td-18-transcripts-written-by-gemini)):
+
+- The times are approximate, and the words can contain mistakes. The app says so beside the transcript.
+- The video or file is sent to Google, and may use up quota or cost money.
+- YouTube videos must be public. Web pages with a player, other than YouTube, are not supported.
+- **Not yet tried against the real Gemini service.** The request handling is tested with stand-in replies.
 
 <details>
 <summary>Run without Docker</summary>
@@ -62,7 +69,10 @@ Settings are environment variables, or lines in `.env`, which Git ignores.
 | `LLM_MODEL` | `gemini-3.5-flash-lite` | Model name |
 | `LLM_BASE_URL` | Gemini | Any OpenAI-compatible endpoint |
 | `DATABASE_URL` | local `yti` | PostgreSQL connection |
-| `TRANSCRIPT_AUTOFETCH_ENABLED` | `false` | Automatic transcripts, see above |
+| `GEMINI_API_KEY` | – | Key for AI transcripts. Empty: `LLM_API_KEY`, if that is a Gemini key |
+| `MEDIA_MODEL` | `LLM_MODEL` | Gemini model that writes transcripts |
+| `MAX_MEDIA_BYTES` | 1 GB | Largest uploaded or downloaded file |
+| `TRANSCRIPT_AUTOFETCH_ENABLED` | `false` | Fetch YouTube captions, unofficially ([TD-03](TECHNICAL_DECISIONS.md#td-03-transcript-sources)) |
 
 Search and chunking options are on the Settings page. On Google's free tier, prompts may be used to improve Google's products.
 
@@ -124,6 +134,7 @@ The backend serves a REST API under `/api/v1`. Interactive documentation is at h
 | Path | Purpose |
 |---|---|
 | `/videos`, `/videos/{id}/transcript` | Library and transcripts |
+| `/videos/upload`, `/videos/link`, `/videos/{id}/transcribe` | AI transcripts |
 | `/search` | Passages without an answer |
 | `/sessions`, `/sessions/{id}/messages` | Chat |
 | `/materials`, `/materials/{id}/attempts` | Summaries, notes, comparisons, quizzes |
@@ -134,12 +145,12 @@ The backend serves a REST API under `/api/v1`. Interactive documentation is at h
 ## Limitations
 
 - The benchmark questions were written by an AI model and checked by one person. They share wording with the lectures, which favours keyword search.
-- Transcripts usually have to be uploaded by hand.
-- Only speech is searched. Anything shown on screen but not said is invisible.
+- AI transcripts have approximate times and can be wrong. Uploaded captions are exact.
+- Uploaded captions hold speech only. AI transcripts add on-screen text, but not diagrams or actions.
 - Answers and quizzes can still misread a passage. Check the linked moment for anything important.
-- Tested with English captions only.
+- Search quality was tested with English captions only.
 
-**Possible next steps:** human review of the benchmark, official captions for videos you own, speech-to-text for your own recordings, search over on-screen text, and accounts.
+**Possible next steps:** official captions for videos you own, descriptions of diagrams, and accounts.
 
 ## Development
 

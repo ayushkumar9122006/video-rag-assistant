@@ -1,4 +1,4 @@
-"""Allow transcripts made by speech-to-text.
+"""Allow transcripts made by an AI model from the media.
 
 Revision ID: 0005
 Revises: 0004
@@ -20,9 +20,9 @@ def _sources(values: str) -> None:
 
 
 def upgrade() -> None:
-    _sources("'upload', 'autofetch', 'speech'")
+    _sources("'upload', 'autofetch', 'ai'")
 
 
 def downgrade() -> None:
-    op.execute("DELETE FROM transcripts WHERE source = 'speech'")
+    op.execute("DELETE FROM transcripts WHERE source = 'ai'")
     _sources("'upload', 'autofetch'")

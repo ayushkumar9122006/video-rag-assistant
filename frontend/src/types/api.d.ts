@@ -109,7 +109,7 @@ export interface paths {
         put?: never;
         /**
          * Add Recording
-         * @description Add a video from a file. Its transcript is written from the sound.
+         * @description Add a video, audio, or image file. Gemini writes its transcript.
          */
         post: operations["add_recording"];
         delete?: never;
@@ -128,10 +128,50 @@ export interface paths {
         get?: never;
         /**
          * Upload Recording
-         * @description Make the transcript of a video from its sound.
+         * @description Make the transcript of a video from a file of it.
          */
         put: operations["upload_recording"];
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/videos/link": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Add Link
+         * @description Add a video, audio, or image file from a direct link.
+         */
+        post: operations["add_link"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/videos/{video_id}/transcribe": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Transcribe Youtube
+         * @description Have Gemini watch the YouTube video and write its transcript.
+         */
+        post: operations["transcribe_youtube"];
         delete?: never;
         options?: never;
         head?: never;
@@ -518,7 +558,7 @@ export interface components {
             /**
              * File
              * Format: binary
-             * @description A video or audio file
+             * @description A video, audio, or image file
              */
             file: string;
             /**
@@ -536,7 +576,7 @@ export interface components {
             /**
              * File
              * Format: binary
-             * @description A video or audio file
+             * @description A video, audio, or image file
              */
             file: string;
             /**
@@ -776,6 +816,19 @@ export interface components {
             error_code: string | null;
             /** Error Message */
             error_message: string | null;
+        };
+        /** LinkCreate */
+        LinkCreate: {
+            /** Url */
+            url: string;
+            /** Title */
+            title?: string | null;
+            /**
+             * Task
+             * @default transcribe
+             * @enum {string}
+             */
+            task: "transcribe" | "translate";
         };
         /** Live */
         Live: {
@@ -1246,6 +1299,15 @@ export interface components {
             /** Output Tokens */
             output_tokens: number;
         };
+        /** TranscribeRequest */
+        TranscribeRequest: {
+            /**
+             * Task
+             * @default transcribe
+             * @enum {string}
+             */
+            task: "transcribe" | "translate";
+        };
         /** TranscriptOut */
         TranscriptOut: {
             /** Source */
@@ -1612,6 +1674,74 @@ export interface operations {
         requestBody: {
             content: {
                 "multipart/form-data": components["schemas"]["Body_upload_recording"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JobOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_link: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LinkCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VideoOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    transcribe_youtube: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                video_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TranscribeRequest"];
             };
         };
         responses: {

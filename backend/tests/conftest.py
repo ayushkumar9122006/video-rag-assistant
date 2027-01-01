@@ -13,6 +13,7 @@ DB_NAME = f"yti_test_{os.environ.get('PYTEST_XDIST_WORKER', 'main')}"
 # Set before the app reads its settings. Tests must never see a developer's .env values.
 os.environ["DATABASE_URL"] = BASE_URL.set(database=DB_NAME).render_as_string(hide_password=False)
 os.environ["LLM_API_KEY"] = ""
+os.environ["GEMINI_API_KEY"] = ""
 os.environ["WARM_MODELS"] = "false"
 os.environ["TRANSCRIPT_AUTOFETCH_ENABLED"] = "false"
 

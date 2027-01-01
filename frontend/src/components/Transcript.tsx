@@ -1,10 +1,31 @@
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { api, type Video } from "../services/api";
-import { useAnnounceCount } from "../services/announce";
+import { announce, useAnnounceCount } from "../services/announce";
+import { isImage } from "../services/media";
+import { formatTime } from "../services/time";
 import { usePlayer } from "./player";
 import { Timestamp } from "./Timestamp";
-import { ErrorNote, inputClass, Loading } from "./ui";
+import { Button, ErrorNote, inputClass, Loading } from "./ui";
+
+interface Line {
+  start_s: number;
+  text: string;
+}
+
+/** The whole transcript as text, whatever is filtered on screen. */
+export function asText(lines: Line[], timed: boolean): string {
+  return lines.map((l) => (timed ? `[${formatTime(l.start_s)}] ${l.text}` : l.text)).join("\n");
+}
+
+function download(name: string, text: string) {
+  const url = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `${name.replace(/[\\/:*?"<>|]+/g, " ").trim()} transcript.txt`;
+  link.click();
+  URL.revokeObjectURL(url);
+}
 
 export function Transcript({ video }: { video: Video }) {
   const query = useQuery({ queryKey: ["transcript", video.id], queryFn: () => api.transcript(video.id) });
@@ -39,8 +60,32 @@ export function Transcript({ video }: { video: Video }) {
 
   if (query.isPending) return <Loading label="Loading transcript…" />;
   if (query.isError) return <ErrorNote error={query.error} onRetry={() => query.refetch()} />;
+  const timed = !isImage(video.youtube_id);
+  const full = () => asText(segments!, timed);
   return (
     <div>
+      {query.data.source === "ai" && (
+        <p className="mb-3 text-sm text-muted">
+          Written by AI from the {timed ? "video or sound" : "picture"}. It can contain mistakes
+          {timed && ", and the times are approximate"}.
+        </p>
+      )}
+      <div className="mb-3 flex flex-wrap gap-2">
+        <Button variant="secondary" onClick={() => download(video.title, full())}>
+          Download transcript
+        </Button>
+        <Button
+          variant="secondary"
+          onClick={() =>
+            navigator.clipboard.writeText(full()).then(
+              () => announce("Transcript copied"),
+              () => announce("The transcript could not be copied"),
+            )
+          }
+        >
+          Copy
+        </Button>
+      </div>
       <input
         type="search"
         aria-label="Filter transcript"

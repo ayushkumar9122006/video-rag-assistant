@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRef } from "react";
-import { api, type Video } from "../services/api";
+import { api, type Task, type Video } from "../services/api";
+import { isUpload } from "../services/media";
 import { Badge, Button, ErrorNote } from "./ui";
 
 export const isWorking = (v?: Video) => v?.status === "queued" || v?.status === "processing";
@@ -28,6 +29,7 @@ export function VideoStatus({ video }: { video: Video }) {
 
 const STAGES: Record<string, string> = {
   transcript: "Reading the transcript",
+  transcribing: "Writing the transcript with AI. Long videos take several minutes",
   chunking: "Splitting it into passages",
   embedding: "Building the search index",
   indexing: "Saving the index",
@@ -71,13 +73,16 @@ export function VideoSetup({ video }: { video: Video }) {
   const input = useRef<HTMLInputElement>(null);
   const upload = useMutation({ mutationFn: (file: File) => api.uploadTranscript(video.id, file), onSuccess: refresh });
   const retry = useMutation({ mutationFn: () => api.reindex(video.id), onSuccess: refresh });
+  const write = useMutation({ mutationFn: (task: Task) => api.transcribe(video.id, task), onSuccess: refresh });
 
   if (isWorking(video)) return <JobProgress video={video} />;
   return (
     <div className="space-y-3 text-sm">
       {video.error_message && <ErrorNote error={video.error_message} />}
       <p className="text-muted">
-        Upload this video’s captions as an SRT, VTT, or JSON file. Use captions you have the right to use.
+        {isUpload(video.youtube_id)
+          ? "You can upload a transcript of this file as SRT, VTT, or JSON."
+          : "Have Gemini watch the video and write the transcript, or upload captions (SRT, VTT, or JSON) that you have the right to use. Times written by AI are approximate."}
       </p>
       <div className="flex flex-wrap gap-2">
         <input
@@ -93,7 +98,17 @@ export function VideoSetup({ video }: { video: Video }) {
             e.target.value = "";
           }}
         />
-        <Button busy={upload.isPending} onClick={() => input.current?.click()}>
+        {!isUpload(video.youtube_id) && (
+          <>
+            <Button busy={write.isPending} onClick={() => write.mutate("transcribe")}>
+              Write transcript with AI
+            </Button>
+            <Button variant="secondary" disabled={write.isPending} onClick={() => write.mutate("translate")}>
+              Write it in English
+            </Button>
+          </>
+        )}
+        <Button variant="secondary" busy={upload.isPending} onClick={() => input.current?.click()}>
           Upload transcript
         </Button>
         {video.status === "failed" && (
@@ -102,7 +117,7 @@ export function VideoSetup({ video }: { video: Video }) {
           </Button>
         )}
       </div>
-      <ErrorNote error={upload.error ?? retry.error} />
+      <ErrorNote error={upload.error ?? retry.error ?? write.error} />
     </div>
   );
 }

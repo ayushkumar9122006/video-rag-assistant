@@ -101,3 +101,11 @@
 ## 2027-01-01: Benchmark review
 
 **Done.** The owner reviewed the 212 questions and marked every one correct. All experiments were rerun. Every retrieval score is unchanged; timings differ, with reranked search at about 1 s on average against 0.7 s before. The answer-quality run reused saved model replies.
+
+## 2027-01-01: AI transcripts
+
+**Done.** At the owner's request, Gemini writes transcripts from YouTube links, direct file links, and uploaded video, audio, and photos (TD-18). The transcript can be downloaded or copied. Uploaded recordings play in the app. The unfinished local speech-to-text code was replaced.
+
+**Checked.** Backend and frontend tests, with stand-in Gemini replies. In a real browser: the existing end-to-end run, the accessibility audit, and uploading a short sound file, whose playback, error message, and removal worked.
+
+**Not verified.** Any real Gemini transcript: this environment's key was refused (401) by Gemini's own interface. The quality of transcripts and times, long videos, and the Docker images after this change.

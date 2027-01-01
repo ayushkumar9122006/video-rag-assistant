@@ -31,7 +31,7 @@ export function Dashboard() {
             {videos.isPending && <Loading />}
             <ErrorNote error={videos.error} onRetry={() => videos.refetch()} />
             {videos.data?.length === 0 && (
-              <Empty title="Start with one lecture">Paste a YouTube link and add its captions file.</Empty>
+              <Empty title="Start with one lecture">Paste a link, or upload a video, audio file, or photo.</Empty>
             )}
             <List>
               {videos.data?.slice(0, 5).map((v) => (

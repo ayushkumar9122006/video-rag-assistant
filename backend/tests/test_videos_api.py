@@ -1,12 +1,13 @@
 import json
 
 import pytest
+from pydantic import SecretStr
 
 from app import worker
 from app.config import get_settings
 from app.errors import AppError
 from app.ingestion.autofetch import FetchedTranscript
-from app.ingestion.speech import Transcription
+from app.ingestion.gemini import Transcription
 from app.ingestion.youtube import VideoMetadata
 from app.preprocessing.types import Segment
 from app.services import ingest, videos
@@ -124,17 +125,24 @@ def test_autofetch_success_and_failure(client, monkeypatch):
 
 @pytest.fixture
 def speech(monkeypatch):
-    """Replace the speech model. Records how it was called."""
+    """Replace Gemini. Records how it was called."""
     calls = []
 
-    def fake(path, *, model, translate, progress):
-        calls.append({"bytes": path.read_bytes(), "translate": translate})
+    def answer(source, translate, progress):
+        calls.append({"source": source, "translate": translate})
         progress(0.5)
-        progress(1.0)
         language = "en" if translate else "hi"
         return Transcription([Segment("A parser shapes the output.", 1.5, 4.0)], language)
 
-    monkeypatch.setattr(ingest, "transcribe", fake)
+    def from_file(path, mime_type, *, translate, progress):
+        return answer((path.read_bytes(), mime_type), translate, progress)
+
+    def from_youtube(youtube_id, *, translate, progress):
+        return answer(youtube_id, translate, progress)
+
+    monkeypatch.setattr(get_settings(), "gemini_api_key", SecretStr("test-key"))
+    monkeypatch.setattr(ingest.gemini, "from_file", from_file)
+    monkeypatch.setattr(ingest.gemini, "from_youtube", from_youtube)
     return calls
 
 
@@ -152,9 +160,9 @@ def test_a_recording_is_transcribed_and_can_be_played(client, speech):
     assert status(client, video["id"]) == "ready"
 
     transcript = client.get(f"/api/v1/videos/{video['id']}/transcript").json()
-    assert (transcript["source"], transcript["language"]) == ("speech", "en")
+    assert (transcript["source"], transcript["language"]) == ("ai", "en")
     assert transcript["segments"][0]["start_s"] == 1.5
-    assert speech == [{"bytes": b"sound", "translate": True}]
+    assert speech == [{"source": (b"sound", "video/mp4"), "translate": True}]
 
     part = client.get(f"/api/v1/media/{video['youtube_id']}", headers={"Range": "bytes=1-3"})
     assert (part.status_code, part.content, part.headers["content-type"]) == (
@@ -185,7 +193,7 @@ def test_a_recording_for_a_youtube_video_replaces_its_transcript(client, speech)
     assert worker.run_once()
 
     transcript = client.get(f"/api/v1/videos/{video_id}/transcript").json()
-    assert (transcript["source"], transcript["language"]) == ("speech", "hi")
+    assert (transcript["source"], transcript["language"]) == ("ai", "hi")
     assert status(client, video_id) == "ready"
     # YouTube plays it, so the file is not kept.
     assert not (get_settings().data_dir / "media" / str(video_id)).exists()
@@ -195,7 +203,7 @@ def test_a_failed_transcription_can_be_retried(client, speech, monkeypatch):
     def broken(*args, **kwargs):
         raise AppError("no_speech", "No speech was found in this recording.")
 
-    monkeypatch.setattr(ingest, "transcribe", broken)
+    monkeypatch.setattr(ingest.gemini, "from_file", broken)
     video_id = send(client).json()["id"]
     assert worker.run_once()
     assert status(client, video_id) == "failed"
@@ -209,3 +217,40 @@ def test_recording_uploads_are_checked(client, monkeypatch):
     assert send(client).status_code == 413
     assert client.get("/api/v1/videos").json() == []
     assert list((get_settings().data_dir / "media").rglob("*.*")) == []
+
+
+def test_a_youtube_video_is_transcribed_from_its_link(client, speech):
+    video_id = add(client).json()["id"]
+    response = client.post(f"/api/v1/videos/{video_id}/transcribe", json={})
+    assert response.status_code == 202
+    assert worker.run_once()
+    assert status(client, video_id) == "ready"
+    assert speech == [
+        {
+            "source": client.get(f"/api/v1/videos/{video_id}").json()["youtube_id"],
+            "translate": False,
+        }
+    ]
+
+
+def test_without_a_gemini_key_nothing_is_queued(client):
+    video_id = add(client).json()["id"]
+    for response in (
+        client.post(f"/api/v1/videos/{video_id}/transcribe", json={}),
+        send(client),
+        client.post("/api/v1/videos/link", json={"url": "https://example.com/a.mp4"}),
+    ):
+        assert response.json()["error"]["code"] == "media_not_configured"
+    assert status(client, video_id) == "needs_transcript"
+
+
+def test_a_direct_link_is_downloaded(client, speech, monkeypatch):
+    def fetch(url, types):
+        yield "Talk.mp3", iter([b"so", b"und"])
+
+    monkeypatch.setattr(videos.remote, "fetch", fetch)
+    response = client.post("/api/v1/videos/link", json={"url": "https://example.com/Talk.mp3"})
+    assert response.status_code == 201
+    assert response.json()["youtube_id"].startswith("~a")
+    assert worker.run_once()
+    assert speech[0]["source"] == (b"sound", "audio/mpeg")

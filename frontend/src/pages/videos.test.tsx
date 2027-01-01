@@ -2,6 +2,7 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { App } from "../App";
+import { asText } from "../components/Transcript";
 import { formatTime } from "../services/time";
 import { fakeYouTube, transcript, video } from "../test/fixtures";
 import { apiError, mockApi, renderApp } from "../test/render";
@@ -36,13 +37,44 @@ describe("library", () => {
 });
 
 describe("add video", () => {
-  it("rejects other sites before calling the server", async () => {
+  it("rejects text that is not a link before calling the server", async () => {
     const calls = mockApi({});
     renderApp(<App />, "/add");
-    await userEvent.type(screen.getByLabelText("YouTube link"), "https://example.com/x");
+    await userEvent.type(screen.getByLabelText(/^Link/), "my lecture");
     await userEvent.click(screen.getByRole("button", { name: "Add video" }));
-    expect(screen.getByRole("alert")).toHaveTextContent("Enter a link to a YouTube video");
+    expect(screen.getByRole("alert")).toHaveTextContent("Enter a link that starts with");
     expect(calls).toHaveLength(0);
+  });
+
+  it("asks for an AI transcript unless captions are supplied", async () => {
+    fakeYouTube();
+    const waiting = { ...video, status: "needs_transcript" };
+    const calls = mockApi({
+      "POST /videos": waiting,
+      "POST /videos/1/transcribe": {},
+      "GET /videos/1": video,
+      "GET /videos/1/transcript": transcript,
+    });
+    renderApp(<App />, "/add");
+    await userEvent.type(screen.getByLabelText(/^Link/), "https://youtu.be/aircAruvnKk");
+    await userEvent.click(screen.getByRole("button", { name: "Add video" }));
+    expect(await screen.findByRole("heading", { name: "Neural networks" })).toBeVisible();
+    expect(calls.map((c) => c.key)).toContain("POST /videos/1/transcribe");
+  });
+
+  it("sends another site's link to be downloaded", async () => {
+    const recording = { ...video, youtube_id: "~a123456789" };
+    const calls = mockApi({
+      "POST /videos/link": recording,
+      "GET /videos/1": recording,
+      "GET /videos/1/transcript": { ...transcript, source: "ai" },
+    });
+    renderApp(<App />, "/add");
+    await userEvent.type(screen.getByLabelText(/^Link/), "https://example.com/talk.mp3");
+    await userEvent.click(screen.getByRole("button", { name: "Add video" }));
+    expect(await screen.findByText(/times are approximate/)).toBeVisible();
+    expect(screen.getByLabelText("Uploaded recording")).toHaveAttribute("src", "/api/v1/media/~a123456789");
+    expect(calls.map((c) => c.key)).toContain("POST /videos/link");
   });
 
   it("adds the video, uploads its transcript, and opens it", async () => {
@@ -54,7 +86,8 @@ describe("add video", () => {
       "GET /videos/1/transcript": transcript,
     });
     renderApp(<App />, "/add");
-    await userEvent.type(screen.getByLabelText("YouTube link"), "https://youtu.be/aircAruvnKk");
+    await userEvent.type(screen.getByLabelText(/^Link/), "https://youtu.be/aircAruvnKk");
+    await userEvent.selectOptions(screen.getByRole("combobox"), "file");
     await userEvent.upload(screen.getByLabelText(/Transcript file/), new File(["x"], "a.srt"));
     await userEvent.click(screen.getByRole("button", { name: "Add video" }));
     expect(await screen.findByRole("heading", { name: "Neural networks" })).toBeVisible();
@@ -64,7 +97,7 @@ describe("add video", () => {
   it("shows server errors", async () => {
     mockApi({ "POST /videos": apiError(422, "video_unavailable", "This video is private.") });
     renderApp(<App />, "/add");
-    await userEvent.type(screen.getByLabelText("YouTube link"), "aircAruvnKk");
+    await userEvent.type(screen.getByLabelText(/^Link/), "aircAruvnKk");
     await userEvent.click(screen.getByRole("button", { name: "Add video" }));
     expect(await screen.findByRole("alert")).toHaveTextContent("This video is private.");
   });
@@ -98,4 +131,11 @@ it("formats times without rounding up", () => {
 it("recognises YouTube hosts only", () => {
   expect(looksLikeYouTube("youtube.com/watch?v=aircAruvnKk")).toBe(true);
   expect(looksLikeYouTube("https://youtube.com.evil.com/x")).toBe(false);
+});
+
+describe("full transcript", () => {
+  it("is written out with its times", () => {
+    expect(asText(transcript.segments, true)).toBe("[0:04] This is a 3.\n[1:15] Neurons hold a number.");
+    expect(asText(transcript.segments, false)).toBe("This is a 3.\nNeurons hold a number.");
+  });
 });

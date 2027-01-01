@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { isImage } from "../services/media";
 import { formatTime } from "../services/time";
 import { usePlayer } from "./player";
 
@@ -15,8 +16,10 @@ const chip =
 /** A time that seeks the player here, or opens the video's workspace from anywhere else. */
 export function Timestamp({ moment, showTitle }: { moment: Moment; showTitle?: boolean }) {
   const player = usePlayer();
-  const time = formatTime(moment.start);
-  const label = `Play ${time} ${moment.title}`;
+  // A picture has no timeline.
+  const picture = isImage(moment.youtubeId);
+  const time = picture ? "Photo" : formatTime(moment.start);
+  const label = `${picture ? "Show" : "Play"} ${time} ${moment.title}`;
   const content = (
     <>
       <span>{time}</span>{" "}

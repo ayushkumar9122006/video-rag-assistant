@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session
 from app.config import get_settings
 from app.database.models import Job, LibraryItem, Video
 from app.errors import AppError, NotFound
+from app.ingestion import gemini, remote
 from app.ingestion.captions import parse_transcript
 from app.ingestion.youtube import fetch_metadata, parse_video_id
 from app.jobs import queue
@@ -89,8 +90,31 @@ def upload_transcript(session: Session, video: Video, raw: bytes, language: str)
 def upload_recording(
     session: Session, video: Video, received: media.Received, *, translate: bool
 ) -> Job:
+    gemini.api_key()  # fail now if no key is set, not later in the worker
     media.store(video.id, received, translate=translate)
     return queue_ingestion(session, video)
+
+
+def transcribe_youtube(session: Session, video: Video, *, translate: bool) -> Job:
+    if media.is_upload(video.youtube_id):
+        raise AppError("not_youtube", "Upload the file again to transcribe it.", 409)
+    gemini.api_key()
+    media.request(video.id, translate=translate)
+    return queue_ingestion(session, video)
+
+
+def add_link(
+    session: Session, user_id: int, url: str, title: str | None, *, translate: bool
+) -> tuple[Video, bool]:
+    """Add a file from a direct link on another site."""
+    gemini.api_key()
+    for name, blocks in remote.fetch(url, media.TYPES):
+        received = media.receive(blocks, name)
+        try:
+            return add_recording(session, user_id, received, name, title, translate=translate)
+        finally:
+            received.path.unlink(missing_ok=True)
+    raise AppError("link_refused", "The file could not be downloaded.", 422)
 
 
 def add_recording(

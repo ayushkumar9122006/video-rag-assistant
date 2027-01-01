@@ -8,9 +8,9 @@ from app.config import get_settings
 from app.database.models import Video
 from app.database.session import session_scope
 from app.errors import AppError
+from app.ingestion import gemini
 from app.ingestion.autofetch import fetch_transcript
 from app.ingestion.captions import validate
-from app.ingestion.speech import transcribe
 from app.services import media
 from app.services.indexing import build_active_index
 from app.services.transcripts import active_transcript, save_transcript
@@ -19,23 +19,23 @@ log = logging.getLogger(__name__)
 Report = Callable[[str, float], None]
 
 
-def _transcribe(video_id: int, translate: bool, report: Report) -> int:
-    """Write down what is said in the uploaded recording."""
+def _transcribe(video_id: int, youtube_id: str, translate: bool, report: Report) -> int:
+    """Have Gemini write down the uploaded file, or the YouTube video."""
     settings = get_settings()
-    path = media.recording(video_id)
-    if path is None:
-        raise AppError("needs_transcript", "Upload the recording again.")
-    shown = 0.0
 
     def progress(done: float) -> None:
-        nonlocal shown
-        # Each report is a database write, so not one per sentence.
-        if done - shown >= 0.02:
-            shown = done
-            report("speech", 0.05 + 0.5 * done)
+        report("transcribing", 0.05 + 0.5 * done)
 
-    report("speech", 0.05)
-    result = transcribe(path, model=settings.speech_model, translate=translate, progress=progress)
+    report("transcribing", 0.05)
+    path = media.recording(video_id)
+    if path is not None:
+        result = gemini.from_file(
+            path, media.TYPES[path.suffix], translate=translate, progress=progress
+        )
+    elif not media.is_upload(youtube_id):
+        result = gemini.from_youtube(youtube_id, translate=translate, progress=progress)
+    else:
+        raise AppError("needs_transcript", "Upload the file again.")
     segments = validate(result.segments, settings.max_segments)
     with session_scope() as session:
         video = session.get(Video, video_id)
@@ -45,7 +45,7 @@ def _transcribe(video_id: int, translate: bool, report: Report) -> int:
             session,
             video,
             segments,
-            source="speech",
+            source="ai",
             language=result.language,
             is_generated=True,
         )
@@ -68,7 +68,7 @@ def _ensure_transcript(video_id: int, report: Report) -> int:
         if request is None and (transcript := active_transcript(session, video_id)):
             return transcript.id
     if request is not None:
-        return _transcribe(video_id, request["translate"], report)
+        return _transcribe(video_id, youtube_id, request["translate"], report)
     if not settings.transcript_autofetch_enabled or media.is_upload(youtube_id):
         raise AppError("needs_transcript", "Upload a transcript for this video.")
     fetched = fetch_transcript(youtube_id, settings.transcript_languages)
@@ -96,7 +96,7 @@ def run(payload: dict[str, Any], report: Report) -> None:
                 return
             latest = active_transcript(session, video_id)
             # Go again if a new transcript was uploaded while this one was being indexed.
-            # The same goes for a recording uploaded in the meantime.
+            # The same goes for a file or transcription asked for in the meantime.
             if media.pending(video_id) is None and (latest is None or latest.id == transcript_id):
                 video.status = "ready"
                 return
@@ -110,7 +110,7 @@ def on_failure(payload: dict[str, Any], code: str, message: str) -> None:
             return
         has_transcript = (
             active_transcript(session, video.id) is not None
-            or media.pending(video.id) is not None  # the recording is kept, so it can be retried
+            or media.pending(video.id) is not None  # the request is kept, so it can be retried
         )
         video.status = "failed" if has_transcript else "needs_transcript"
         video.error_code, video.error_message = code, message

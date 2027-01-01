@@ -1,4 +1,5 @@
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { isImage, isUpload, mediaUrl } from "../services/media";
 import { loadYouTube, type YTPlayer } from "../services/youtube";
 import { ErrorNote } from "./ui";
 
@@ -44,6 +45,8 @@ export function PlayerProvider({
 
   const seekTo = useCallback((id: string, seconds: number) => {
     const sameVideo = currentRef.current === id;
+    // A file needs its own player element, so wait for the new one.
+    if (!sameVideo && (isUpload(id) || isUpload(currentRef.current))) player.current = null;
     currentRef.current = id;
     setCurrent(id);
     if (!player.current) {
@@ -69,6 +72,58 @@ export function PlayerProvider({
 export function Player() {
   const state = useContext(Context);
   if (!state) throw new Error("Player must be inside PlayerProvider");
+  const key = state.youtubeId;
+  if (isImage(key)) {
+    return (
+      <div id="video-player">
+        <img src={mediaUrl(key)} alt="The uploaded picture" className="w-full rounded-xl border border-line" />
+      </div>
+    );
+  }
+  return isUpload(key) ? <FilePlayer key={key} state={state} /> : <YouTubePlayer state={state} />;
+}
+
+/** Plays an uploaded file, behaving like the YouTube player. */
+function FilePlayer({ state }: { state: PlayerState }) {
+  const { attach, startAt, youtubeId } = state;
+  const element = useRef<HTMLVideoElement>(null);
+  const start = useRef(startAt);
+
+  useEffect(() => {
+    const media = element.current!;
+    const play = () => void media.play()?.catch(() => undefined);
+    const go = ({ startSeconds = 0 }) => {
+      media.currentTime = startSeconds;
+      play();
+    };
+    if (start.current) media.currentTime = start.current;
+    attach({
+      seekTo: (seconds) => void (media.currentTime = seconds),
+      playVideo: play,
+      cueVideoById: go,
+      loadVideoById: go,
+      getCurrentTime: () => media.currentTime,
+      destroy: () => undefined,
+    });
+    return () => attach(null);
+  }, [attach]);
+
+  return (
+    <div id="video-player">
+      {/* The transcript beside the player serves as the captions. */}
+      <video
+        ref={element}
+        src={mediaUrl(youtubeId)}
+        controls
+        preload="metadata"
+        aria-label="Uploaded recording"
+        className={`w-full rounded-xl bg-black ${youtubeId.startsWith("~a") ? "h-14" : "aspect-video"}`}
+      />
+    </div>
+  );
+}
+
+function YouTubePlayer({ state }: { state: PlayerState }) {
   const { attach } = state;
   const holder = useRef<HTMLDivElement>(null);
   const [error, setError] = useState<string>();

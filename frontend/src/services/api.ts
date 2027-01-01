@@ -23,12 +23,22 @@ export type Experiment = Schema["Experiment"];
 const get = <T>(path: string) => request<T>("GET", path);
 const post = <T>(path: string, body?: unknown) => request<T>("POST", path, body);
 
+export type Task = Schema["TranscribeRequest"]["task"];
+
 export const api = {
   health: () => get<Schema["Ready"]>("/health/ready"),
 
   videos: () => get<Video[]>("/videos"),
   video: (id: number) => get<Video>(`/videos/${id}`),
   addVideo: (body: Schema["VideoCreate"]) => post<Video>("/videos", body),
+  addLink: (body: Schema["LinkCreate"]) => post<Video>("/videos/link", body),
+  addRecording: (file: File, task: Task) => {
+    const form = new FormData();
+    form.set("file", file);
+    form.set("task", task);
+    return request<Video>("POST", "/videos/upload", form);
+  },
+  transcribe: (id: number, task: Task) => post<Schema["JobOut"]>(`/videos/${id}/transcribe`, { task }),
   deleteVideo: (id: number) => request<void>("DELETE", `/videos/${id}`),
   reindex: (id: number) => post<Schema["JobOut"]>(`/videos/${id}/reindex`),
   job: (id: number) => get<Schema["JobOut"]>(`/videos/${id}/job`),

@@ -37,8 +37,9 @@ const LONG = { timeout: 90_000 };
 try {
   await step("add a video with its transcript", async () => {
     await open("/add");
-    await page.getByLabel("YouTube link").fill(VIDEO_URL);
-    await page.getByLabel("Transcript file").setInputFiles(TRANSCRIPT);
+    await page.getByLabel(/^Link/).fill(VIDEO_URL);
+    await page.getByRole("combobox").selectOption("file");
+    await page.getByLabel(/Transcript file/).setInputFiles(TRANSCRIPT);
     await shot("add-video");
     await page.locator("form").getByRole("button", { name: "Add video" }).click();
     await page.getByLabel("Your question").waitFor(LONG);
