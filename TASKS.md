@@ -35,7 +35,7 @@
 ## Stage 5: Advanced retrieval
 - [x] BM25, RRF, reranker, four strategies, filters, logging
 - [x] Follow-up rewriting
-- [x] Metrics code (moved to Stage 8; no person has reviewed the question set yet)
+- [x] Metrics code (moved to Stage 8)
 
 ## Stage 6: Educational features
 - [x] Summaries, notes, quizzes, three explanation levels
@@ -47,12 +47,9 @@
 
 ## Stage 8: Evaluation
 - [x] Dataset drafts, E1–E8, charts, dashboard, written findings
-- [ ] **Owner review of the questions**
+- [x] Owner review of the questions: all 212 marked correct (2027-01-01)
 
 ## Stage 9: Integration and deployment
 - [x] End-to-end browser run, phone layout check, search timings
 - [x] Accessibility audit with `scripts/a11y.mjs` (not tried with a real screen reader)
 - [x] Docker verified; README, API documentation, screenshots
-
-## Needed from the owner
-- Review of the benchmark questions (Stage 8), with the page that `scripts/review_sheet.py` writes. Drafts count only as preliminary until then.

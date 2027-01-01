@@ -98,14 +98,14 @@ These checks prove that a quote is real, not that the claim follows from it. Tha
 
 ## Results
 
-**These results are preliminary.** An AI model wrote the 212 benchmark questions after reading the transcripts, and no person has reviewed them. Settings were chosen on 6 lectures. The numbers below come from 14 others, searched together, with 139 answerable questions.
+An AI model wrote the 212 benchmark questions after reading the transcripts. The project owner reviewed them all and marked each one correct. Settings were chosen on 6 lectures. The numbers below come from 14 others, searched together, with 139 answerable questions.
 
 | Search | Labelled moments found | MRR | Mean time |
 |---|---|---|---|
-| Vector | 88% | 0.70 | 15 ms |
+| Vector | 88% | 0.70 | 14 ms |
 | BM25 | 92% | 0.80 | under 1 ms |
-| **Hybrid** (default) | **96%** | **0.81** | 16 ms |
-| Hybrid, reranked | 93% | 0.76 | 679 ms |
+| **Hybrid** (default) | **96%** | **0.81** | 14 ms |
+| Hybrid, reranked | 93% | 0.76 | 1,014 ms |
 
 The gain of hybrid over vector search is conclusive: 8 points, with a 95% interval of 4 to 12. Embedding long chunks in windows instead of cutting them off gains 6 points. The questions share wording with the lectures, which favours BM25 and hybrid search.
 
@@ -133,7 +133,7 @@ The backend serves a REST API under `/api/v1`. Interactive documentation is at h
 
 ## Limitations
 
-- The benchmark questions were written by an AI model and have not been reviewed by a person. `python3 scripts/review_sheet.py review.html` writes a page for doing so.
+- The benchmark questions were written by an AI model and checked by one person. They share wording with the lectures, which favours keyword search.
 - Transcripts usually have to be uploaded by hand.
 - Only speech is searched. Anything shown on screen but not said is invisible.
 - Answers and quizzes can still misread a passage. Check the linked moment for anything important.

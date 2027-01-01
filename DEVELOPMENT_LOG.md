@@ -97,3 +97,7 @@
 **Added.** `scripts/review_sheet.py` writes a page for reviewing the benchmark questions.
 
 **Not verified.** Use with a real screen reader, and the accessibility of YouTube's own player.
+
+## 2027-01-01: Benchmark review
+
+**Done.** The owner reviewed the 212 questions and marked every one correct. All experiments were rerun. Every retrieval score is unchanged; timings differ, with reranked search at about 1 s on average against 0.7 s before. The answer-quality run reused saved model replies.

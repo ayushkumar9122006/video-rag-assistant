@@ -6,7 +6,7 @@ This protocol was written before any experiment. Changes made since then are lis
 
 - Target: 20–30 lectures and about 200 questions: factual, conceptual, mathematical, comparative, multi-hop, and unanswerable.
 - Labels are time spans in a video (TD-12). Each question also has an expected answer and an answerability label.
-- Questions may be drafted with an LLM, but only those a person has reviewed count as final. **No person has reviewed version 1.0 yet, so every result below is preliminary.** To review them, run `python3 scripts/review_sheet.py review.html`, open the page, and pass the file it downloads to `--apply`.
+- Questions may be drafted with an LLM, but only those a person has reviewed count as final. The project owner reviewed all 212 questions of version 1.0 on 2027-01-01 and marked every one correct. The review page is written by `python3 scripts/review_sheet.py review.html`, and `--apply` records the file it downloads. One reviewer checked them; there was no second, independent check.
 - The split is by video. Multi-video questions use videos from one split only. Settings are tuned on `dev`; `test` is run once per final configuration.
 
 ## Metrics
@@ -83,21 +83,21 @@ An AI model read every transcript and wrote the questions, the expected answers,
 ## Results on `test`
 
 - **Hybrid search is best (E4).** It found 96% of the labelled moments, against 88% for vector search and 92% for BM25. The gain over vector search is conclusive.
-- **Reranking did not earn its cost.** It took about 40 times longer than hybrid search. Across all lectures it scored lower than hybrid, and inside one lecture its MRR was higher (0.840 against 0.808); neither difference is conclusive. On `dev` it was conclusively worse than vector search inside one lecture, and that did not repeat on `test`.
+- **Reranking did not earn its cost.** It took 40 to 70 times longer than hybrid search in two runs on the same machine. Across all lectures it scored lower than hybrid, and inside one lecture its MRR was higher (0.840 against 0.808); neither difference is conclusive. On `dev` it was conclusively worse than vector search inside one lecture, and that did not repeat on `test`.
 - **Silent truncation does damage (E2).** Cutting chunks at the model's limit lost 6 points. Chunks of 220 tokens lost 9, while giving the language model about half as much text.
 - **The model with the longer input was not better (E3).** BGE small found conclusively fewer moments than windowed MiniLM.
 - **No chunking strategy won (E1).** Semantic chunks matched the others with a third less text, which may be worth a closer look.
 - **More context finds more, slowly (E5, E6).** Going from 2,400 to 4,000 tokens adds 2 points for 70% more text.
 - **Multi-hop questions are the weak point.** Hybrid search found only 65% of the moments that the 12 multi-hop questions need.
-- **Answers were reliable under every prompt, so E7 cannot rank them.** On 48 questions, all 18 unanswerable ones were declined by all three variants, and the judge found no unsupported claim. The app's configuration answered 28 of 30 answerable questions and declined 2. The basic prompt answered 29, one of them only partly right, and gave one quote that is not in the source; the checks exist for that case. The questions were too easy to separate the variants.
+- **Answers were reliable under every prompt, so E7 cannot rank them.** On 48 questions, all 18 unanswerable ones were declined by all three variants, and the judge found no unsupported claim. The app's configuration answered 28 of 30 answerable questions and declined 2. The basic prompt answered 29, one of them only partly right, and gave one quote that is not in the source; the checks exist for that case. The questions were too easy to separate the variants. The rerun after the review reused the saved model replies, because the questions did not change, so it is not a second sample of the model.
 - **The basic prompt is not a system without safeguards.** All variants must return an `answerable` flag and quotes, which already invites the model to decline. A free-text chatbot was not tested.
 
-**Checking the judge.** A faithfulness of 1.000 could mean a judge that approves everything. Two unsupported claims were added to each of 9 answers: one invented, and one taken from another question's answer. The judge rejected all 18 and accepted every original claim. The AI model that built this project also read 7 answers beside their quotes and found no error. Neither replaces review by a person.
+**Checking the judge.** A faithfulness of 1.000 could mean a judge that approves everything. Two unsupported claims were added to each of 9 answers: one invented, and one taken from another question's answer. The judge rejected all 18 and accepted every original claim. The AI model that built this project also read 7 answers beside their quotes and found no error. Neither replaces review of the answers by a person.
 
 <!-- results:start -->
 ### E1: Chunking strategy
 
-Which way of splitting transcripts finds the labelled moments best? 139 questions, commit `de37900`.
+Which way of splitting transcripts finds the labelled moments best? 139 questions, commit `6c11fe4`.
 
 | Variant | Moments found | MRR | NDCG | Precision | Recall | Context tokens |
 |---|---|---|---|---|---|---|
@@ -110,7 +110,7 @@ Which way of splitting transcripts finds the labelled moments best? 139 question
 
 ### E2: Embedding long chunks
 
-What is lost if text beyond the model's 254-token limit is silently cut off? 139 questions, commit `de37900`.
+What is lost if text beyond the model's 254-token limit is silently cut off? 139 questions, commit `2d0a515`.
 
 | Variant | Moments found | MRR | NDCG | Precision | Recall | Context tokens |
 |---|---|---|---|---|---|---|
@@ -123,7 +123,7 @@ What is lost if text beyond the model's 254-token limit is silently cut off? 139
 
 ### E3: Embedding model
 
-Does a model with a longer input limit search better? 139 questions, commit `de37900`.
+Does a model with a longer input limit search better? 139 questions, commit `6c11fe4`.
 
 | Variant | Moments found | MRR | NDCG | Precision | Recall | Context tokens |
 |---|---|---|---|---|---|---|
@@ -134,14 +134,14 @@ Does a model with a longer input limit search better? 139 questions, commit `de3
 
 ### E4: Retrieval strategy
 
-Do keyword search, fusion, and reranking improve on vector search? 139 questions, commit `de37900`.
+Do keyword search, fusion, and reranking improve on vector search? 139 questions, commit `c849111`.
 
 | Variant | Moments found | MRR | NDCG | Precision | Recall | Context tokens | Mean ms | p95 ms |
 |---|---|---|---|---|---|---|---|---|
-| vector | 0.879 | 0.695 | 0.693 | 0.213 | 0.847 | 2302 | 15 | 25 |
-| bm25 | 0.920 | 0.797 | 0.789 | 0.225 | 0.884 | 2323 | 0.3 | 0.3 |
-| hybrid | 0.959 | 0.805 | 0.796 | 0.233 | 0.917 | 2323 | 16 | 26 |
-| hybrid_reranked | 0.932 | 0.757 | 0.758 | 0.233 | 0.897 | 2313 | 679 | 947 |
+| vector | 0.879 | 0.695 | 0.693 | 0.213 | 0.847 | 2302 | 14 | 19 |
+| bm25 | 0.920 | 0.797 | 0.789 | 0.225 | 0.884 | 2323 | 0.2 | 0.2 |
+| hybrid | 0.959 | 0.805 | 0.796 | 0.233 | 0.917 | 2323 | 14 | 24 |
+| hybrid_reranked | 0.932 | 0.757 | 0.758 | 0.233 | 0.897 | 2313 | 1014 | 1883 |
 
 - bm25 − vector, moments found: **+0.041**, 95% interval -0.005 to +0.091 (inconclusive)
 - hybrid − vector, moments found: **+0.080**, 95% interval +0.044 to +0.120
@@ -149,7 +149,7 @@ Do keyword search, fusion, and reranking improve on vector search? 139 questions
 
 ### E5: Number of passages
 
-How many passages should be returned, and how many considered? 139 questions, commit `de37900`.
+How many passages should be returned, and how many considered? 139 questions, commit `2d0a515`.
 
 | Variant | Moments found | MRR | NDCG | Precision | Recall | Context tokens |
 |---|---|---|---|---|---|---|
@@ -166,7 +166,7 @@ How many passages should be returned, and how many considered? 139 questions, co
 
 ### E6: Context size
 
-How much text must the language model be given? 139 questions, commit `de37900`.
+How much text must the language model be given? 139 questions, commit `6c11fe4`.
 
 | Variant | Moments found | MRR | NDCG | Precision | Recall | Context tokens |
 |---|---|---|---|---|---|---|
@@ -183,13 +183,13 @@ How much text must the language model be given? 139 questions, commit `de37900`.
 
 ### E7: Answer quality
 
-Do the grounded prompt and the citation checks make answers more trustworthy? 48 questions, commit `c7a4101`.
+Do the grounded prompt and the citation checks make answers more trustworthy? 48 questions, commit `dc078a5`.
 
 | Variant | Faithful | Agrees with expected | Relevance | Quotes real | Timestamps | Answered | Declined | Mean ms | Tokens in | Tokens out | USD |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| basic prompt | 1.000 | 0.983 | 0.703 | 0.989 | 0.641 | 0.967 | 1.000 | 2189 | 2464 | 231 | 0.0013 |
-| grounded prompt | 1.000 | 1.000 | 0.722 | 1.000 | 0.751 | 0.933 | 1.000 | 2285 | 2662 | 167 | 0.0012 |
-| grounded with checks | 1.000 | 1.000 | 0.698 | 1.000 | 0.746 | 0.933 | 1.000 | 1711 | 2322 | 161 | 0.0011 |
+| basic prompt | 1.000 | 0.983 | 0.701 | 0.989 | 0.641 | 0.967 | 1.000 | 2220 | 2464 | 231 | 0.0013 |
+| grounded prompt | 1.000 | 1.000 | 0.698 | 1.000 | 0.746 | 0.933 | 1.000 | 1943 | 2662 | 167 | 0.0012 |
+| grounded with checks | 1.000 | 1.000 | 0.698 | 1.000 | 0.746 | 0.933 | 1.000 | 1742 | 2322 | 161 | 0.0011 |
 
 - grounded prompt − basic prompt, faithful: **+0.000**, 95% interval +0.000 to +0.000 (inconclusive)
 - grounded prompt − basic prompt, quotes real: **+0.012**, 95% interval +0.000 to +0.042 (inconclusive)
@@ -204,14 +204,14 @@ Do the grounded prompt and the citation checks make answers more trustworthy? 48
 
 ### E8: Retrieval inside the right lecture
 
-How do the strategies compare when the student has already chosen the lecture? 139 questions, commit `de37900`.
+How do the strategies compare when the student has already chosen the lecture? 139 questions, commit `c849111`.
 
 | Variant | Moments found | MRR | NDCG | Precision | Recall | Context tokens | Mean ms | p95 ms |
 |---|---|---|---|---|---|---|---|---|
-| vector | 0.969 | 0.775 | 0.800 | 0.231 | 0.956 | 2251 | 16 | 28 |
-| bm25 | 0.978 | 0.827 | 0.838 | 0.234 | 0.957 | 2167 | 1.5 | 2.2 |
-| hybrid | 0.977 | 0.808 | 0.829 | 0.234 | 0.962 | 2246 | 13 | 18 |
-| hybrid_reranked | 0.978 | 0.840 | 0.849 | 0.235 | 0.965 | 2256 | 273 | 439 |
+| vector | 0.969 | 0.775 | 0.800 | 0.231 | 0.956 | 2251 | 13 | 19 |
+| bm25 | 0.978 | 0.827 | 0.838 | 0.234 | 0.957 | 2167 | 1.0 | 1.6 |
+| hybrid | 0.977 | 0.808 | 0.829 | 0.234 | 0.962 | 2246 | 13 | 17 |
+| hybrid_reranked | 0.978 | 0.840 | 0.849 | 0.235 | 0.965 | 2256 | 458 | 758 |
 
 - bm25 − vector, mrr: **+0.052**, 95% interval -0.021 to +0.126 (inconclusive)
 - hybrid − vector, mrr: **+0.032**, 95% interval -0.002 to +0.068 (inconclusive)

@@ -2,16 +2,16 @@
  "id": "E7",
  "title": "Answer quality",
  "question": "Do the grounded prompt and the citation checks make answers more trustworthy?",
- "created_at": "2026-12-26T01:51:45+00:00",
- "git_commit": "c7a41010438755fdcfa9d6d910aca814d1c673ea",
+ "created_at": "2027-01-01T16:41:39+00:00",
+ "git_commit": "dc078a559f7890d61bae735180ccc2e1d24f8515",
  "dataset": {
   "name": "yti-math-lectures",
   "version": "1.0",
-  "content_hash": "5e5136be13a13137",
+  "content_hash": "0e513fdb2b68467c",
   "split": "test",
   "questions": 48,
   "videos": 14,
-  "review_status": "Drafted, not human-reviewed"
+  "review_status": "Reviewed by a person"
  },
  "models": {
   "answers and judge": "gemini-3.5-flash-lite",
@@ -61,12 +61,12 @@
      "high": 275.84210858585857
     },
     "total_latency_ms": {
-     "mean": 2189.2566646041732,
-     "low": 1734.257160695091,
-     "high": 2543.2303311353216
+     "mean": 2220.04020627084,
+     "low": 1763.7921809602776,
+     "high": 2575.158317800576
     },
     "total_latency_p95_ms": {
-     "mean": 4125.518202449988
+     "mean": 4150.272588550026
     },
     "answered_answerable": {
      "mean": 0.9666666666666667,
@@ -99,9 +99,9 @@
      "high": 1.0
     },
     "answer_relevance": {
-     "mean": 0.7032649866465864,
-     "low": 0.6601329509043643,
-     "high": 0.7463058230912556
+     "mean": 0.7007011668435459,
+     "low": 0.6586158165578695,
+     "high": 0.7427037437669932
     },
     "declined_unanswerable": {
      "mean": 1.0,
@@ -138,16 +138,16 @@
     },
     "output_tokens": {
      "mean": 166.9375,
-     "low": 133.50450317124734,
-     "high": 203.6551403985507
+     "low": 135.27427268779854,
+     "high": 203.58396572827417
     },
     "total_latency_ms": {
-     "mean": 2285.0386761458417,
-     "low": 1826.7440022897074,
-     "high": 2740.2019687643665
+     "mean": 1942.8740988541679,
+     "low": 1554.775501788629,
+     "high": 2341.1348114501716
     },
     "total_latency_p95_ms": {
-     "mean": 4497.912783749859
+     "mean": 3820.1555926998108
     },
     "answered_answerable": {
      "mean": 0.9333333333333333,
@@ -156,8 +156,8 @@
     },
     "cost_usd": {
      "mean": 0.00121605625,
-     "low": 0.0011189286264534884,
-     "high": 0.001316002113486842
+     "low": 0.0011317572857142855,
+     "high": 0.0013091969840116281
     },
     "evidence_support": {
      "mean": 1.0,
@@ -165,9 +165,9 @@
      "high": 1.0
     },
     "timestamp_accuracy": {
-     "mean": 0.7505952380952382,
-     "low": 0.5854145833333333,
-     "high": 0.8772727272727271
+     "mean": 0.7458333333333335,
+     "low": 0.6055246913580248,
+     "high": 0.8600234374999999
     },
     "faithfulness": {
      "mean": 1.0,
@@ -180,9 +180,9 @@
      "high": 1.0
     },
     "answer_relevance": {
-     "mean": 0.7215116896799633,
-     "low": 0.6970583884169658,
-     "high": 0.7489880040526662
+     "mean": 0.6975872633712632,
+     "low": 0.6578277958044234,
+     "high": 0.7404160185251385
     },
     "declined_unanswerable": {
      "mean": 1.0,
@@ -223,12 +223,12 @@
      "high": 197.79669811320753
     },
     "total_latency_ms": {
-     "mean": 1711.1801613333491,
-     "low": 1286.9074493710436,
-     "high": 2112.160137967936
+     "mean": 1742.337036333349,
+     "low": 1318.7887118971923,
+     "high": 2144.6861963012693
     },
     "total_latency_p95_ms": {
-     "mean": 3790.4010926998108
+     "mean": 3831.662592699811
     },
     "answered_answerable": {
      "mean": 0.9333333333333333,
