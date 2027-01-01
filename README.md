@@ -125,7 +125,7 @@ flowchart LR
 
 ## How answers work
 
-1. **Prepare.** Captions become sentences, then overlapping chunks. Every character stays linked to its caption, so times are looked up and never estimated.
+1. **Prepare.** Captions become sentences, then overlapping chunks. Every character stays linked to its transcript line, so an answer's time is looked up, not produced by the model that answers. In AI transcripts the stored times are themselves estimates.
 2. **Embed.** MiniLM reads at most 254 tokens, so longer chunks are embedded as overlapping windows. Without this, a third of each chunk would silently be ignored.
 3. **Search.** Dense vectors find similar meaning and BM25 finds exact terms. Reciprocal Rank Fusion merges the two rankings. A cross-encoder can rerank the result.
 4. **Answer.** The model receives numbered passages and must return claims, each with a source number and an exact quote.
