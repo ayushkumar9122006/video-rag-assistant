@@ -1,0 +1,142 @@
+variant,question,category,span_recall@6,precision@6,recall@6,mrr,ndcg@6,hit@6,context_tokens
+"400 tokens, windowed",q001,factual,1,0.166667,1,1,1,1,2397
+"400 tokens, windowed",q002,factual,1,0.166667,1,1,1,1,2232
+"400 tokens, windowed",q003,conceptual,1,0.166667,1,1,1,1,2397
+"400 tokens, windowed",q004,conceptual,1,0.166667,1,1,1,1,2233
+"400 tokens, windowed",q005,conceptual,1,0.166667,1,0.5,0.63093,1,2397
+"400 tokens, windowed",q006,factual,1,0.166667,1,1,1,1,2397
+"400 tokens, windowed",q007,conceptual,1,0.166667,1,0.5,0.63093,1,2397
+"400 tokens, windowed",q008,conceptual,1,0.166667,1,0.333333,0.5,1,2397
+"400 tokens, windowed",q009,mathematical,1,0.166667,1,1,1,1,2397
+"400 tokens, windowed",q010,conceptual,1,0.333333,1,1,1,1,2397
+"400 tokens, windowed",q011,factual,1,0.166667,1,1,1,1,2233
+"400 tokens, windowed",q012,conceptual,1,0.333333,1,1,0.919721,1,2233
+"400 tokens, windowed",q013,comparative,1,0.333333,1,1,0.877215,1,2232
+"400 tokens, windowed",q014,mathematical,1,0.166667,1,1,1,1,2098
+"400 tokens, windowed",q015,mathematical,1,0.166667,1,1,1,1,2149
+"400 tokens, windowed",q016,factual,1,0.166667,1,1,1,1,2277
+"400 tokens, windowed",q017,factual,1,0.333333,1,1,1,1,2100
+"400 tokens, windowed",q018,conceptual,1,0.166667,1,1,1,1,2277
+"400 tokens, windowed",q019,factual,1,0.166667,1,0.5,0.63093,1,2100
+"400 tokens, windowed",q020,conceptual,1,0.166667,1,1,1,1,2100
+"400 tokens, windowed",q021,factual,1,0.333333,1,1,1,1,2025
+"400 tokens, windowed",q022,conceptual,1,0.333333,1,0.5,0.693426,1,2026
+"400 tokens, windowed",q023,conceptual,1,0.333333,1,1,0.877215,1,2025
+"400 tokens, windowed",q024,conceptual,1,0.333333,1,1,1,1,2399
+"400 tokens, windowed",q025,mathematical,1,0.333333,1,1,0.919721,1,2399
+"400 tokens, windowed",q026,factual,1,0.333333,1,1,0.919721,1,2326
+"400 tokens, windowed",q027,conceptual,1,0.166667,1,1,1,1,2400
+"400 tokens, windowed",q028,mathematical,1,0.166667,1,1,1,1,2328
+"400 tokens, windowed",q029,conceptual,1,0.166667,1,1,1,1,2328
+"400 tokens, windowed",q030,conceptual,1,0.166667,1,1,1,1,2329
+"400 tokens, windowed",q031,conceptual,1,0.166667,1,0.5,0.63093,1,2324
+"400 tokens, windowed",q032,conceptual,1,0.333333,1,1,1,1,2323
+"400 tokens, windowed",q033,factual,1,0.166667,1,0.2,0.386853,1,2398
+"400 tokens, windowed",q034,conceptual,1,0.166667,1,1,1,1,2400
+"400 tokens, windowed",q035,mathematical,1,0.166667,1,1,1,1,2400
+"400 tokens, windowed",q036,conceptual,1,0.333333,1,1,0.919721,1,2400
+"400 tokens, windowed",q037,conceptual,1,0.333333,1,1,1,1,2323
+"400 tokens, windowed",q038,conceptual,1,0.333333,1,1,0.850345,1,2398
+"400 tokens, windowed",q039,mathematical,1,0.333333,1,1,1,1,2398
+"400 tokens, windowed",q040,factual,1,0.166667,1,0.333333,0.5,1,2400
+"400 tokens, windowed",q041,conceptual,1,0.5,0.75,1,0.831872,1,2398
+"400 tokens, windowed",q042,conceptual,1,0.166667,0.5,1,0.613147,1,2398
+"400 tokens, windowed",q043,comparative,1,0.5,1,1,0.967468,1,2398
+"400 tokens, windowed",q044,comparative,1,0.333333,1,1,0.919721,1,2324
+"400 tokens, windowed",q045,multi_hop,1,0.333333,0.666667,1,0.765361,1,2400
+"400 tokens, windowed",q046,multi_hop,1,0.166667,0.5,0.333333,0.306574,1,2322
+"400 tokens, windowed",q047,multi_hop,1,0.5,1,1,0.871079,1,2400
+"400 tokens, truncated",q001,factual,1,0.166667,1,1,1,1,2234
+"400 tokens, truncated",q002,factual,1,0.166667,1,1,1,1,2232
+"400 tokens, truncated",q003,conceptual,1,0.166667,1,0.333333,0.5,1,2398
+"400 tokens, truncated",q004,conceptual,1,0.166667,1,1,1,1,2233
+"400 tokens, truncated",q005,conceptual,1,0.166667,1,1,1,1,2397
+"400 tokens, truncated",q006,factual,1,0.166667,1,1,1,1,2397
+"400 tokens, truncated",q007,conceptual,1,0.166667,1,0.25,0.430677,1,2397
+"400 tokens, truncated",q008,conceptual,1,0.166667,1,0.333333,0.5,1,2397
+"400 tokens, truncated",q009,mathematical,1,0.166667,1,1,1,1,2397
+"400 tokens, truncated",q010,conceptual,1,0.333333,1,1,0.919721,1,2397
+"400 tokens, truncated",q011,factual,1,0.166667,1,1,1,1,2233
+"400 tokens, truncated",q012,conceptual,1,0.333333,1,0.5,0.624051,1,2234
+"400 tokens, truncated",q013,comparative,1,0.333333,1,1,0.919721,1,2232
+"400 tokens, truncated",q014,mathematical,1,0.166667,1,1,1,1,2098
+"400 tokens, truncated",q015,mathematical,1,0.166667,1,1,1,1,2152
+"400 tokens, truncated",q016,factual,1,0.166667,1,1,1,1,2277
+"400 tokens, truncated",q017,factual,1,0.333333,1,1,1,1,2029
+"400 tokens, truncated",q018,conceptual,1,0.166667,1,1,1,1,2277
+"400 tokens, truncated",q019,factual,1,0.166667,1,0.333333,0.5,1,2100
+"400 tokens, truncated",q020,conceptual,1,0.166667,1,0.333333,0.5,1,2100
+"400 tokens, truncated",q021,factual,1,0.333333,1,1,1,1,2101
+"400 tokens, truncated",q022,conceptual,1,0.333333,1,1,0.919721,1,2025
+"400 tokens, truncated",q023,conceptual,1,0.333333,1,1,0.919721,1,2101
+"400 tokens, truncated",q024,conceptual,1,0.333333,1,1,0.919721,1,2399
+"400 tokens, truncated",q025,mathematical,1,0.333333,1,1,1,1,2399
+"400 tokens, truncated",q026,factual,1,0.333333,1,0.5,0.693426,1,2328
+"400 tokens, truncated",q027,conceptual,1,0.166667,1,1,1,1,2398
+"400 tokens, truncated",q028,mathematical,1,0.166667,1,1,1,1,2399
+"400 tokens, truncated",q029,conceptual,1,0.166667,1,1,1,1,2328
+"400 tokens, truncated",q030,conceptual,1,0.166667,1,1,1,1,2329
+"400 tokens, truncated",q031,conceptual,1,0.166667,1,1,1,1,2323
+"400 tokens, truncated",q032,conceptual,1,0.333333,1,1,0.850345,1,2323
+"400 tokens, truncated",q033,factual,1,0.166667,1,0.5,0.63093,1,2397
+"400 tokens, truncated",q034,conceptual,1,0.166667,1,1,1,1,2324
+"400 tokens, truncated",q035,mathematical,1,0.166667,1,0.5,0.63093,1,2400
+"400 tokens, truncated",q036,conceptual,1,0.333333,1,0.5,0.693426,1,2400
+"400 tokens, truncated",q037,conceptual,1,0.333333,1,1,0.877215,1,2323
+"400 tokens, truncated",q038,conceptual,1,0.333333,1,0.5,0.650921,1,2398
+"400 tokens, truncated",q039,mathematical,1,0.333333,1,1,1,1,2398
+"400 tokens, truncated",q040,factual,1,0.166667,1,0.5,0.63093,1,2400
+"400 tokens, truncated",q041,conceptual,1,0.5,0.75,1,0.80481,1,2398
+"400 tokens, truncated",q042,conceptual,1,0.333333,1,1,0.850345,1,2152
+"400 tokens, truncated",q043,comparative,1,0.5,1,1,0.967468,1,2398
+"400 tokens, truncated",q044,comparative,1,0.166667,0.5,0.5,0.386853,1,2399
+"400 tokens, truncated",q045,multi_hop,1,0.333333,0.666667,1,0.765361,1,2324
+"400 tokens, truncated",q046,multi_hop,1,0.166667,0.5,1,0.613147,1,2397
+"400 tokens, truncated",q047,multi_hop,1,0.5,1,1,0.88546,1,2400
+220 tokens,q001,factual,1,0.166667,1,1,1,1,1318
+220 tokens,q002,factual,1,0.333333,1,1,1,1,1318
+220 tokens,q003,conceptual,1,0.166667,0.5,1,0.613147,1,1320
+220 tokens,q004,conceptual,1,0.166667,0.5,1,0.613147,1,1318
+220 tokens,q005,conceptual,1,0.166667,1,1,1,1,1318
+220 tokens,q006,factual,1,0.166667,0.5,1,0.613147,1,1318
+220 tokens,q007,conceptual,1,0.166667,1,0.25,0.430677,1,1318
+220 tokens,q008,conceptual,1,0.333333,1,1,0.877215,1,1318
+220 tokens,q009,mathematical,1,0.166667,1,0.166667,0.356207,1,1318
+220 tokens,q010,conceptual,1,0.166667,1,1,1,1,1318
+220 tokens,q011,factual,1,0.333333,1,1,1,1,1318
+220 tokens,q012,conceptual,1,0.333333,1,0.5,0.693426,1,1319
+220 tokens,q013,comparative,1,0.333333,1,1,0.919721,1,1319
+220 tokens,q014,mathematical,1,0.166667,1,1,1,1,1316
+220 tokens,q015,mathematical,1,0.166667,1,1,1,1,1317
+220 tokens,q016,factual,1,0.166667,1,1,1,1,1317
+220 tokens,q017,factual,1,0.166667,1,1,1,1,1316
+220 tokens,q018,conceptual,1,0.166667,1,0.5,0.63093,1,1316
+220 tokens,q019,factual,1,0.333333,1,0.5,0.693426,1,1318
+220 tokens,q020,conceptual,1,0.166667,1,1,1,1,1282
+220 tokens,q021,factual,1,0.333333,1,1,1,1,1280
+220 tokens,q022,conceptual,0,0,0,0,0,0,1278
+220 tokens,q023,conceptual,1,0.333333,1,1,0.919721,1,1282
+220 tokens,q024,conceptual,0.5,0.166667,0.5,0.25,0.264068,1,1320
+220 tokens,q025,mathematical,1,0.5,1,1,1,1,1320
+220 tokens,q026,factual,1,0.166667,1,0.333333,0.5,1,1319
+220 tokens,q027,conceptual,1,0.166667,1,0.5,0.63093,1,1319
+220 tokens,q028,mathematical,1,0.333333,1,1,1,1,1319
+220 tokens,q029,conceptual,1,0.333333,1,0.5,0.693426,1,1319
+220 tokens,q030,conceptual,1,0.166667,1,1,1,1,1165
+220 tokens,q031,conceptual,1,0.166667,1,0.5,0.63093,1,1276
+220 tokens,q032,conceptual,1,0.166667,0.5,1,0.613147,1,1275
+220 tokens,q033,factual,1,0.166667,0.5,1,0.613147,1,1318
+220 tokens,q034,conceptual,1,0.166667,1,1,1,1,1320
+220 tokens,q035,mathematical,1,0.166667,1,1,1,1,1320
+220 tokens,q036,conceptual,1,0.166667,1,0.25,0.430677,1,1320
+220 tokens,q037,conceptual,1,0.166667,1,0.5,0.63093,1,1318
+220 tokens,q038,conceptual,1,0.166667,1,1,1,1,1318
+220 tokens,q039,mathematical,1,0.166667,1,1,1,1,1319
+220 tokens,q040,factual,1,0.166667,1,1,1,1,1319
+220 tokens,q041,conceptual,0.5,0.166667,0.5,1,0.613147,1,1318
+220 tokens,q042,conceptual,1,0.166667,0.5,1,0.613147,1,1319
+220 tokens,q043,comparative,1,0.333333,1,1,0.877215,1,1202
+220 tokens,q044,comparative,1,0.333333,1,0.5,0.693426,1,1318
+220 tokens,q045,multi_hop,1,0.5,0.75,1,0.753698,1,1320
+220 tokens,q046,multi_hop,0.5,0.166667,0.5,0.333333,0.306574,1,1320
+220 tokens,q047,multi_hop,0.5,0.333333,0.5,1,0.636682,1,1320
