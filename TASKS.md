@@ -57,6 +57,7 @@
 ## Added after the plan: AI transcripts (TD-18)
 - [x] YouTube links, direct file links, and uploads; full transcript with download and copy
 - [x] Try the prompt on one real video (through the chat interface)
-- [ ] Try the app's own Gemini requests (blocked here: the key is not sent the way they need)
+- [x] Tried in the running app: YouTube link, and a short video, sound file, and photo
+- [ ] Try files over 14 MB and a link to another website (not possible in this environment)
 - [x] Fix time drift: a stronger model for transcripts (one video tried)
-- [ ] Rebuild and check the Docker images
+- [x] Docker images rebuilt; upload checked through the running stack

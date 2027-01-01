@@ -1,10 +1,13 @@
 """Transcripts of videos, audio, and photos, written by Gemini.
 
-Gemini reads public YouTube videos from their link. Other files are uploaded to Google first and
-deleted afterwards. The times are estimates made by a language model, so transcripts from here are
-labelled approximate (TD-18). Field names and the upload steps follow Google's own client library.
+Public YouTube links and small files go through Gemini's chat interface, the route that has been
+tried for real (TD-18). Larger files are uploaded to Google first and deleted afterwards, following
+the steps in Google's own client library. The times are estimates made by a language model, so
+transcripts from here are labelled approximate.
 """
 
+import base64
+import json
 import logging
 import re
 import time
@@ -26,6 +29,10 @@ BASE = f"https://{HOST}"
 MAX_ROUNDS = 12  # each round is one answer of up to MAX_OUTPUT_TOKENS
 MAX_OUTPUT_TOKENS = 65_000
 PROCESSING_WAIT_S = 900
+INLINE_LIMIT = 14_000_000  # sent inside the request, which Google limits to 20 MB
+# A link that is not opened as a video costs only the few hundred tokens of the prompt.
+MIN_VIDEO_TOKENS = 600
+BUSY_WAITS_S = (10, 30, 90)  # "high demand" answers are common and pass
 
 _RECORDING = """Write a complete transcript of this {kind}, from {start} to the very end.
 One line per sentence or short phrase, in this exact form:
@@ -202,6 +209,18 @@ class Gemini:
 
     def generate(self, media: dict[str, Any], prompt: str) -> tuple[str, str]:
         """One answer about the media, and why it ended."""
+        for wait in (*BUSY_WAITS_S, None):
+            try:
+                return self._answer(media, prompt)
+            except AppError as exc:
+                if exc.code != "media_unavailable" or wait is None:
+                    raise
+                self.sleep(wait)
+        raise AssertionError("unreachable")
+
+    def _answer(self, media: dict[str, Any], prompt: str) -> tuple[str, str]:
+        if "chat" in media:
+            return self._chat(media["chat"], prompt, media.get("min_tokens", 0))
         body = {
             "contents": [{"parts": [media, {"text": prompt}]}],
             "generationConfig": {"temperature": 0, "maxOutputTokens": MAX_OUTPUT_TOKENS},
@@ -212,6 +231,50 @@ class Gemini:
         parts = candidate.get("content", {}).get("parts", [])
         text = "".join(p.get("text", "") for p in parts if not p.get("thought"))
         return text, candidate.get("finishReason", "")
+
+    def _chat(self, url: str, prompt: str, min_tokens: int) -> tuple[str, str]:
+        """Ask through the chat interface. Streamed, because long answers take minutes."""
+        body = {
+            "model": self.model,
+            "temperature": 0,
+            "max_tokens": MAX_OUTPUT_TOKENS,
+            "stream": True,
+            "stream_options": {"include_usage": True},
+            "messages": [
+                {
+                    "role": "user",
+                    "content": [
+                        {"type": "image_url", "image_url": {"url": url}},
+                        {"type": "text", "text": prompt},
+                    ],
+                }
+            ],
+        }
+        headers = {"Authorization": f"Bearer {self.headers['x-goog-api-key']}"}
+        text, finish, tokens = [], "", None
+        try:
+            with self.client.stream(
+                "POST", f"{BASE}/v1beta/openai/chat/completions", json=body, headers=headers
+            ) as response:
+                if not response.is_success:
+                    raise _failure(response)
+                for line in response.iter_lines():
+                    if not line.startswith("data: ") or line == "data: [DONE]":
+                        continue
+                    event = json.loads(line[6:])
+                    if "error" in event:
+                        raise AppError("media_unavailable", "Gemini stopped with an error.", 502)
+                    tokens = (event.get("usage") or {}).get("prompt_tokens", tokens)
+                    for choice in event.get("choices", []):
+                        text.append(choice.get("delta", {}).get("content") or "")
+                        finish = choice.get("finish_reason") or finish
+        except (httpx.HTTPError, ValueError) as exc:
+            log.warning("Gemini request failed: %s", type(exc).__name__)
+            raise AppError("media_unavailable", "Gemini could not be reached.", 502) from exc
+        # Never accept a transcript of a video the model did not receive: it would be invented.
+        if tokens is not None and tokens < min_tokens:
+            raise AppError("media_refused", "Gemini could not open this video.", 422)
+        return "".join(text), {"stop": "STOP", "length": "MAX_TOKENS"}.get(finish, finish)
 
     def transcribe(
         self,
@@ -274,7 +337,7 @@ def from_youtube(
     youtube_id: str, *, translate: bool, progress: Callable[[float], None]
 ) -> Transcription:
     link = f"https://www.youtube.com/watch?v={youtube_id}"
-    media = {"fileData": {"fileUri": link}}
+    media = {"chat": link, "min_tokens": MIN_VIDEO_TOKENS}
     return client().transcribe(media, "video", translate=translate, progress=progress)
 
 
@@ -282,10 +345,14 @@ def from_file(
     path: Path, mime_type: str, *, translate: bool, progress: Callable[[float], None]
 ) -> Transcription:
     gemini = client()
+    kind = mime_type.split("/")[0]
+    if path.stat().st_size <= INLINE_LIMIT:
+        data = base64.b64encode(path.read_bytes()).decode()
+        inline = {"chat": f"data:{mime_type};base64,{data}"}
+        return gemini.transcribe(inline, kind, translate=translate, progress=progress)
     file = gemini.upload(path, mime_type)
     try:
         media = {"fileData": {"fileUri": file["uri"], "mimeType": mime_type}}
-        kind = mime_type.split("/")[0]
         return gemini.transcribe(media, kind, translate=translate, progress=progress)
     finally:
         gemini.delete(file["name"])

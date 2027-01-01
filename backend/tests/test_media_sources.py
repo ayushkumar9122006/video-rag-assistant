@@ -104,6 +104,7 @@ def test_a_file_is_uploaded_used_and_deleted(tmp_path, monkeypatch):
         return reply("LANGUAGE: en\n[0:00] SAY: hello")
 
     monkeypatch.setattr(gemini, "client", lambda: model(handler))
+    monkeypatch.setattr(gemini, "INLINE_LIMIT", 0)  # treat it as a large file
     result = gemini.from_file(path, "audio/mpeg", translate=False, progress=lambda _: None)
     assert result.segments[0].text == "hello"
     assert calls[-1] == ("DELETE", "/v1beta/files/x")
@@ -169,3 +170,47 @@ def test_a_web_page_is_not_a_video():
     page = httpx.Response(200, headers={"content-type": "text/html"}, content=b"<html>")
     with pytest.raises(AppError, match="Web pages with a player"):
         download(lambda _: page, "https://example.com/watch/1")
+
+
+def stream(text, tokens=5000, finish="stop"):
+    events = [
+        {"choices": [{"delta": {"content": text}, "finish_reason": None}]},
+        {"choices": [{"delta": {}, "finish_reason": finish}]},
+        {"choices": [], "usage": {"prompt_tokens": tokens}},
+    ]
+    body = "".join(f"data: {json.dumps(e)}\n\n" for e in events) + "data: [DONE]\n\n"
+    return httpx.Response(200, content=body.encode())
+
+
+def test_youtube_links_and_small_files_use_the_chat_interface(tmp_path, monkeypatch):
+    sent = []
+
+    def handler(request):
+        sent.append(request)
+        return stream("LANGUAGE: en\n[00:03] SAY: hello")
+
+    monkeypatch.setattr(gemini, "client", lambda: model(handler))
+    path = tmp_path / "a.png"
+    path.write_bytes(b"picture")
+    gemini.from_youtube("aircAruvnKk", translate=False, progress=lambda _: None)
+    gemini.from_file(path, "audio/wav", translate=False, progress=lambda _: None)
+    urls = [json.loads(r.content)["messages"][0]["content"][0]["image_url"]["url"] for r in sent]
+    assert urls[0] == "https://www.youtube.com/watch?v=aircAruvnKk"
+    assert urls[1] == "data:audio/wav;base64,cGljdHVyZQ=="
+    assert {r.url.path for r in sent} == {"/v1beta/openai/chat/completions"}
+    assert sent[0].headers["authorization"] == "Bearer test-key"
+
+
+def test_a_video_the_model_did_not_open_is_refused(monkeypatch):
+    # Without the video, any transcript would be made up.
+    reply_without_video = stream("[00:00] SAY: invented", tokens=300)
+    monkeypatch.setattr(gemini, "client", lambda: model(lambda _: reply_without_video))
+    with pytest.raises(AppError) as raised:
+        gemini.from_youtube("aircAruvnKk", translate=False, progress=lambda _: None)
+    assert raised.value.code == "media_refused"
+
+
+def test_a_busy_service_is_tried_again():
+    replies = iter([httpx.Response(503), reply("[0:01] SAY: hello")])
+    result = model(lambda _: next(replies)).transcribe({}, "audio")
+    assert result.segments[0].text == "hello"

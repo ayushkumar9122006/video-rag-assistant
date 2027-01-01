@@ -1,20 +1,40 @@
 # YouTube Intelligence
 
-Ask a lecture a question and get an answer that shows you the exact moments it comes from.
+[![CI](https://github.com/ayushkumar9122006/video-rag-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/ayushkumar9122006/video-rag-assistant/actions/workflows/ci.yml)
 
-Long lectures are hard to search. You remember that something was explained, but not where. General chatbots answer from memory, sometimes wrongly, and cannot point to the lecture. This app answers only from the transcripts you give it. Every claim links to the second it was said, and when the lecture does not cover a question, the app says so.
+Turn a video into a transcript, then ask it questions. Every answer shows you the exact moments it comes from.
+
+Long lectures are hard to search. You remember that something was explained, but not where. General chatbots answer from memory, sometimes wrongly, and cannot point to the lecture. This app answers only from the transcripts you give it. Every claim links to the moment it was said, and when the video does not cover a question, the app says so.
 
 ![A lecture beside its chat. The answer cites moments in the video.](docs/screenshots/workspace.png)
 
 **What it does**
 
-- Chat with one video or several, at beginner, intermediate, or advanced level
-- Citations that jump the player to the right moment
-- Summaries, study notes, quizzes, and comparisons between videos, all with citations
-- A library, collections, and your own notes
-- Four search strategies, compared on a benchmark whose results are shown in the app
+- Writes a transcript from a YouTube link, a file link, or an uploaded video, audio file, or photo, including text on screen
+- Chats with one video or several, at beginner, intermediate, or advanced level
+- Cites moments you can click to play
+- Makes summaries, study notes, quizzes, and comparisons, all with citations
+- Keeps a library, collections, and your own notes
+- Compares four search strategies on a benchmark, with the results shown in the app
+
+**Contents:** [Screenshots](#screenshots) · [Quick start](#quick-start) · [Workflows](#workflows) · [How answers work](#how-answers-work) · [Results](#results) · [Limitations](#limitations) · [Contributing](#contributing)
 
 It runs on your computer for one user. **It has no login, so do not put it on the public internet** ([TD-14](TECHNICAL_DECISIONS.md#td-14-single-local-user)).
+
+## Screenshots
+
+### Add a video
+![Form with a link field, a file field, and a choice of transcript language](docs/screenshots/add-video.png)
+
+### AI transcript and cited answers
+A short test video made for this project. The transcript holds both the speech and the slide's text.
+
+![An uploaded video, its AI transcript with download and copy buttons, and a cited answer](docs/screenshots/ai-transcript.png)
+
+### Study tools and evaluation
+| Compare videos | Take a quiz | See the experiments |
+|---|---|---|
+| ![Comparison of two lectures](docs/screenshots/multi-video.png) | ![A marked quiz with cited explanations](docs/screenshots/quiz.png) | ![Chart of an experiment with confidence intervals](docs/screenshots/evaluation.png) |
 
 ## Quick start
 
@@ -33,10 +53,11 @@ To add a video, paste a YouTube link or a direct link to a video, audio, or imag
 
 **About AI transcripts** ([TD-18](TECHNICAL_DECISIONS.md#td-18-transcripts-written-by-gemini)):
 
-- The times are approximate, and the words can contain mistakes. In [one trial](EXPERIMENTS.md#ai-transcript-trial) on one Hindi video, the default model put all six chapters within 5 seconds of where the video lists them. A lighter model drifted by almost 20 minutes and left part untranslated, so think twice before changing `MEDIA_MODEL`.
+- The times are approximate, and the words can contain mistakes. In [one trial](EXPERIMENTS.md#ai-transcript-trial) on one Hindi video, the default model put all six chapters within 5 seconds of where the video lists them. A lighter model drifted by almost 20 minutes, so think twice before changing `MEDIA_MODEL`.
 - The video or file is sent to Google, and may use up quota or cost money.
 - YouTube videos must be public. Web pages with a player, other than YouTube, are not supported.
-- Tried once on a real video through Gemini's chat interface. **The app's own Gemini requests are not yet tried**; they are tested with stand-in replies.
+- YouTube links use a Gemini feature that Google does not document. If it changes, transcripts from links may stop working.
+- Tried for real: a YouTube link, and a short video, sound file, and photo. **Not tried:** files over 14 MB, and downloading from another website.
 
 <details>
 <summary>Run without Docker</summary>
@@ -76,7 +97,22 @@ Settings are environment variables, or lines in `.env`, which Git ignores.
 
 Search and chunking options are on the Settings page. On Google's free tier, prompts may be used to improve Google's products.
 
-## How it works
+## Workflows
+
+### From a video to a transcript
+
+```mermaid
+flowchart TD
+  A{"What did you give?"} -->|"YouTube link"| Y["Gemini reads the link"]
+  A -->|"File or direct file link"| S{"Over 14 MB?"}
+  S -->|no| I["Sent with the request"]
+  S -->|yes| U["Uploaded to Google, then deleted"]
+  A -->|"Your own captions"| C["SRT, VTT, or JSON: exact times"]
+  Y & I & U --> T["Timed lines of speech and screen text"]
+  T & C --> X["Background job builds the search index"] --> R["Ready"]
+```
+
+### From a question to an answer
 
 ```mermaid
 flowchart LR
@@ -86,6 +122,8 @@ flowchart LR
   L --> V{"Quotes found<br/>in transcript?"} -->|yes| A["Answer with timestamps"]
   V -->|no, twice| X["Not enough evidence"]
 ```
+
+## How answers work
 
 1. **Prepare.** Captions become sentences, then overlapping chunks. Every character stays linked to its caption, so times are looked up and never estimated.
 2. **Embed.** MiniLM reads at most 254 tokens, so longer chunks are embedded as overlapping windows. Without this, a third of each chunk would silently be ignored.
@@ -123,10 +161,6 @@ On a sample of 48 questions, the app answered 28 of the 30 answerable ones and d
 
 The method, every experiment, and the known biases are in [EXPERIMENTS.md](EXPERIMENTS.md), and the app shows the results on its Evaluation page.
 
-| Compare videos | Take a quiz | See the experiments |
-|---|---|---|
-| ![Comparison of two lectures](docs/screenshots/multi-video.png) | ![A marked quiz with cited explanations](docs/screenshots/quiz.png) | ![Chart of an experiment with confidence intervals](docs/screenshots/evaluation.png) |
-
 ## API
 
 The backend serves a REST API under `/api/v1`. Interactive documentation is at http://localhost:8080/api/v1/docs, and the contract is in [docs/openapi.json](docs/openapi.json).
@@ -150,9 +184,13 @@ The backend serves a REST API under `/api/v1`. Interactive documentation is at h
 - Answers and quizzes can still misread a passage. Check the linked moment for anything important.
 - Search quality was tested with English captions only.
 
-**Possible next steps:** official captions for videos you own, descriptions of diagrams, and accounts.
+**Possible next steps:** trying large files and other websites, official captions for videos you own, descriptions of diagrams, and accounts.
 
-## Development
+## Contributing
+
+Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) for setup, checks, and project rules.
+
+### Checks
 
 ```bash
 cd backend && uv run ruff check . && uv run mypy app && uv run pytest -n 3
@@ -173,4 +211,6 @@ With the app running and Playwright installed, `node scripts/e2e.mjs` tries the 
 | [REFERENCE_ANALYSIS.md](REFERENCE_ANALYSIS.md) | Study of three similar projects |
 | [PLAN.md](PLAN.md), [DEVELOPMENT_PLAN.md](DEVELOPMENT_PLAN.md), [TASKS.md](TASKS.md), [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md) | Requirements and progress |
 
-Transcripts used in the benchmark come from [3b1b/captions](https://github.com/3b1b/captions) and are not included, because that repository has no licence. The lecture shown in the screenshots is by 3Blue1Brown.
+## Credits
+
+Transcripts used in the benchmark come from [3b1b/captions](https://github.com/3b1b/captions) and are not included, because that repository has no licence. The lectures shown in the screenshots are by 3Blue1Brown; the binary search video was made for this project.

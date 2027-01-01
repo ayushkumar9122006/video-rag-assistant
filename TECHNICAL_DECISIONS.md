@@ -81,7 +81,8 @@ The owner asked for a full transcript from any video link, video file, or photo,
 
 - Each line of Gemini's answer is parsed; other lines are ignored. A cut-off answer is continued from its last moment, and a video that cannot be finished fails instead of being stored in part.
 - Other sites: direct file links only. Private network addresses are refused, and there is no scraping or signing in.
-- Uploaded files are deleted from Google after use.
+- Files over 14 MB are uploaded to Google and deleted after use. Smaller ones go inside the request.
+- YouTube links and small files go through the OpenAI-compatible chat interface, because that is what has been tried for real. Passing a YouTube link there is undocumented, so an answer that used too few tokens to have seen the video is refused. Busy replies are retried.
 
 **First real trial (2027-01-01).** One Hindi video of about 50 minutes, sent through Gemini's chat interface with the app's prompt and parser (not the app's own requests). The first answer had garbled times, which led to the `[MM:SS]` form and a check that fails unreadable answers. The second covered the whole video, but its times drifted by almost 20 minutes against the chapter list, and the last quarter was not translated. Clips could not be tried: the chat interface ignores them.
 

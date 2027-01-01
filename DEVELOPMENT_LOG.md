@@ -113,3 +113,11 @@
 **Later the same day.** One real video was transcribed through Gemini's chat interface. The text covered the whole video. Times drifted by almost 20 minutes and the last quarter stayed in Hindi-English (TD-18). Fixed: the time format in the prompt, and garbled answers now fail instead of losing lines.
 
 **Time drift fixed.** Transcripts now use `gemini-3.5-flash` by default. Recorded in EXPERIMENTS.md, "AI transcript trial". One video only, through the chat interface; the app's own requests are still not verified.
+
+## 2027-01-01: Closing work
+
+**Done.** YouTube links and files up to 14 MB now use Gemini's chat interface. Busy replies are retried. New README with screenshots and workflow diagrams, and a contributing guide.
+
+**Checked.** With real Gemini replies in the running app: a YouTube link, and a short video with upload, transcript, cited answer, summary, and download. A sound file and a photo through the same code. Docker images rebuilt; a 7 MB upload went through the stack. Tests pass.
+
+**Not verified.** Files over 14 MB (Google's upload steps), downloading from another website, real Gemini calls from inside Docker, video playback from YouTube, and a screen reader.

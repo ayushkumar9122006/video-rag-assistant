@@ -69,6 +69,8 @@ Each run saves its dataset version, Git commit, full configuration, model revisi
 
 The lite model also left about the last quarter in Hindi-English.
 
+Later the same day the app itself (worker and `gemini-3.5-flash`) transcribed the video in English in 235 s: 425 lines, the last at 53:04. A test video of 17 s with known narration, and its sound and slide alone, came back with the narration and slide text correct.
+
 ## Running
 
 ```bash
