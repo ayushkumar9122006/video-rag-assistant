@@ -2,16 +2,16 @@
  "id": "E1",
  "title": "Chunking strategy",
  "question": "Which way of splitting transcripts finds the labelled moments best?",
- "created_at": "2026-12-26T01:29:35+00:00",
- "git_commit": "de37900e8facfd09a5dd9366ac2710b168c739e5",
+ "created_at": "2027-01-01T16:35:24+00:00",
+ "git_commit": "6c11fe4fe1428e9fd10195238472f7f5470ae15b",
  "dataset": {
   "name": "yti-math-lectures",
   "version": "1.0",
-  "content_hash": "5e5136be13a13137",
+  "content_hash": "0e513fdb2b68467c",
   "split": "test",
   "questions": 139,
   "videos": 14,
-  "review_status": "Drafted, not human-reviewed"
+  "review_status": "Reviewed by a person"
  },
  "models": {
   "embedding (all-MiniLM-L6-v2)": "sentence-transformers/all-MiniLM-L6-v2@1110a243"
