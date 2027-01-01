@@ -280,6 +280,137 @@
     }
    }
   },
+  "/api/v1/videos/upload": {
+   "post": {
+    "tags": [
+     "videos"
+    ],
+    "summary": "Add Recording",
+    "description": "Add a video from a file. Its transcript is written from the sound.",
+    "operationId": "add_recording",
+    "requestBody": {
+     "content": {
+      "multipart/form-data": {
+       "schema": {
+        "$ref": "#/components/schemas/Body_add_recording"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/VideoOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/videos/{video_id}/media": {
+   "put": {
+    "tags": [
+     "videos"
+    ],
+    "summary": "Upload Recording",
+    "description": "Make the transcript of a video from its sound.",
+    "operationId": "upload_recording",
+    "parameters": [
+     {
+      "name": "video_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Video Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "multipart/form-data": {
+       "schema": {
+        "$ref": "#/components/schemas/Body_upload_recording"
+       }
+      }
+     }
+    },
+    "responses": {
+     "202": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/JobOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/media/{key}": {
+   "get": {
+    "tags": [
+     "videos"
+    ],
+    "summary": "Get Recording",
+    "description": "The file of an uploaded recording, for the player. Supports byte ranges.",
+    "operationId": "get_recording",
+    "parameters": [
+     {
+      "name": "key",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Key"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/api/v1/videos/{video_id}/reindex": {
    "post": {
     "tags": [
@@ -1485,6 +1616,70 @@
      "created_at"
     ],
     "title": "AttemptSummary"
+   },
+   "Body_add_recording": {
+    "properties": {
+     "file": {
+      "type": "string",
+      "format": "binary",
+      "contentMediaType": "application/octet-stream",
+      "title": "File",
+      "description": "A video or audio file"
+     },
+     "task": {
+      "type": "string",
+      "enum": [
+       "transcribe",
+       "translate"
+      ],
+      "title": "Task",
+      "description": "Write the words as spoken, or translated into English",
+      "default": "transcribe"
+     },
+     "title": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 300
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Title"
+     }
+    },
+    "type": "object",
+    "required": [
+     "file"
+    ],
+    "title": "Body_add_recording"
+   },
+   "Body_upload_recording": {
+    "properties": {
+     "file": {
+      "type": "string",
+      "format": "binary",
+      "contentMediaType": "application/octet-stream",
+      "title": "File",
+      "description": "A video or audio file"
+     },
+     "task": {
+      "type": "string",
+      "enum": [
+       "transcribe",
+       "translate"
+      ],
+      "title": "Task",
+      "description": "Write the words as spoken, or translated into English",
+      "default": "transcribe"
+     }
+    },
+    "type": "object",
+    "required": [
+     "file"
+    ],
+    "title": "Body_upload_recording"
    },
    "Body_upload_transcript": {
     "properties": {

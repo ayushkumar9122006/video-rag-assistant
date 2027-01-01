@@ -1,0 +1,109 @@
+"""Recordings the user uploads, and the request to write down what is said in them."""
+
+import hashlib
+import json
+import shutil
+from dataclasses import dataclass
+from pathlib import Path
+from typing import BinaryIO
+
+from app.config import get_settings
+from app.errors import AppError
+
+# Uploaded recordings without a YouTube link get this kind of key instead of a video ID.
+# "~" cannot occur in a YouTube ID, so the two never collide.
+UPLOAD_PREFIX = "~"
+TYPES = {
+    ".mp4": "video/mp4",
+    ".m4v": "video/mp4",
+    ".webm": "video/webm",
+    ".mkv": "video/x-matroska",
+    ".mov": "video/quicktime",
+    ".mp3": "audio/mpeg",
+    ".m4a": "audio/mp4",
+    ".wav": "audio/wav",
+    ".ogg": "audio/ogg",
+    ".flac": "audio/flac",
+}
+
+
+def is_upload(youtube_id: str) -> bool:
+    return youtube_id.startswith(UPLOAD_PREFIX)
+
+
+@dataclass(frozen=True)
+class Received:
+    path: Path
+    suffix: str
+    digest: str
+
+    @property
+    def upload_key(self) -> str:
+        return UPLOAD_PREFIX + self.digest[:10]
+
+
+def _root() -> Path:
+    return get_settings().data_dir / "media"
+
+
+def folder(video_id: int) -> Path:
+    return _root() / str(video_id)
+
+
+def receive(stream: BinaryIO, filename: str) -> Received:
+    """Copy an upload to a temporary file, refusing other types and oversized files."""
+    suffix = Path(filename).suffix.lower()
+    if suffix not in TYPES:
+        raise AppError(
+            "unsupported_media", f"Upload a video or audio file: {', '.join(TYPES)}.", 415
+        )
+    limit = get_settings().max_media_bytes
+    incoming = _root() / "incoming"
+    incoming.mkdir(parents=True, exist_ok=True)
+    digest, size = hashlib.sha256(), 0
+    path = incoming / f"{id(stream)}-{hashlib.sha256(filename.encode()).hexdigest()[:8]}"
+    try:
+        with path.open("wb") as out:
+            while block := stream.read(1 << 20):
+                size += len(block)
+                if size > limit:
+                    raise AppError("file_too_large", "The recording is too large.", 413)
+                digest.update(block)
+                out.write(block)
+        if not size:
+            raise AppError("empty_file", "The file is empty.", 422)
+    except BaseException:
+        path.unlink(missing_ok=True)
+        raise
+    return Received(path, suffix, digest.hexdigest())
+
+
+def store(video_id: int, received: Received, *, translate: bool) -> None:
+    """Keep the recording and note that it still has to be transcribed."""
+    target = folder(video_id)
+    target.mkdir(parents=True, exist_ok=True)
+    for old in target.glob("source.*"):
+        old.unlink()
+    received.path.replace(target / f"source{received.suffix}")
+    (target / "request.json").write_text(json.dumps({"translate": translate}))
+
+
+def recording(video_id: int) -> Path | None:
+    return next(iter(sorted(folder(video_id).glob("source.*"))), None)
+
+
+def pending(video_id: int) -> dict | None:
+    """The transcription still to be done, if any."""
+    request = folder(video_id) / "request.json"
+    return json.loads(request.read_text()) if request.exists() else None
+
+
+def finished(video_id: int, *, keep_recording: bool) -> None:
+    (folder(video_id) / "request.json").unlink(missing_ok=True)
+    # A video with a YouTube link is played from YouTube, so its file has served its purpose.
+    if not keep_recording:
+        remove(video_id)
+
+
+def remove(video_id: int) -> None:
+    shutil.rmtree(folder(video_id), ignore_errors=True)

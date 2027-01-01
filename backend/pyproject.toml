@@ -19,6 +19,7 @@ dependencies = [
   "sentence-transformers",
   "torch",
   "youtube-transcript-api",
+  "faster-whisper>=1.1",
 ]
 
 [dependency-groups]

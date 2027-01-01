@@ -8,7 +8,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.database.base import Base, one_of
 
 VIDEO_STATUSES = ("needs_transcript", "queued", "processing", "ready", "failed")
-TRANSCRIPT_SOURCES = ("upload", "autofetch")
+TRANSCRIPT_SOURCES = ("upload", "autofetch", "speech")
 JOB_STATUSES = ("queued", "running", "succeeded", "failed")
 
 

@@ -2,6 +2,7 @@
 
 import shutil
 from collections.abc import Sequence
+from pathlib import PurePosixPath
 
 from sqlalchemy import delete, exists, select
 from sqlalchemy.dialects.postgresql import insert
@@ -13,6 +14,7 @@ from app.errors import AppError, NotFound
 from app.ingestion.captions import parse_transcript
 from app.ingestion.youtube import fetch_metadata, parse_video_id
 from app.jobs import queue
+from app.services import media
 from app.services.transcripts import active_transcript, save_transcript
 
 
@@ -78,13 +80,64 @@ def upload_transcript(session: Session, video: Video, raw: bytes, language: str)
         raise AppError("file_too_large", "The transcript file is too large.", 413)
     segments = parse_transcript(raw, settings.max_segments)
     save_transcript(session, video, segments, source="upload", language=language)
+    # A caption file given now replaces a transcription that has not happened yet.
+    if media.pending(video.id) is not None:
+        media.finished(video.id, keep_recording=media.is_upload(video.youtube_id))
     return queue_ingestion(session, video)
+
+
+def upload_recording(
+    session: Session, video: Video, received: media.Received, *, translate: bool
+) -> Job:
+    media.store(video.id, received, translate=translate)
+    return queue_ingestion(session, video)
+
+
+def add_recording(
+    session: Session,
+    user_id: int,
+    received: media.Received,
+    filename: str,
+    title: str | None,
+    *,
+    translate: bool,
+) -> tuple[Video, bool]:
+    """Add a recording that has no YouTube link. The same file is one video."""
+    key = received.upload_key
+    # Browsers may send a Windows path.
+    name = PurePosixPath(filename.replace("\\", "/")).stem.strip()
+    new_id = session.scalar(
+        insert(Video)
+        .values(youtube_id=key, title=title or name[:300] or "Recording", status="needs_transcript")
+        .on_conflict_do_nothing()
+        .returning(Video.id)
+    )
+    video = session.scalars(select(Video).where(Video.youtube_id == key)).one()
+    session.execute(
+        insert(LibraryItem).values(user_id=user_id, video_id=video.id).on_conflict_do_nothing()
+    )
+    upload_recording(session, video, received, translate=translate)
+    return video, new_id is not None
+
+
+def recording_for(session: Session, user_id: int, key: str) -> tuple[Video, str]:
+    """The stored file of an uploaded recording in this user's library, and its type."""
+    video = session.scalars(
+        select(Video)
+        .join(LibraryItem, LibraryItem.video_id == Video.id)
+        .where(Video.youtube_id == key, LibraryItem.user_id == user_id)
+    ).first()
+    path = media.recording(video.id) if video and media.is_upload(key) else None
+    if video is None or path is None:
+        raise NotFound("Recording")
+    return video, str(path)
 
 
 def retry_ingestion(session: Session, video: Video) -> Job:
     if (
         active_transcript(session, video.id) is None
-        and not get_settings().transcript_autofetch_enabled
+        and media.pending(video.id) is None
+        and (media.is_upload(video.youtube_id) or not get_settings().transcript_autofetch_enabled)
     ):
         raise AppError("needs_transcript", "Upload a transcript for this video first.", 409)
     return queue_ingestion(session, video)
@@ -101,3 +154,4 @@ def remove_video(session: Session, user_id: int, video_id: int) -> None:
         session.flush()
         # The rows are gone, so nothing can open these files any more.
         shutil.rmtree(get_settings().data_dir / "indexes" / str(video_id), ignore_errors=True)
+        media.remove(video_id)

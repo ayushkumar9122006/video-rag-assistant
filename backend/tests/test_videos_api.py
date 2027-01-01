@@ -6,6 +6,7 @@ from app import worker
 from app.config import get_settings
 from app.errors import AppError
 from app.ingestion.autofetch import FetchedTranscript
+from app.ingestion.speech import Transcription
 from app.ingestion.youtube import VideoMetadata
 from app.preprocessing.types import Segment
 from app.services import ingest, videos
@@ -119,3 +120,92 @@ def test_autofetch_success_and_failure(client, monkeypatch):
     worker.run_once()
     video = client.get(f"/api/v1/videos/{second}").json()
     assert (video["status"], video["error_code"]) == ("needs_transcript", "fetch_blocked")
+
+
+@pytest.fixture
+def speech(monkeypatch):
+    """Replace the speech model. Records how it was called."""
+    calls = []
+
+    def fake(path, *, model, translate, progress):
+        calls.append({"bytes": path.read_bytes(), "translate": translate})
+        progress(0.5)
+        progress(1.0)
+        language = "en" if translate else "hi"
+        return Transcription([Segment("A parser shapes the output.", 1.5, 4.0)], language)
+
+    monkeypatch.setattr(ingest, "transcribe", fake)
+    return calls
+
+
+def send(client, name="Lesson 1.mp4", data=b"sound", **form):
+    return client.post("/api/v1/videos/upload", files={"file": (name, data)}, data=form)
+
+
+def test_a_recording_is_transcribed_and_can_be_played(client, speech):
+    created = send(client, task="translate")
+    assert created.status_code == 201
+    video = created.json()
+    assert video["title"] == "Lesson 1"
+    assert video["youtube_id"].startswith("~")
+    assert worker.run_once()
+    assert status(client, video["id"]) == "ready"
+
+    transcript = client.get(f"/api/v1/videos/{video['id']}/transcript").json()
+    assert (transcript["source"], transcript["language"]) == ("speech", "en")
+    assert transcript["segments"][0]["start_s"] == 1.5
+    assert speech == [{"bytes": b"sound", "translate": True}]
+
+    part = client.get(f"/api/v1/media/{video['youtube_id']}", headers={"Range": "bytes=1-3"})
+    assert (part.status_code, part.content, part.headers["content-type"]) == (
+        206,
+        b"oun",
+        "video/mp4",
+    )
+
+    folder = get_settings().data_dir / "media" / str(video["id"])
+    assert client.delete(f"/api/v1/videos/{video['id']}").status_code == 204
+    assert not folder.exists()
+    assert client.get(f"/api/v1/media/{video['youtube_id']}").status_code == 404
+
+
+def test_the_same_file_is_one_video(client, speech):
+    first = send(client).json()
+    again = send(client, name="copy.mp4")
+    assert (again.status_code, again.json()["id"]) == (200, first["id"])
+
+
+def test_a_recording_for_a_youtube_video_replaces_its_transcript(client, speech):
+    video_id = add(client).json()["id"]
+    upload(client, video_id)
+    assert worker.run_once()
+
+    files = {"file": ("talk.mp3", b"sound")}
+    assert client.put(f"/api/v1/videos/{video_id}/media", files=files).status_code == 202
+    assert worker.run_once()
+
+    transcript = client.get(f"/api/v1/videos/{video_id}/transcript").json()
+    assert (transcript["source"], transcript["language"]) == ("speech", "hi")
+    assert status(client, video_id) == "ready"
+    # YouTube plays it, so the file is not kept.
+    assert not (get_settings().data_dir / "media" / str(video_id)).exists()
+
+
+def test_a_failed_transcription_can_be_retried(client, speech, monkeypatch):
+    def broken(*args, **kwargs):
+        raise AppError("no_speech", "No speech was found in this recording.")
+
+    monkeypatch.setattr(ingest, "transcribe", broken)
+    video_id = send(client).json()["id"]
+    assert worker.run_once()
+    assert status(client, video_id) == "failed"
+    assert client.post(f"/api/v1/videos/{video_id}/reindex").status_code == 202
+
+
+def test_recording_uploads_are_checked(client, monkeypatch):
+    assert send(client, name="notes.txt").json()["error"]["code"] == "unsupported_media"
+    assert send(client, data=b"").json()["error"]["code"] == "empty_file"
+    monkeypatch.setattr(get_settings(), "max_media_bytes", 3)
+    assert send(client).status_code == 413
+    assert client.get("/api/v1/videos").json() == []
+    assert list((get_settings().data_dir / "media").rglob("*.*")) == []

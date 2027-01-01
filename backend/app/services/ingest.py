@@ -10,6 +10,8 @@ from app.database.session import session_scope
 from app.errors import AppError
 from app.ingestion.autofetch import fetch_transcript
 from app.ingestion.captions import validate
+from app.ingestion.speech import transcribe
+from app.services import media
 from app.services.indexing import build_active_index
 from app.services.transcripts import active_transcript, save_transcript
 
@@ -17,7 +19,43 @@ log = logging.getLogger(__name__)
 Report = Callable[[str, float], None]
 
 
-def _ensure_transcript(video_id: int) -> int:
+def _transcribe(video_id: int, translate: bool, report: Report) -> int:
+    """Write down what is said in the uploaded recording."""
+    settings = get_settings()
+    path = media.recording(video_id)
+    if path is None:
+        raise AppError("needs_transcript", "Upload the recording again.")
+    shown = 0.0
+
+    def progress(done: float) -> None:
+        nonlocal shown
+        # Each report is a database write, so not one per sentence.
+        if done - shown >= 0.02:
+            shown = done
+            report("speech", 0.05 + 0.5 * done)
+
+    report("speech", 0.05)
+    result = transcribe(path, model=settings.speech_model, translate=translate, progress=progress)
+    segments = validate(result.segments, settings.max_segments)
+    with session_scope() as session:
+        video = session.get(Video, video_id)
+        if video is None:
+            raise AppError("video_deleted", "The video was removed.")
+        transcript = save_transcript(
+            session,
+            video,
+            segments,
+            source="speech",
+            language=result.language,
+            is_generated=True,
+        )
+        keep = media.is_upload(video.youtube_id)
+        transcript_id = transcript.id
+    media.finished(video_id, keep_recording=keep)
+    return transcript_id
+
+
+def _ensure_transcript(video_id: int, report: Report) -> int:
     """Return the active transcript's ID, fetching one if that is allowed."""
     settings = get_settings()
     with session_scope() as session:
@@ -26,9 +64,12 @@ def _ensure_transcript(video_id: int) -> int:
             raise AppError("video_deleted", "The video was removed.")
         video.status = "processing"
         youtube_id = video.youtube_id
-        if transcript := active_transcript(session, video_id):
+        request = media.pending(video_id)
+        if request is None and (transcript := active_transcript(session, video_id)):
             return transcript.id
-    if not settings.transcript_autofetch_enabled:
+    if request is not None:
+        return _transcribe(video_id, request["translate"], report)
+    if not settings.transcript_autofetch_enabled or media.is_upload(youtube_id):
         raise AppError("needs_transcript", "Upload a transcript for this video.")
     fetched = fetch_transcript(youtube_id, settings.transcript_languages)
     segments = validate(fetched.segments, settings.max_segments)
@@ -47,7 +88,7 @@ def run(payload: dict[str, Any], report: Report) -> None:
     video_id = payload["video_id"]
     while True:
         report("transcript", 0.05)
-        transcript_id = _ensure_transcript(video_id)
+        transcript_id = _ensure_transcript(video_id, report)
         build_active_index(video_id, transcript_id, report)
         with session_scope() as session:
             video = session.get(Video, video_id, with_for_update=True)
@@ -55,7 +96,8 @@ def run(payload: dict[str, Any], report: Report) -> None:
                 return
             latest = active_transcript(session, video_id)
             # Go again if a new transcript was uploaded while this one was being indexed.
-            if latest is None or latest.id == transcript_id:
+            # The same goes for a recording uploaded in the meantime.
+            if media.pending(video_id) is None and (latest is None or latest.id == transcript_id):
                 video.status = "ready"
                 return
 
@@ -66,6 +108,9 @@ def on_failure(payload: dict[str, Any], code: str, message: str) -> None:
         video = session.get(Video, payload["video_id"])
         if video is None:
             return
-        has_transcript = active_transcript(session, video.id) is not None
+        has_transcript = (
+            active_transcript(session, video.id) is not None
+            or media.pending(video.id) is not None  # the recording is kept, so it can be retried
+        )
         video.status = "failed" if has_transcript else "needs_transcript"
         video.error_code, video.error_message = code, message

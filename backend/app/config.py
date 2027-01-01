@@ -25,6 +25,10 @@ class Settings(BaseSettings):
     max_upload_bytes: int = 5_000_000
     max_segments: int = 50_000
 
+    # Speech-to-text for uploaded recordings. Larger models are slower and more accurate.
+    speech_model: str = "small"
+    max_media_bytes: int = 1_000_000_000
+
     embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
     embedding_batch_size: int = 32
     reranker_model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"

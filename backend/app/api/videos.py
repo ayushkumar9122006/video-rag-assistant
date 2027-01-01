@@ -2,6 +2,7 @@ from datetime import datetime
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, File, Form, Response, UploadFile
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field, StringConstraints
 from sqlalchemy import select
 
@@ -9,6 +10,7 @@ from app.api.deps import Config, CurrentUser, Db
 from app.api.schemas import Orm
 from app.database.models import Job, TranscriptSegment
 from app.errors import AppError, NotFound
+from app.services import media
 from app.services import videos as service
 from app.services.transcripts import active_transcript
 
@@ -95,6 +97,62 @@ def upload_transcript(
     video = service.get_video(session, user.id, video_id)
     raw = file.file.read(settings.max_upload_bytes + 1)
     return JobOut.model_validate(service.upload_transcript(session, video, raw, language))
+
+
+Task = Annotated[
+    Literal["transcribe", "translate"],
+    Form(description="Write the words as spoken, or translated into English"),
+]
+Recording = Annotated[UploadFile, File(description="A video or audio file")]
+
+
+@router.post("/videos/upload", status_code=201)
+def add_recording(
+    session: Db,
+    user: CurrentUser,
+    response: Response,
+    file: Recording,
+    task: Task = "transcribe",
+    title: Annotated[str | None, Form(max_length=300)] = None,
+) -> VideoOut:
+    """Add a video from a file. Its transcript is written from the sound."""
+    received = media.receive(file.file, file.filename or "")
+    try:
+        video, created = service.add_recording(
+            session,
+            user.id,
+            received,
+            file.filename or "",
+            (title or "").strip() or None,
+            translate=task == "translate",
+        )
+    finally:
+        received.path.unlink(missing_ok=True)
+    if not created:
+        response.status_code = 200
+    return VideoOut.model_validate(video)
+
+
+@router.put("/videos/{video_id}/media", status_code=202)
+def upload_recording(
+    video_id: int, session: Db, user: CurrentUser, file: Recording, task: Task = "transcribe"
+) -> JobOut:
+    """Make the transcript of a video from its sound."""
+    video = service.get_video(session, user.id, video_id)
+    received = media.receive(file.file, file.filename or "")
+    try:
+        job = service.upload_recording(session, video, received, translate=task == "translate")
+    finally:
+        received.path.unlink(missing_ok=True)
+    return JobOut.model_validate(job)
+
+
+@router.get("/media/{key}", response_class=FileResponse)
+def get_recording(key: str, session: Db, user: CurrentUser) -> FileResponse:
+    """The file of an uploaded recording, for the player. Supports byte ranges."""
+    _, path = service.recording_for(session, user.id, key)
+    suffix = path[path.rfind(".") :]
+    return FileResponse(path, media_type=media.TYPES[suffix])
 
 
 @router.get("/videos/{video_id}/transcript")
