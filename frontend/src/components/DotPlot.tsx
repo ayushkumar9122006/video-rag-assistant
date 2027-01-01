@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { Experiment } from "../services/api";
+import { ScrollArea } from "./ui";
 
 type Variant = Experiment["variants"][number];
 
@@ -39,7 +40,7 @@ export function DotPlot({
   const height = rows.length * ROW + 34;
   const shown = active === undefined ? undefined : rows[active];
   return (
-    <div className="relative overflow-x-auto">
+    <ScrollArea label={`Chart: ${label}`}>
       <svg
         viewBox={`0 0 ${WIDTH} ${height}`}
         className="w-full min-w-[34rem]"
@@ -64,7 +65,7 @@ export function DotPlot({
                 {name}
               </text>
               {e.low != null && e.high != null && (
-                <line x1={x(e.low)} x2={x(e.high)} y1={y} y2={y} stroke="var(--c-accent)" strokeWidth={2} strokeLinecap="round" opacity={0.55} />
+                <line x1={x(e.low)} x2={x(e.high)} y1={y} y2={y} stroke="var(--c-accent)" strokeWidth={2} strokeLinecap="round" opacity={0.8} />
               )}
               <circle cx={x(e.mean)} cy={y} r={6} fill="var(--c-accent)" stroke="var(--c-card)" strokeWidth={2} />
               <text x={x(e.high ?? e.mean) + 12} y={y + 4} fontSize={12} fill="var(--c-ink)">
@@ -82,6 +83,6 @@ export function DotPlot({
               : "")
           : "Dots are means. Lines are 95% intervals."}
       </p>
-    </div>
+    </ScrollArea>
   );
 }

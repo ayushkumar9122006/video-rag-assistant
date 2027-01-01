@@ -1,7 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { type FormEvent, useState } from "react";
+import { type FormEvent, useRef, useState } from "react";
 import Markdown from "react-markdown";
 import { api, type Note, type NoteWrite, type Video } from "../services/api";
+import { announce } from "../services/announce";
 import { formatTime } from "../services/time";
 import { usePlayer } from "./player";
 import { Timestamp } from "./Timestamp";
@@ -12,10 +13,17 @@ import { useVideos } from "./videoStatus";
 export function NotesPanel({ video }: { video?: Video }) {
   const notes = useQuery({ queryKey: ["notes", video?.id ?? "all"], queryFn: () => api.notes(video?.id) });
   const [editing, setEditing] = useState<number | "new">();
+  const panel = useRef<HTMLElement>(null);
+  // The form or card that had focus is gone by then.
+  const done = (message?: string) => {
+    setEditing(undefined);
+    panel.current?.focus();
+    if (message) announce(message);
+  };
   return (
-    <div className="space-y-4">
+    <section ref={panel} tabIndex={-1} aria-label="My notes" className="space-y-4 outline-none">
       {editing === "new" ? (
-        <NoteForm video={video} onDone={() => setEditing(undefined)} />
+        <NoteForm video={video} onDone={done} />
       ) : (
         <Button variant="secondary" onClick={() => setEditing("new")}>
           Write a note
@@ -30,27 +38,30 @@ export function NotesPanel({ video }: { video?: Video }) {
         {notes.data?.map((n) => (
           <li key={n.id} className="rounded-xl border border-line bg-card p-4">
             {editing === n.id ? (
-              <NoteForm note={n} video={video} onDone={() => setEditing(undefined)} />
+              <NoteForm note={n} video={video} onDone={done} />
             ) : (
-              <NoteCard note={n} onEdit={() => setEditing(n.id)} />
+              <NoteCard note={n} onEdit={() => setEditing(n.id)} onDeleted={() => done("Note deleted")} />
             )}
           </li>
         ))}
       </ul>
-    </div>
+    </section>
   );
 }
 
-function NoteCard({ note, onEdit }: { note: Note; onEdit: () => void }) {
+function NoteCard({ note, onEdit, onDeleted }: { note: Note; onEdit: () => void; onDeleted: () => void }) {
   const client = useQueryClient();
   const video = useVideos().data?.find((v) => v.id === note.video_id);
   const remove = useMutation({
     mutationFn: () => api.deleteNote(note.id),
-    onSuccess: () => client.invalidateQueries({ queryKey: ["notes"] }),
+    onSuccess: () => {
+      client.invalidateQueries({ queryKey: ["notes"] });
+      onDeleted();
+    },
   });
   return (
     <>
-      <h3 className="font-semibold">{note.title}</h3>
+      <h2 className="text-base">{note.title}</h2>
       {video && (
         <div className="mt-1 text-sm">
           <Timestamp
@@ -63,12 +74,13 @@ function NoteCard({ note, onEdit }: { note: Note; onEdit: () => void }) {
         <Markdown components={{ img: () => null }}>{note.body}</Markdown>
       </div>
       <div className="mt-3 flex gap-2">
-        <Button variant="secondary" className="min-h-8 px-3 py-1" onClick={onEdit}>
+        <Button variant="secondary" className="min-h-8 px-3 py-1" aria-label={`Edit ${note.title}`} onClick={onEdit}>
           Edit
         </Button>
         <Button
           variant="danger"
           className="min-h-8 px-3 py-1"
+          aria-label={`Delete ${note.title}`}
           busy={remove.isPending}
           onClick={() => {
             if (confirm(`Delete “${note.title}”?`)) remove.mutate();
@@ -82,7 +94,7 @@ function NoteCard({ note, onEdit }: { note: Note; onEdit: () => void }) {
   );
 }
 
-function NoteForm({ note, video, onDone }: { note?: Note; video?: Video; onDone: () => void }) {
+function NoteForm({ note, video, onDone }: { note?: Note; video?: Video; onDone: (message?: string) => void }) {
   const client = useQueryClient();
   const player = usePlayer();
   const [draft, setDraft] = useState<NoteWrite>(() => {
@@ -95,7 +107,7 @@ function NoteForm({ note, video, onDone }: { note?: Note; video?: Video; onDone:
     mutationFn: () => (note ? api.updateNote(note.id, draft) : api.createNote(draft)),
     onSuccess: () => {
       client.invalidateQueries({ queryKey: ["notes"] });
-      onDone();
+      onDone("Note saved");
     },
   });
   return (
@@ -108,6 +120,7 @@ function NoteForm({ note, video, onDone }: { note?: Note; video?: Video; onDone:
     >
       <Field label="Title">
         <input
+          autoFocus
           required
           maxLength={200}
           className={inputClass}
@@ -131,7 +144,7 @@ function NoteForm({ note, video, onDone }: { note?: Note; video?: Video; onDone:
         <Button type="submit" busy={save.isPending} disabled={!draft.title.trim()}>
           Save note
         </Button>
-        <Button variant="secondary" onClick={onDone}>
+        <Button variant="secondary" onClick={() => onDone()}>
           Cancel
         </Button>
       </div>

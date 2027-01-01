@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { api, type MaterialDetail, type Schema } from "../services/api";
 import { Sources, when } from "./Study";
 import { Badge, Button, ErrorNote } from "./ui";
@@ -14,14 +14,20 @@ export function Quiz({ material, questions }: { material: MaterialDetail; questi
   });
   const result = submit.data;
   const answered = answers.filter((a) => a !== null).length;
+  // "Check answers" and "Try again" replace each other, so focus needs somewhere to go.
+  const score = useRef<HTMLParagraphElement>(null);
+  const list = useRef<HTMLOListElement>(null);
+  useEffect(() => {
+    if (result) score.current?.focus();
+  }, [result]);
   return (
     <div className="space-y-6">
       {result && (
-        <p role="status" className="rounded-lg bg-sunk px-4 py-3 text-lg font-semibold">
+        <p ref={score} tabIndex={-1} className="rounded-lg bg-sunk px-4 py-3 text-lg font-semibold">
           You got {result.score} of {result.total} right.
         </p>
       )}
-      <ol className="space-y-6">
+      <ol ref={list} tabIndex={-1} aria-label="Questions" className="space-y-6 outline-none">
         {questions.map((q, i) => {
           const checked = result?.results[i];
           return (
@@ -72,6 +78,7 @@ export function Quiz({ material, questions }: { material: MaterialDetail; questi
           onClick={() => {
             submit.reset();
             setAnswers(questions.map(() => null));
+            list.current?.focus();
           }}
         >
           Try again

@@ -8,6 +8,7 @@
   --c-ink: light-dark(#1b2426, #e9ecea);
   --c-muted: light-dark(#5b676a, #9fabad);
   --c-line: light-dark(#dcdad2, #323c3f);
+  --c-edge: light-dark(#7d888a, #768386);
   --c-accent: light-dark(#0f5c5c, #6cc5bd);
   --c-on-accent: light-dark(#ffffff, #0d1f1f);
   --c-mark: light-dark(#fbe9c3, #4a3a16);
@@ -22,6 +23,7 @@
   --color-ink: var(--c-ink);
   --color-muted: var(--c-muted);
   --color-line: var(--c-line);
+  --color-edge: var(--c-edge);
   --color-accent: var(--c-accent);
   --color-on-accent: var(--c-on-accent);
   --color-mark: var(--c-mark);

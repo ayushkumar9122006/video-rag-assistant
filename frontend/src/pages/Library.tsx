@@ -4,6 +4,7 @@ import { Link } from "react-router";
 import { Button, Empty, ErrorNote, inputClass, Loading, PageHeader } from "../components/ui";
 import { useInvalidateVideos, useVideos, VideoStatus } from "../components/videoStatus";
 import { api, type Video } from "../services/api";
+import { announce, useAnnounceCount } from "../services/announce";
 import { formatTime } from "../services/time";
 
 export const linkButton =
@@ -14,6 +15,7 @@ export function Library() {
   const [filter, setFilter] = useState("");
   const needle = filter.trim().toLowerCase();
   const shown = videos.data?.filter((v) => `${v.title} ${v.channel ?? ""}`.toLowerCase().includes(needle)) ?? [];
+  useAnnounceCount(filter, shown.length);
   return (
     <>
       <PageHeader title="Video library" actions={<Link to="/add" className={linkButton}>Add video</Link>} />
@@ -50,7 +52,13 @@ export function Library() {
 
 function VideoCard({ video }: { video: Video }) {
   const refresh = useInvalidateVideos();
-  const remove = useMutation({ mutationFn: () => api.deleteVideo(video.id), onSuccess: refresh });
+  const remove = useMutation({
+    mutationFn: () => api.deleteVideo(video.id),
+    onSuccess: () => {
+      announce("Video removed");
+      refresh();
+    },
+  });
   return (
     <li className="flex flex-col overflow-hidden rounded-xl border border-line bg-card">
       <Link to={`/videos/${video.id}`} className="group block">

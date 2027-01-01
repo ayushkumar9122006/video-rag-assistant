@@ -49,7 +49,7 @@ it("asks a question and plays the cited moment", async () => {
   });
   // Links written by the model are not followed.
   expect(within(conversation).queryByRole("link", { name: "this" })).toBeNull();
-  await userEvent.click(within(conversation).getAllByRole("button", { name: "Play Neural networks from 1:15" })[0]!);
+  await userEvent.click(within(conversation).getAllByRole("button", { name: "Play 1:15 Neural networks" })[0]!);
   expect(youtube).toContainEqual(["seekTo", 75.9, true]);
 });
 
@@ -93,7 +93,7 @@ it("switches the player before seeking when a citation is from another video", a
   await userEvent.click(await screen.findByLabelText("Neural networks"));
   await userEvent.click(screen.getByLabelText("Linear algebra"));
   await userEvent.click(await screen.findByRole("button", { name: "How do they differ?" }));
-  await userEvent.click((await screen.findAllByRole("button", { name: "Play Linear algebra from 0:30" }))[0]!);
+  await userEvent.click((await screen.findAllByRole("button", { name: "Play 0:30 Linear algebra" }))[0]!);
   expect(youtube).toContainEqual(["loadVideoById", { videoId: "bbbbbbbbbbb", startSeconds: 30 }]);
 });
 
@@ -129,7 +129,8 @@ it("takes a quiz and shows the explanations afterwards", async () => {
   await userEvent.click(await screen.findByLabelText("b"));
   expect(screen.queryByText(/Since/)).toBeNull();
   await userEvent.click(screen.getByRole("button", { name: "Check answers" }));
-  expect(await screen.findByRole("status")).toHaveTextContent("You got 1 of 2 right.");
+  const score = await screen.findByText("You got 1 of 2 right.");
+  await waitFor(() => expect(score).toHaveFocus());
   expect(calls.find((c) => c.key === "POST /materials/9/attempts")?.body).toEqual({ answers: [1, null] });
   expect(screen.getByText(/Since e/)).toHaveTextContent("Skipped.");
   // Outside a workspace, a time links to one.
@@ -264,5 +265,23 @@ it("names the video beside every time when material covers several", async () =>
   await userEvent.click(screen.getByLabelText("Linear algebra"));
   await userEvent.click(await screen.findByRole("tab", { name: "Compare" }));
   await userEvent.click(await screen.findByRole("button", { name: /Comparison ·/ }));
-  expect(await screen.findByRole("button", { name: "Play Linear algebra from 0:11" })).toHaveTextContent("Linear algebra");
+  expect(await screen.findByRole("button", { name: "Play 0:11 Linear algebra" })).toHaveTextContent("Linear algebra");
+});
+
+it("tells screen reader users where they are and when an answer arrives", async () => {
+  mockApi({
+    ...base,
+    "POST /sessions": session,
+    "POST /sessions/5/messages": { question, answer },
+    "GET /sessions/5/messages": [question, answer],
+  });
+  renderApp(<App />, "/videos/1");
+  const box = await screen.findByLabelText("Your question");
+  expect(document.title).toBe("Neural networks · YouTube Intelligence");
+  await userEvent.type(box, "What is a neuron?{Enter}");
+  await waitFor(() => expect(document.getElementById("announcer")).toHaveTextContent("Answer ready"));
+
+  await userEvent.click(screen.getByRole("link", { name: "Library" }));
+  await waitFor(() => expect(document.title).toBe("Video library · YouTube Intelligence"));
+  expect(screen.getByRole("main")).toHaveFocus();
 });

@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { api, type Video } from "../services/api";
+import { useAnnounceCount } from "../services/announce";
 import { usePlayer } from "./player";
 import { Timestamp } from "./Timestamp";
 import { ErrorNote, inputClass, Loading } from "./ui";
@@ -34,6 +35,7 @@ export function Transcript({ video }: { video: Video }) {
     const needle = filter.trim().toLowerCase();
     return (segments ?? []).filter((s) => !needle || s.text.toLowerCase().includes(needle));
   }, [segments, filter]);
+  useAnnounceCount(filter, shown.length);
 
   if (query.isPending) return <Loading label="Loading transcript…" />;
   if (query.isError) return <ErrorNote error={query.error} onRetry={() => query.refetch()} />;

@@ -2,6 +2,7 @@ import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { api, type Citation, type Message, type Passage } from "../services/api";
+import { announce } from "../services/announce";
 import { Timestamp } from "./Timestamp";
 import { Badge, Button, ErrorNote } from "./ui";
 
@@ -70,7 +71,10 @@ export function AnswerView({ message, showTitle }: { message: Message; showTitle
         video_id: citations[0]?.video_id ?? null,
         start_s: citations[0]?.start_s ?? null,
       }),
-    onSuccess: () => client.invalidateQueries({ queryKey: ["notes"] }),
+    onSuccess: () => {
+      announce("Saved to notes");
+      client.invalidateQueries({ queryKey: ["notes"] });
+    },
   });
   const seconds = trace && ((trace.timings_ms.total ?? 0) + (trace.timings_ms.llm ?? 0)) / 1000;
   return (

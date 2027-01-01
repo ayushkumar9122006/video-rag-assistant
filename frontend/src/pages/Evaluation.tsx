@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { DotPlot } from "../components/DotPlot";
-import { Badge, Card, Empty, ErrorNote, Loading, PageHeader, Select } from "../components/ui";
+import { Badge, Card, Empty, ErrorNote, Loading, PageHeader, ScrollArea, Select } from "../components/ui";
 import { api, type Experiment } from "../services/api";
 
 const NAMES: Record<string, string> = {
@@ -54,6 +54,20 @@ export function Evaluation() {
   );
 }
 
+function Value({ metric, estimate: e }: { metric: string; estimate?: Experiment["variants"][number]["metrics"][string] }) {
+  if (!e) return "–";
+  return (
+    <>
+      {formatMetric(metric, e.mean)}
+      {e.low != null && e.high != null && (
+        <span className="block text-xs text-muted">
+          {formatMetric(metric, e.low)} to {formatMetric(metric, e.high)}
+        </span>
+      )}
+    </>
+  );
+}
+
 function ExperimentCard({ experiment: e }: { experiment: Experiment }) {
   const [metric, setMetric] = useState(e.primary_metric);
   const metrics = [...new Set(e.variants.flatMap((v) => Object.keys(v.metrics)))];
@@ -76,13 +90,13 @@ function ExperimentCard({ experiment: e }: { experiment: Experiment }) {
       <DotPlot variants={e.variants} metric={metric} label={metricName(metric)} format={(n) => formatMetric(metric, n)} />
       <details className="mt-4 text-sm">
         <summary className="cursor-pointer text-muted">All values</summary>
-        <div className="mt-2 overflow-x-auto">
+        <ScrollArea label={`All values: ${e.title}`} className="mt-2">
           <table className="w-full border-collapse whitespace-nowrap text-right tabular-nums">
             <thead>
               <tr className="border-b border-line text-muted">
-                <th className="py-2 pr-4 text-left font-medium">Variant</th>
+                <th scope="col" className="py-2 pr-4 text-left font-medium">Variant</th>
                 {metrics.map((m) => (
-                  <th key={m} className="px-3 py-2 font-medium">
+                  <th key={m} scope="col" className="px-3 py-2 font-medium">
                     {metricName(m)}
                   </th>
                 ))}
@@ -91,17 +105,17 @@ function ExperimentCard({ experiment: e }: { experiment: Experiment }) {
             <tbody>
               {e.variants.map((v) => (
                 <tr key={v.name} className="border-b border-line">
-                  <th className="py-2 pr-4 text-left font-medium">{v.name}</th>
+                  <th scope="row" className="py-2 pr-4 text-left font-medium">{v.name}</th>
                   {metrics.map((m) => (
                     <td key={m} className="px-3 py-2">
-                      {v.metrics[m] ? formatMetric(m, v.metrics[m].mean) : "–"}
+                      <Value metric={m} estimate={v.metrics[m]} />
                     </td>
                   ))}
                 </tr>
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollArea>
       </details>
       {!!e.notes?.length && (
         <ul className="mt-4 list-disc space-y-1 pl-5 text-sm">

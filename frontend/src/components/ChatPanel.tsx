@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { type FormEvent, useEffect, useRef, useState } from "react";
 import { api, type Level, type Message } from "../services/api";
+import { announce } from "../services/announce";
 import { AnswerView } from "./Answer";
 import { Button, ErrorNote, inputClass, Loading, Select } from "./ui";
 
@@ -38,6 +39,7 @@ export function ChatPanel({
       try {
         const exchange = await api.ask(id, { content, level });
         client.setQueryData<Message[]>(["messages", id], (old = []) => [...old, exchange.question, exchange.answer]);
+        announce(exchange.answer.outcome === "answered" ? "Answer ready" : "Not enough evidence in the videos");
         return id;
       } catch (error) {
         if (sessionId === undefined) await api.deleteSession(id).catch(() => undefined);

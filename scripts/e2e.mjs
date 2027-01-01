@@ -60,7 +60,7 @@ try {
   await step("an off-topic question is declined", async () => {
     await page.getByLabel("Your question").fill("What is the best recipe for sourdough bread?");
     await button("Ask").click();
-    await page.getByText("Not enough evidence").waitFor(LONG);
+    await page.getByText("Not enough evidence", { exact: true }).waitFor(LONG);
   });
   await step("save an answer and write a note", async () => {
     await button("Save to notes").first().click();

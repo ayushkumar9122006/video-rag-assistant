@@ -4,6 +4,7 @@ import { STRATEGIES } from "../components/Answer";
 import { SystemStatus } from "../components/SystemStatus";
 import { Button, Card, ErrorNote, Field, inputClass, Loading, PageHeader } from "../components/ui";
 import { useInvalidateVideos, useVideos } from "../components/videoStatus";
+import { announce } from "../services/announce";
 import { api, type Settings } from "../services/api";
 
 export function SettingsPage() {
@@ -53,7 +54,10 @@ function Form({ initial }: { initial: Settings }) {
   const [chunking, setChunking] = useState(initial.chunking);
   const save = useMutation({
     mutationFn: () => api.updateSettings({ retrieval, chunking }),
-    onSuccess: (data) => client.setQueryData(["settings"], data),
+    onSuccess: (data) => {
+      client.setQueryData(["settings"], data);
+      announce("Settings saved");
+    },
   });
   const number = (value: number, set: (n: number) => void, min: number, max: number) => (
     <input
@@ -80,7 +84,7 @@ function Form({ initial }: { initial: Settings }) {
         }}
       >
         <h2>Search</h2>
-        <Field label="Method" hint="Reranking is slower and usually more accurate.">
+        <Field label="Method" hint="Reranking is much slower, and was not more accurate in this project’s tests.">
           <select
             className={inputClass}
             value={retrieval.strategy}
@@ -142,7 +146,7 @@ function Form({ initial }: { initial: Settings }) {
             Save settings
           </Button>
           {save.isSuccess && (
-            <span role="status" className="text-sm text-good">
+            <span className="text-sm text-good">
               Saved
             </span>
           )}

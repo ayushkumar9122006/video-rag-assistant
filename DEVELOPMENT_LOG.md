@@ -87,3 +87,13 @@
 **Changed.** The `uv` image comes from Docker Hub instead of GitHub's registry, because the latter is blocked in the development environment.
 
 **Not verified.** Video playback and thumbnails, automatic transcript fetching, and, inside Docker, model downloads and language model answers. The development network blocks or cannot route these.
+
+## 2027-01-01: Accessibility audit
+
+**Done.** `scripts/a11y.mjs` runs axe-core (WCAG 2.2 A and AA) on all pages and workspace tabs, in light and dark mode and at 1280, 375, and 320 px. It also checks keyboard focus, page titles, input borders, and sideways scrolling, which axe does not.
+
+**Fixed.** Every page had the same title. Focus stayed behind when the page changed, and was lost after marking a quiz or saving a note. Screen readers were not told when an answer, a summary, or a search index was ready. Input borders had a contrast of 1.4 instead of 3. Wide tables and charts could not be scrolled by keyboard. Confidence intervals appeared only on mouse hover; they are now in the table. Timestamp labels did not match their visible text. The settings page said that reranking is usually more accurate, which our results do not support.
+
+**Added.** `scripts/review_sheet.py` writes a page for reviewing the benchmark questions.
+
+**Not verified.** Use with a real screen reader, and the accessibility of YouTube's own player.

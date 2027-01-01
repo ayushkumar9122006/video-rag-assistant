@@ -7,6 +7,7 @@ import { StudyPanel } from "../components/Study";
 import { Transcript } from "../components/Transcript";
 import { Card, ErrorNote, Loading, PageHeader, Tabs } from "../components/ui";
 import { isWorking, VideoSetup, VideoStatus } from "../components/videoStatus";
+import { useAnnounceDone } from "../services/announce";
 import { api } from "../services/api";
 
 const SUGGESTIONS = ["What is this video about?", "What are the key ideas?", "Which examples does it use?"];
@@ -20,8 +21,16 @@ export function Workspace() {
     queryFn: () => api.video(id),
     refetchInterval: (q) => (isWorking(q.state.data) ? 1500 : false),
   });
+  useAnnounceDone(isWorking(query.data), query.data?.status === "ready" ? "The video is ready" : "Processing failed");
   if (query.isPending) return <Loading />;
-  if (query.isError) return <ErrorNote error={query.error} onRetry={() => query.refetch()} />;
+  if (query.isError) {
+    return (
+      <>
+        <PageHeader title="Video not available" />
+        <ErrorNote error={query.error} onRetry={() => query.refetch()} />
+      </>
+    );
+  }
   const video = query.data;
   return (
     <PlayerProvider key={`${video.youtube_id}-${startAt}`} youtubeId={video.youtube_id} startAt={startAt}>

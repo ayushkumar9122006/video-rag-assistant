@@ -133,7 +133,7 @@ The backend serves a REST API under `/api/v1`. Interactive documentation is at h
 
 ## Limitations
 
-- The benchmark questions were written by an AI model and have not been reviewed by a person.
+- The benchmark questions were written by an AI model and have not been reviewed by a person. `python3 scripts/review_sheet.py review.html` writes a page for doing so.
 - Transcripts usually have to be uploaded by hand.
 - Only speech is searched. Anything shown on screen but not said is invisible.
 - Answers and quizzes can still misread a passage. Check the linked moment for anything important.
@@ -151,6 +151,8 @@ cd frontend && npm test && npm run build
 ```
 
 `RUN_MODEL_TESTS=1` adds tests with the real models. `RUN_LIVE_TESTS=1 LIVE_LLM_API_KEY=…` adds one call to the language model. Run `git config core.hooksPath .githooks` once, so that commits and pushes are scanned for secrets.
+
+With the app running and Playwright installed, `node scripts/e2e.mjs` tries the main features in a browser, and `node scripts/a11y.mjs` audits accessibility.
 
 | Document | Contents |
 |---|---|

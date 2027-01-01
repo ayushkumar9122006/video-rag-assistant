@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Fragment, type ReactNode, useState } from "react";
 import { api, type Material, type MaterialDetail, type MaterialKind, type Schema, type SourceRef } from "../services/api";
+import { announce, useAnnounceDone } from "../services/announce";
 import { Quiz } from "./Quiz";
 import { Timestamp } from "./Timestamp";
 import { Badge, Button, Empty, ErrorNote, Loading, Select } from "./ui";
@@ -128,9 +129,14 @@ export function MaterialView({ id, onDeleted }: { id: number; onDeleted: () => v
     mutationFn: () => api.deleteMaterial(id),
     onSuccess: () => {
       onDeleted();
+      announce("Deleted");
       client.invalidateQueries({ queryKey: ["materials"] });
     },
   });
+  useAnnounceDone(
+    query.data?.status === "pending",
+    query.data?.status === "ready" ? `Your ${NOUN[query.data.kind]} ${query.data.kind === "notes" ? "are" : "is"} ready` : "",
+  );
   if (query.isPending) return <Loading />;
   if (query.isError) return <ErrorNote error={query.error} onRetry={() => query.refetch()} />;
   const m = query.data;
@@ -211,7 +217,7 @@ function Content({ material }: { material: MaterialDetail }) {
             {(f) => (
               <>
                 <strong>{f.name}</strong>
-                <code className="my-1 block w-fit max-w-full overflow-x-auto rounded bg-sunk px-2 py-1 font-mono text-sm">
+                <code className="my-1 block w-fit max-w-full break-words rounded bg-sunk px-2 py-1 font-mono text-sm">
                   {f.expression}
                 </code>
                 {point(f)}

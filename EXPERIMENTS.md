@@ -6,7 +6,7 @@ This protocol was written before any experiment. Changes made since then are lis
 
 - Target: 20–30 lectures and about 200 questions: factual, conceptual, mathematical, comparative, multi-hop, and unanswerable.
 - Labels are time spans in a video (TD-12). Each question also has an expected answer and an answerability label.
-- Questions may be drafted with an LLM, but only those a person has reviewed count as final. **No person has reviewed version 1.0 yet, so every result below is preliminary.**
+- Questions may be drafted with an LLM, but only those a person has reviewed count as final. **No person has reviewed version 1.0 yet, so every result below is preliminary.** To review them, run `python3 scripts/review_sheet.py review.html`, open the page, and pass the file it downloads to `--apply`.
 - The split is by video. Multi-video questions use videos from one split only. Settings are tuned on `dev`; `test` is run once per final configuration.
 
 ## Metrics

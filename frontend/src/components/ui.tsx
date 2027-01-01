@@ -1,4 +1,5 @@
-import { type ButtonHTMLAttributes, type KeyboardEvent, type ReactNode, useId, useState } from "react";
+import { type ButtonHTMLAttributes, type KeyboardEvent, type ReactNode, useEffect, useId, useState } from "react";
+import { announce } from "../services/announce";
 
 type Tone = "neutral" | "good" | "bad" | "busy";
 
@@ -87,6 +88,10 @@ export function Empty({ title, children }: { title: string; children?: ReactNode
 }
 
 export function PageHeader({ title, intro, actions }: { title: string; intro?: ReactNode; actions?: ReactNode }) {
+  useEffect(() => {
+    document.title = `${title} · YouTube Intelligence`;
+    announce(title);
+  }, [title]);
   return (
     <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div className="min-w-0">
@@ -99,7 +104,7 @@ export function PageHeader({ title, intro, actions }: { title: string; intro?: R
 }
 
 export const inputClass =
-  "w-full min-h-10 rounded-lg border border-line bg-card px-3 py-2 text-sm placeholder:text-muted disabled:opacity-60";
+  "w-full min-h-10 rounded-lg border border-edge bg-card px-3 py-2 text-sm placeholder:text-muted disabled:opacity-60";
 
 export function Field({ label, hint, children }: { label: string; hint?: ReactNode; children: ReactNode }) {
   return (
@@ -135,6 +140,15 @@ export function Select<T extends string>({
         ))}
       </select>
     </label>
+  );
+}
+
+/** Content that may scroll sideways. Keyboard users can focus it and use the arrow keys. */
+export function ScrollArea({ label, children, className = "" }: { label: string; children: ReactNode; className?: string }) {
+  return (
+    <div role="group" aria-label={label} tabIndex={0} className={`overflow-x-auto ${className}`}>
+      {children}
+    </div>
   );
 }
 

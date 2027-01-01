@@ -16,10 +16,10 @@ const chip =
 export function Timestamp({ moment, showTitle }: { moment: Moment; showTitle?: boolean }) {
   const player = usePlayer();
   const time = formatTime(moment.start);
-  const label = `Play ${moment.title} from ${time}`;
+  const label = `Play ${time} ${moment.title}`;
   const content = (
     <>
-      <span>{time}</span>
+      <span>{time}</span>{" "}
       {showTitle && <span className="max-w-56 truncate font-sans">{moment.title}</span>}
     </>
   );

@@ -51,8 +51,8 @@
 
 ## Stage 9: Integration and deployment
 - [x] End-to-end browser run, phone layout check, search timings
-- [ ] Full accessibility audit (labels and keyboard use were built in, but not audited)
+- [x] Accessibility audit with `scripts/a11y.mjs` (not tried with a real screen reader)
 - [x] Docker verified; README, API documentation, screenshots
 
 ## Needed from the owner
-- Review of the benchmark questions (Stage 8). Drafts count only as preliminary until then.
+- Review of the benchmark questions (Stage 8), with the page that `scripts/review_sheet.py` writes. Drafts count only as preliminary until then.

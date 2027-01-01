@@ -75,7 +75,7 @@ describe("workspace", () => {
     const log = fakeYouTube();
     mockApi({ "GET /videos/1": video, "GET /videos/1/transcript": transcript });
     renderApp(<App />, "/videos/1");
-    const button = await screen.findByRole("button", { name: "Play Neural networks from 1:15" });
+    const button = await screen.findByRole("button", { name: "Play 1:15 Neural networks" });
     await userEvent.click(button);
     expect(log).toContainEqual(["seekTo", 75.9, true]);
   });

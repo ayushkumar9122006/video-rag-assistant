@@ -12,7 +12,7 @@ uv run ruff check . && uv run mypy app && uv run pytest -n 3
 ```
 Frontend, from `frontend/`: `npm run dev`, `npm test`, `npm run build`.
 After changing the API: `backend/.venv/bin/python scripts/export_openapi.py`, then `npm run gen:api`.
-Whole stack: `docker compose up --build`, then http://localhost:8080. Browser check of a running app: `node scripts/e2e.mjs`.
+Whole stack: `docker compose up --build`, then http://localhost:8080. Browser checks of a running app: `node scripts/e2e.mjs` and `node scripts/a11y.mjs`.
 Experiments: see "Running" in `EXPERIMENTS.md`. Then `python3 scripts/update_results.py`.
 Enable the secret scan once per clone: `git config core.hooksPath .githooks`.
 

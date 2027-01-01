@@ -1,4 +1,6 @@
-import { NavLink, Outlet } from "react-router";
+import { useEffect, useRef } from "react";
+import { NavLink, Outlet, useLocation } from "react-router";
+import { ANNOUNCER_ID } from "../services/announce";
 
 export interface NavItem {
   to: string;
@@ -6,6 +8,15 @@ export interface NavItem {
 }
 
 export function Layout({ items }: { items: NavItem[] }) {
+  const { pathname } = useLocation();
+  // A new chat gets its own address without being a new page.
+  const page = pathname.startsWith("/chat") ? "/chat" : pathname;
+  const main = useRef<HTMLElement>(null);
+  const shown = useRef(page);
+  useEffect(() => {
+    if (shown.current !== page) main.current?.focus();
+    shown.current = page;
+  }, [page]);
   return (
     <div className="min-h-dvh lg:flex">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-10 focus:bg-card focus:p-3">
@@ -37,11 +48,12 @@ export function Layout({ items }: { items: NavItem[] }) {
           ))}
         </ul>
       </nav>
-      <main id="main" className="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-10 lg:py-9">
+      <main ref={main} id="main" tabIndex={-1} className="min-w-0 outline-none flex-1 px-4 py-6 sm:px-6 lg:px-10 lg:py-9">
         <div className="mx-auto max-w-6xl">
           <Outlet />
         </div>
       </main>
+      <div id={ANNOUNCER_ID} aria-live="polite" className="sr-only" />
     </div>
   );
 }
