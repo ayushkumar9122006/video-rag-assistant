@@ -111,3 +111,5 @@
 **Not verified.** Any real Gemini transcript: this environment's key was refused (401) by Gemini's own interface. The quality of transcripts and times, long videos, and the Docker images after this change.
 
 **Later the same day.** One real video was transcribed through Gemini's chat interface. The text covered the whole video. Times drifted by almost 20 minutes and the last quarter stayed in Hindi-English (TD-18). Fixed: the time format in the prompt, and garbled answers now fail instead of losing lines.
+
+**Time drift fixed.** Transcripts now use `gemini-3.5-flash` by default. Recorded in EXPERIMENTS.md, "AI transcript trial". One video only, through the chat interface; the app's own requests are still not verified.

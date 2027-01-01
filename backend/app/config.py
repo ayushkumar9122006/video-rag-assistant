@@ -28,8 +28,9 @@ class Settings(BaseSettings):
     # Transcripts from video, audio, photos, and YouTube links, written by Gemini.
     # The key falls back to LLM_API_KEY when that is a Gemini key.
     gemini_api_key: SecretStr | None = None
-    media_model: str = ""  # empty: use LLM_MODEL
-    media_timeout_s: float = 600.0
+    # A stronger model than the one that answers: the lite model's times drifted (EXPERIMENTS.md).
+    media_model: str = "gemini-3.5-flash"
+    media_timeout_s: float = 1200.0
     max_media_bytes: int = 1_000_000_000
 
     embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"

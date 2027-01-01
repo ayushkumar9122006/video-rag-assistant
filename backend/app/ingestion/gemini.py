@@ -267,7 +267,7 @@ class Gemini:
 
 def client() -> Gemini:
     settings = get_settings()
-    return Gemini(api_key(), settings.media_model or settings.llm_model)
+    return Gemini(api_key(), settings.media_model)
 
 
 def from_youtube(

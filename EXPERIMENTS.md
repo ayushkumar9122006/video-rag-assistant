@@ -53,6 +53,22 @@ Made after looking at `dev` and before any run on `test`:
 
 Each run saves its dataset version, Git commit, full configuration, model revisions, seed, hardware, and per-question results as JSON and CSV in `experiments/`. Charts are generated from those files.
 
+## AI transcript trial
+
+2027-01-01. One Hindi video (`youtu.be/Op6PbJZ5b2Q`, last chapter at 42:04), with the transcription prompt of commit `00424de`, sent through Gemini's chat interface with a temporary script that is not in the repository. Each time is the transcript's line where a topic starts, compared with the video's own chapter list. One video and one run per row: an observation, not a benchmark. Word accuracy was not measured.
+
+| Chapter | Listed | `gemini-3.5-flash-lite`, English | `gemini-3.5-flash`, original | `gemini-3.5-flash`, English |
+|---|---|---|---|---|
+| Recap | 1:10 | 1:11 | 1:09 | 1:10 |
+| Output parsers | 4:04 | not recorded | 4:00 | 4:00 |
+| String parser | 6:28 | 6:48 | 6:28 | 6:28 |
+| JSON parser | 21:40 | 26:31 | 21:35 | 21:35 |
+| Structured parser | 32:50 | 51:40 | 32:50 | 32:50 |
+| Pydantic parser | 42:04 | not recorded | 42:04 | 42:04 |
+| Last line | not listed | 100:29 | 53:02 | 53:02 |
+
+The lite model also left about the last quarter in Hindi-English.
+
 ## Running
 
 ```bash

@@ -33,7 +33,7 @@ To add a video, paste a YouTube link or a direct link to a video, audio, or imag
 
 **About AI transcripts** ([TD-18](TECHNICAL_DECISIONS.md#td-18-transcripts-written-by-gemini)):
 
-- **The times can be badly wrong in long videos.** In one trial they drifted by almost 20 minutes. The words can contain mistakes, and an English translation can slip back into the original language. Use captions when exact times matter.
+- The times are approximate, and the words can contain mistakes. In [one trial](EXPERIMENTS.md#ai-transcript-trial) on one Hindi video, the default model put all six chapters within 5 seconds of where the video lists them. A lighter model drifted by almost 20 minutes and left part untranslated, so think twice before changing `MEDIA_MODEL`.
 - The video or file is sent to Google, and may use up quota or cost money.
 - YouTube videos must be public. Web pages with a player, other than YouTube, are not supported.
 - Tried once on a real video through Gemini's chat interface. **The app's own Gemini requests are not yet tried**; they are tested with stand-in replies.
@@ -70,7 +70,7 @@ Settings are environment variables, or lines in `.env`, which Git ignores.
 | `LLM_BASE_URL` | Gemini | Any OpenAI-compatible endpoint |
 | `DATABASE_URL` | local `yti` | PostgreSQL connection |
 | `GEMINI_API_KEY` | – | Key for AI transcripts. Empty: `LLM_API_KEY`, if that is a Gemini key |
-| `MEDIA_MODEL` | `LLM_MODEL` | Gemini model that writes transcripts |
+| `MEDIA_MODEL` | `gemini-3.5-flash` | Gemini model that writes transcripts |
 | `MAX_MEDIA_BYTES` | 1 GB | Largest uploaded or downloaded file |
 | `TRANSCRIPT_AUTOFETCH_ENABLED` | `false` | Fetch YouTube captions, unofficially ([TD-03](TECHNICAL_DECISIONS.md#td-03-transcript-sources)) |
 

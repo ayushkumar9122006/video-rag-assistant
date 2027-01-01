@@ -82,7 +82,7 @@ export function VideoSetup({ video }: { video: Video }) {
       <p className="text-muted">
         {isUpload(video.youtube_id)
           ? "You can upload a transcript of this file as SRT, VTT, or JSON."
-          : "Have Gemini watch the video and write the transcript, or upload captions (SRT, VTT, or JSON) that you have the right to use. Times written by AI are approximate, and can be far off in long videos."}
+          : "Have Gemini watch the video and write the transcript, or upload captions (SRT, VTT, or JSON) that you have the right to use. Times written by AI are approximate."}
       </p>
       <div className="flex flex-wrap gap-2">
         <input
