@@ -54,10 +54,10 @@ To add a video, paste a YouTube link or a direct link to a video, audio, or imag
 **About AI transcripts** ([TD-18](TECHNICAL_DECISIONS.md#td-18-transcripts-written-by-gemini)):
 
 - The times are approximate, and the words can contain mistakes. In [one trial](EXPERIMENTS.md#ai-transcript-trial) on one Hindi video, the default model put all six chapters within 5 seconds of where the video lists them. A lighter model drifted by almost 20 minutes, so think twice before changing `MEDIA_MODEL`.
-- The video or file is sent to Google, and may use up quota or cost money.
+- The video or file is sent to Google, and may use up quota or cost money. The default model has a lower limit than the light one: if the app says the limit was reached, wait, or set `MEDIA_MODEL=gemini-3.5-flash-lite` and accept weaker times on long videos.
 - YouTube videos must be public. Web pages with a player, other than YouTube, are not supported.
 - YouTube links use a Gemini feature that Google does not document. If it changes, transcripts from links may stop working.
-- Tried for real: a YouTube link, and a short video, sound file, and photo. **Not tried:** files over 14 MB, and downloading from another website.
+- Tried for real: a YouTube link, and a short video, sound file, and photo (the last three also inside Docker). **Not tried:** files over 14 MB, and downloading from another website.
 
 <details>
 <summary>Run without Docker</summary>

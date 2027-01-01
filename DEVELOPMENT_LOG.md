@@ -121,3 +121,5 @@
 **Checked.** With real Gemini replies in the running app: a YouTube link, and a short video with upload, transcript, cited answer, summary, and download. A sound file and a photo through the same code. Docker images rebuilt; a 7 MB upload went through the stack. Tests pass.
 
 **Not verified.** Files over 14 MB (Google's upload steps), downloading from another website, real Gemini calls from inside Docker, video playback from YouTube, and a screen reader.
+
+**Docker with real Gemini.** In the backend image, a short video, sound file, and photo were transcribed correctly with `gemini-3.5-flash-lite`. With `gemini-3.5-flash` the same run was stopped by the provider's limit (429).
