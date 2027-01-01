@@ -2,16 +2,16 @@
  "id": "E4",
  "title": "Retrieval strategy",
  "question": "Do keyword search, fusion, and reranking improve on vector search?",
- "created_at": "2026-12-26T01:32:52+00:00",
- "git_commit": "de37900e8facfd09a5dd9366ac2710b168c739e5",
+ "created_at": "2027-01-01T16:40:07+00:00",
+ "git_commit": "c84911143da2a44aa19fa93bee2d899c690c32bf",
  "dataset": {
   "name": "yti-math-lectures",
   "version": "1.0",
-  "content_hash": "5e5136be13a13137",
+  "content_hash": "0e513fdb2b68467c",
   "split": "test",
   "questions": 139,
   "videos": 14,
-  "review_status": "Drafted, not human-reviewed"
+  "review_status": "Reviewed by a person"
  },
  "models": {
   "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2",
@@ -92,12 +92,12 @@
      "high": 2332.7070101159356
     },
     "latency_ms": {
-     "mean": 14.516402877697843,
-     "low": 13.828173813310496,
-     "high": 15.202755799442079
+     "mean": 13.572877697841728,
+     "low": 12.59767323510186,
+     "high": 14.849295955608518
     },
     "latency_p95_ms": {
-     "mean": 24.833999999999996
+     "mean": 19.368
     }
    }
   },
@@ -165,12 +165,12 @@
      "high": 2346.3716390506042
     },
     "latency_ms": {
-     "mean": 0.3251798561151079,
-     "low": 0.20282947295821602,
-     "high": 0.5699585791117278
+     "mean": 0.24100719424460437,
+     "low": 0.1457596170212766,
+     "high": 0.4344782670616384
     },
     "latency_p95_ms": {
-     "mean": 0.3119999999999999
+     "mean": 0.23
     }
    }
   },
@@ -238,12 +238,12 @@
      "high": 2347.9147713513075
     },
     "latency_ms": {
-     "mean": 16.148201438848922,
-     "low": 14.779025364963504,
-     "high": 17.59902165678524
+     "mean": 14.404388489208635,
+     "low": 13.546063543322735,
+     "high": 15.46843657694962
     },
     "latency_p95_ms": {
-     "mean": 25.505999999999993
+     "mean": 23.904999999999998
     }
    }
   },
@@ -311,12 +311,12 @@
      "high": 2342.9657760403206
     },
     "latency_ms": {
-     "mean": 678.9347482014388,
-     "low": 647.9270854393939,
-     "high": 713.6993132462686
+     "mean": 1014.0223741007195,
+     "low": 959.7516177653437,
+     "high": 1069.3598461879433
     },
     "latency_p95_ms": {
-     "mean": 946.6089999999999
+     "mean": 1882.618999999998
     }
    }
   }

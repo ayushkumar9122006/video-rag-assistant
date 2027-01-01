@@ -2,16 +2,16 @@
  "id": "E8",
  "title": "Retrieval inside the right lecture",
  "question": "How do the strategies compare when the student has already chosen the lecture?",
- "created_at": "2026-12-26T01:33:39+00:00",
- "git_commit": "de37900e8facfd09a5dd9366ac2710b168c739e5",
+ "created_at": "2027-01-01T16:41:21+00:00",
+ "git_commit": "c84911143da2a44aa19fa93bee2d899c690c32bf",
  "dataset": {
   "name": "yti-math-lectures",
   "version": "1.0",
-  "content_hash": "5e5136be13a13137",
+  "content_hash": "0e513fdb2b68467c",
   "split": "test",
   "questions": 139,
   "videos": 14,
-  "review_status": "Drafted, not human-reviewed"
+  "review_status": "Reviewed by a person"
  },
  "models": {
   "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2",
@@ -92,12 +92,12 @@
      "high": 2331.021454465075
     },
     "latency_ms": {
-     "mean": 16.11287769784173,
-     "low": 13.883942380640944,
-     "high": 18.499905157682146
+     "mean": 12.615395683453238,
+     "low": 11.868875196850393,
+     "high": 13.54093508748196
     },
     "latency_p95_ms": {
-     "mean": 27.9
+     "mean": 19.474
     }
    }
   },
@@ -165,12 +165,12 @@
      "high": 2244.306907894737
     },
     "latency_ms": {
-     "mean": 1.4776258992805755,
-     "low": 1.247622075569358,
-     "high": 1.6918308258642762
+     "mean": 1.045755395683453,
+     "low": 0.8850366573593937,
+     "high": 1.1924389427625353
     },
     "latency_p95_ms": {
-     "mean": 2.2329999999999997
+     "mean": 1.57
     }
    }
   },
@@ -238,12 +238,12 @@
      "high": 2327.276611479029
     },
     "latency_ms": {
-     "mean": 13.301366906474819,
-     "low": 12.758580357142858,
-     "high": 13.936820059186825
+     "mean": 12.62136690647482,
+     "low": 12.168230555555555,
+     "high": 13.18412770322086
     },
     "latency_p95_ms": {
-     "mean": 17.98699999999999
+     "mean": 16.622
     }
    }
   },
@@ -311,12 +311,12 @@
      "high": 2335.9632138694637
     },
     "latency_ms": {
-     "mean": 273.2203597122303,
-     "low": 230.72268290070562,
-     "high": 311.2037589066339
+     "mean": 458.30043165467623,
+     "low": 374.59346537642045,
+     "high": 535.5102073116757
     },
     "latency_p95_ms": {
-     "mean": 439.3799999999999
+     "mean": 758.3059999999992
     }
    }
   }
