@@ -109,3 +109,5 @@
 **Checked.** Backend and frontend tests, with stand-in Gemini replies. In a real browser: the existing end-to-end run, the accessibility audit, and uploading a short sound file, whose playback, error message, and removal worked.
 
 **Not verified.** Any real Gemini transcript: this environment's key was refused (401) by Gemini's own interface. The quality of transcripts and times, long videos, and the Docker images after this change.
+
+**Later the same day.** One real video was transcribed through Gemini's chat interface. The text covered the whole video. Times drifted by almost 20 minutes and the last quarter stayed in Hindi-English (TD-18). Fixed: the time format in the prompt, and garbled answers now fail instead of losing lines.

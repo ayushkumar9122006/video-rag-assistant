@@ -58,7 +58,7 @@ def test_a_cut_off_answer_is_continued():
 
     result = model(handler).transcribe({}, "audio")
     assert [s.text for s in result.segments] == ["one", "two", "three"]
-    assert "from 0:00:05" in prompts[1]
+    assert "from 00:05" in prompts[1]
 
 
 @pytest.mark.parametrize(
@@ -67,6 +67,7 @@ def test_a_cut_off_answer_is_continued():
         (reply("[0:01] SAY: a", "RECITATION"), "media_blocked"),
         (reply("[0:00] SAY: a\n[0:00] SAY: b", "MAX_TOKENS"), "media_incomplete"),
         (reply("LANGUAGE: en"), "no_speech"),
+        (reply("[0:01] SAY: a\n[H:00:01:05] SAY: b"), "media_unreadable"),
         (httpx.Response(400, json={}), "media_refused"),
         (httpx.Response(401, json={}), "media_key_refused"),
     ],

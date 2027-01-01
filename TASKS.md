@@ -56,5 +56,7 @@
 
 ## Added after the plan: AI transcripts (TD-18)
 - [x] YouTube links, direct file links, and uploads; full transcript with download and copy
-- [ ] Try it against the real Gemini service (blocked here: the key is not sent the way this interface needs)
+- [x] Try the prompt on one real video (through the chat interface)
+- [ ] Try the app's own Gemini requests (blocked here: the key is not sent the way they need)
+- [ ] Fix time drift in long videos, probably by transcribing in clips
 - [ ] Rebuild and check the Docker images

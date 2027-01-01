@@ -83,6 +83,8 @@ The owner asked for a full transcript from any video link, video file, or photo,
 - Other sites: direct file links only. Private network addresses are refused, and there is no scraping or signing in.
 - Uploaded files are deleted from Google after use.
 
+**First real trial (2027-01-01).** One Hindi video of about 50 minutes, sent through Gemini's chat interface with the app's prompt and parser (not the app's own requests). The first answer had garbled times, which led to the `[MM:SS]` form and a check that fails unreadable answers. The second covered the whole video, but its times drifted by almost 20 minutes against the chapter list, and the last quarter was not translated. Transcribing in short clips may fix the drift; it has not been tried.
+
 ## Changes from PLAN.md
 
 | Plan | Change | Why |

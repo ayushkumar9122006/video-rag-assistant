@@ -67,7 +67,7 @@ export function Transcript({ video }: { video: Video }) {
       {query.data.source === "ai" && (
         <p className="mb-3 text-sm text-muted">
           Written by AI from the {timed ? "video or sound" : "picture"}. It can contain mistakes
-          {timed && ", and the times are approximate"}.
+          {timed && ", and the times are approximate. In long videos they can be far off"}.
         </p>
       )}
       <div className="mb-3 flex flex-wrap gap-2">

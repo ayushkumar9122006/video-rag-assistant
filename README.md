@@ -33,10 +33,10 @@ To add a video, paste a YouTube link or a direct link to a video, audio, or imag
 
 **About AI transcripts** ([TD-18](TECHNICAL_DECISIONS.md#td-18-transcripts-written-by-gemini)):
 
-- The times are approximate, and the words can contain mistakes. The app says so beside the transcript.
+- **The times can be badly wrong in long videos.** In one trial they drifted by almost 20 minutes. The words can contain mistakes, and an English translation can slip back into the original language. Use captions when exact times matter.
 - The video or file is sent to Google, and may use up quota or cost money.
 - YouTube videos must be public. Web pages with a player, other than YouTube, are not supported.
-- **Not yet tried against the real Gemini service.** The request handling is tested with stand-in replies.
+- Tried once on a real video through Gemini's chat interface. **The app's own Gemini requests are not yet tried**; they are tested with stand-in replies.
 
 <details>
 <summary>Run without Docker</summary>
