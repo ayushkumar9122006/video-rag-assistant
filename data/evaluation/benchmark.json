@@ -1,9 +1,9 @@
 {
  "name": "yti-math-lectures",
  "version": "1.0",
- "review_status": "Drafted, not human-reviewed",
+ "review_status": "Reviewed by a person",
  "captions_source": "https://github.com/3b1b/captions",
- "about": "Questions, expected answers, and time spans. Drafted by an AI model that read the full transcripts; no person has reviewed them. Transcript text is not included.",
+ "about": "Questions, expected answers, and time spans. Drafted by an AI model that read the full transcripts; a person has reviewed them. Transcript text is not included.",
  "videos": [
   {
    "youtube_id": "rHLEWRxRGiM",
